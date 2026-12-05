@@ -7508,12 +7508,20 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 teamSize: 3, devMonths: 1.5, salaryPerPerson: 260000, loadFactor: 1.3, riskBuffer: 25, opexMonthly: 60000, marketingBudget: 250000, ttmWeeks: 8, horizonMonths: 12
             },
             marketplace: {
-                ruName: 'Маркетплейс / C2C',
-                enName: 'Marketplace / C2C',
+                ruName: 'Маркетплейс (3P)',
+                enName: 'Marketplace (3P)',
                 calcMode: 'marketplace',
                 mau: 150000, marketingUsers: 25000, adoption: 30, upliftCr: 6, arpu: 3500, margin: 75,
                 churnRate: 5, freeUserCost: 10, takeRate: 10, rpm: 250, impressionsPerUser: 20, costSavings: 0, pessimisticShare: 50,
                 teamSize: 4, devMonths: 2, salaryPerPerson: 270000, loadFactor: 1.3, riskBuffer: 25, opexMonthly: 120000, marketingBudget: 200000, ttmWeeks: 10, horizonMonths: 12
+            },
+            ads: {
+                ruName: 'Реклама / Retail Media',
+                enName: 'Ads / Retail Media',
+                calcMode: 'ads',
+                mau: 200000, marketingUsers: 10000, adoption: 60, upliftCr: 80, arpu: 450, margin: 75,
+                churnRate: 5, freeUserCost: 0, takeRate: 10, rpm: 450, impressionsPerUser: 25, costSavings: 0, pessimisticShare: 50,
+                teamSize: 3.5, devMonths: 2, salaryPerPerson: 270000, loadFactor: 1.3, riskBuffer: 25, opexMonthly: 90000, marketingBudget: 80000, ttmWeeks: 8, horizonMonths: 12
             },
             freemium: {
                 ruName: 'Freemium',
@@ -7763,14 +7771,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                             <span id="econ-mob-monthly">${escapeHtml(formatMoney(res.monthlyGrossProfit))}${isRu ? '/мес' : '/mo'}</span>
                             <span id="econ-mob-capex">CAPEX: ${escapeHtml(formatMoney(res.capexPayroll))}</span>
                             <span id="econ-mob-roi">ROI: ${Math.round(res.roi)}%</span>
-                        </div>
-                        <div class="pyr-calc-modes">
-                            <span class="pyr-chains-label">${isRu ? 'Модель монетизации:' : 'Monetization Mode:'}</span>
-                            ${CALC_MODES.map(cm => `
-                                <button type="button" class="pyr-chip-btn ${econState.calcMode === cm.id ? 'active' : ''}" data-calc-mode="${cm.id}">
-                                    ${escapeHtml(isRu ? cm.ru : cm.en)}
-                                </button>
-                            `).join('')}
                         </div>
                         <div class="pyr-econ-flow">
                             <span class="tag-rev">${isRu ? 'Шаг 1 (Приток денег):' : 'Step 1 (Money In):'}</span>
@@ -9980,9 +9980,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                                 <div class="bm-inspector-title">${escapeHtml(isRu ? selPm.ruName : selPm.enName)}</div>
                                 <div class="bm-inspector-tagline">${escapeHtml(selLoc.whoPays)}</div>
                             </div>
-                            <button type="button" class="pyr-pill-btn" id="bm-jump-pyramid-btn">
-                                <i class="fa-solid fa-sitemap"></i> ${isRu ? 'Метрики на Пирамиде →' : 'Pyramid Metrics →'}
-                            </button>
                         </div>
 
                         ${renderModelDiagramHtml(selId)}
