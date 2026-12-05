@@ -9594,9 +9594,9 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
 
             // Decision verdict + "What lever to fix first" simulation (+20% sensitivity check!)
             let lightLabel = '';
-            if (res.unitContrib <= 0 || res.ltvCac < 1.5) lightLabel = isRu ? 'Не сходится (Убыток)' : 'Stop (Loss / <1.5×)';
-            else if (res.extraFailReason || res.paybackBreached || res.ltvCac < 3) lightLabel = isRu ? 'На грани (нарушен порог)' : 'Fix Lever (Limit Breached)';
-            else lightLabel = isRu ? 'Сходится (≥ 3×)' : 'Healthy (≥ 3×)';
+            if (res.unitContrib <= 0 || res.ltvCac < 1.5) lightLabel = isRu ? 'Убыточно · LTV < 1,5× CAC' : 'Loss · LTV < 1.5× CAC';
+            else if (res.extraFailReason || res.paybackBreached || res.ltvCac < 3) lightLabel = isRu ? 'На грани · LTV < 3× CAC или порог' : 'Tight · LTV < 3× CAC or Limit';
+            else lightLabel = isRu ? 'Экономика сходится · LTV ≥ 3× CAC' : 'Economics OK · LTV ≥ 3× CAC';
 
             // Compute best lever (+20% gain test)
             const baseR = res.ltvCac;
@@ -9763,7 +9763,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 ${res.sensHtml}
 
                 <div class="bm-cpo-box">
-                    <div><strong>${isRu ? 'Модель:' : 'Model:'}</strong> ${escapeHtml(isRu ? mObj.ruName : mObj.enName)} · <strong>LTV:</strong> ${fmt(res.ltv)} vs <strong>CAC:</strong> ${fmt(res.effCac)}</div>
+                    <div><strong>LTV / CAC =</strong> ${fmt(res.ltv)} ÷ ${fmt(res.effCac)} = <strong style="color:${ratioColor};">${ratioDisplay}</strong> <span style="color:var(--text-muted);font-size:12px;">(${isRu ? 'норма ≥ 3×' : 'target ≥ 3×'})</span></div>
                     <div><strong>${isRu ? 'Допущения:' : 'Math:'}</strong> ${escapeHtml(res.assumptions.join(' | '))}</div>
                     <div><strong>${isRu ? 'Гипотеза:' : 'Hypothesis:'}</strong> ${escapeHtml(st.hypothesis || '—')}</div>
                     <div style="color:${res.light === 'is-good' ? 'var(--success)' : 'var(--danger)'};font-weight:700;">${escapeHtml(res.autoKillRule)}</div>
@@ -9980,9 +9980,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                                 <button type="button" class="pyr-pill-btn active" id="bm-copy-sandbox-btn">
                                     <i class="fa-regular fa-copy"></i> ${isRu ? 'Копировать 1-pager (Markdown)' : 'Copy CPO Brief (Markdown)'}
                                 </button>
-                                <button type="button" class="pyr-pill-btn" id="bm-sandbox-pyramid-btn">
-                                    <i class="fa-solid fa-sitemap"></i> ${isRu ? 'К метрикам модели →' : 'Model Metrics →'}
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -10043,12 +10040,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     bmSandboxState[k] = parseFloat(e.target.value) || 0;
                     refreshSandboxPreviewV3();
                 });
-            });
-
-            document.getElementById('bm-sandbox-pyramid-btn')?.addEventListener('click', () => {
-                pyrActiveModel = bmSandboxState.modelId;
-                pyrActiveChain = null;
-                switchMainTab('pyramid');
             });
 
             document.getElementById('bm-cmp-a')?.addEventListener('change', (e) => {
