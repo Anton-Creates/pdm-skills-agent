@@ -5772,7 +5772,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
         let activeMainTab = 'catalog';
         let pyrSearchQuery = '';
         let pyrTierFilter = 'all';
-        let pyrActiveChain = null;
         let pyrActiveModel = null;
         let bmSelectedModelId = 'purchase';
 
@@ -6248,21 +6247,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 en: { benchmark: 'Key guardrail for support quality: target ≤ 3–5%', trap: 'Disabling replies on closed tickets forces users to open fresh duplicates', tools: 'Service Desk' }
             }
         };
-
-        const PYRAMID_CHAINS = [
-            {
-                id: 'growth-chain',
-                ruLabel: 'Цепочка роста: Time to Value → Activation → Retention → NRR → Выручка',
-                enLabel: 'Growth chain: Time to Value → Activation → Retention → NRR → Revenue',
-                metrics: ['ttv', 'activation-rate', 'd7-d30', 'cohort-retention', 'nrr', 'mrr-arr']
-            },
-            {
-                id: 'quality-chain',
-                ruLabel: 'Влияние сбоев: Latency / Error Rate → CSAT → Churn → ARR',
-                enLabel: 'Reliability impact: Latency / Error Rate → CSAT → Churn → ARR',
-                metrics: ['latency-p95', 'error-rate', 'client-error-rate', 'csat', 'customer-churn', 'revenue-churn', 'mrr-arr']
-            }
-        ];
 
         const PYRAMID_MODELS = [
             {
@@ -7201,20 +7185,15 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             if (!root) return;
             const data = METRICS_PYRAMID_DATA[currentLang] || METRICS_PYRAMID_DATA.ru;
             const q = pyrSearchQuery.trim().toLowerCase();
-            const activeChainObj = PYRAMID_CHAINS.find(c => c.id === pyrActiveChain);
             const activeModelObj = PYRAMID_MODELS.find(m => m.id === pyrActiveModel);
-            const highlightedIds = activeChainObj
-                ? new Set(activeChainObj.metrics)
-                : activeModelObj
-                    ? new Set(activeModelObj.metrics)
-                    : null;
+            const highlightedIds = activeModelObj ? new Set(activeModelObj.metrics) : null;
 
             const renderMetricBtn = (m, tierId, cardTitle) => {
                 const textBlob = `${m.key} ${m.desc}`.toLowerCase();
                 const matchesSearch = !q || textBlob.includes(q);
-                const isChainMatch = highlightedIds && highlightedIds.has(m.id);
-                const isHighlighted = isChainMatch || (q && matchesSearch);
-                const isDimmedItem = (q && !matchesSearch) || (highlightedIds && !isChainMatch);
+                const isModelFocus = highlightedIds && highlightedIds.has(m.id);
+                const isHighlighted = isModelFocus || (q && matchesSearch);
+                const isDimmedItem = Boolean(q && !matchesSearch);
                 return `
                     <li>
                         <button type="button" class="pyr-metric-item ${isHighlighted ? 'is-highlighted' : ''} ${isDimmedItem ? 'is-dimmed-item' : ''}"
@@ -7227,8 +7206,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
 
             const renderCard = (card, tierId, isAaarrr = false, idx = 0, total = 0) => {
                 const cardHasMatch = !q || card.metrics.some(m => `${m.key} ${m.desc}`.toLowerCase().includes(q)) || `${card.title} ${card.sub} ${card.note}`.toLowerCase().includes(q);
-                const cardHasChain = !highlightedIds || card.metrics.some(m => highlightedIds.has(m.id));
-                const isDimmed = (q && !cardHasMatch) || (highlightedIds && !cardHasChain);
+                const isDimmed = Boolean(q && !cardHasMatch);
                 const skillsHtml = (card.skills || []).map(sid => `<span class="pyr-skill-tag" onclick="openSkillDetail('${sid}', event)" title="${currentLang === 'ru' ? 'Открыть скилл' : 'Open skill'}">/${sid}</span>`).join('');
                 return `
                     <div class="pyr-card ${isAaarrr ? 'pyr-aaarrr-card' : ''} ${isDimmed ? 'is-dimmed' : ''}">
@@ -7288,7 +7266,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                             </div>
                         `;
                     }
-                    const isTierOpen = Boolean(q || pyrActiveChain || pyrActiveModel || pyrTierFilter !== "all" || pyrExpandedTiers.has(tier.id));
+                    const isTierOpen = Boolean(q || pyrActiveModel || pyrTierFilter !== "all" || pyrExpandedTiers.has(tier.id));
                     return `
                         <article class="pyr-tier ${isTierOpen ? "" : "is-collapsed"}" data-tier="${tier.id}">
                             <div class="pyr-tier-header">
@@ -7337,13 +7315,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 </div>
 
                 <div class="pyr-chains-bar">
-                    <span class="pyr-chains-label">${escapeHtml(data.chainsTitle)}</span>
-                    ${PYRAMID_CHAINS.map(ch => `
-                        <button type="button" class="pyr-chain-btn ${pyrActiveChain === ch.id ? 'active' : ''}" data-chain-id="${ch.id}">
-                            ${escapeHtml(currentLang === 'ru' ? ch.ruLabel : ch.enLabel)}
-                        </button>
-                    `).join('')}
-                    <span class="pyr-chains-label" style="margin-left: 0.35rem;">${currentLang === 'ru' ? 'Бизнес-модель:' : 'Business Model:'}</span>
+                    <span class="pyr-chains-label">${currentLang === 'ru' ? 'Акцент по модели:' : 'Model Accent:'}</span>
                     ${PYRAMID_MODELS.map(m => `
                         <button type="button" class="pyr-chain-btn ${pyrActiveModel === m.id ? 'active' : ''}" data-model-id="${m.id}">
                             ${escapeHtml(currentLang === 'ru' ? m.ruName : m.enName)}
@@ -7361,8 +7333,8 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <div class="pyr-domain-focus">
                             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                                 <div>
-                                    <strong>${isRu ? 'Модель:' : 'Model:'} ${escapeHtml(isRu ? activeModelObj.ruName : activeModelObj.enName)}</strong>
-                                    <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);margin-left:0.45rem;">${escapeHtml(activeModelObj.examples)}</span>
+                                    <strong>${escapeHtml(isRu ? activeModelObj.ruName : activeModelObj.enName)}</strong>
+                                    <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);margin-left:0.45rem;">${escapeHtml(isRu ? 'Акцент на ключевых метриках · базовые метрики пирамиды тоже остаются в фокусе' : 'Key metrics highlighted · baseline pyramid metrics stay active')}</span>
                                 </div>
                                 <div class="pyr-card-skills">
                                     ${activeModelObj.skills.map(sid => `<span class="pyr-skill-tag" onclick="openSkillDetail('${sid}', event)">/${sid}</span>`).join('')}
@@ -7408,23 +7380,11 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     renderMetricsPyramid();
                 });
             });
-            root.querySelectorAll('[data-chain-id]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const cid = btn.getAttribute('data-chain-id');
-                    pyrActiveChain = pyrActiveChain === cid ? null : cid;
-                    if (pyrActiveChain) {
-                        pyrActiveModel = null;
-                        pyrTierFilter = 'all';
-                    }
-                    renderMetricsPyramid();
-                });
-            });
             root.querySelectorAll('[data-model-id]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const mid = btn.getAttribute('data-model-id');
                     pyrActiveModel = pyrActiveModel === mid ? null : mid;
                     if (pyrActiveModel) {
-                        pyrActiveChain = null;
                         pyrTierFilter = 'all';
                     }
                     renderMetricsPyramid();
