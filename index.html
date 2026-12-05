@@ -8801,7 +8801,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 // Proportional log scale explicitly marked
                 wide = `
                     <svg class="bm-canvas-svg bm-svg-wide" viewBox="0 0 720 225" role="img" aria-label="Usage log scale">
-                        ${defs}${badge}
                         <text x="40" y="24" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)">${isRu ? 'Логарифмическая шкала (×10 на этап):' : 'Logarithmic scale (×10/step):'}</text>
                         <rect x="65" y="160" width="120" height="20" rx="4" fill="var(--bg-secondary)" stroke="var(--border-color)"/>
                         <text x="125" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-primary)">0 ₽</text>
@@ -9933,12 +9932,10 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 const pm = PYRAMID_MODELS.find(x => x.id === mid);
                 const bm = BM_MODELS_V3[mid];
                 if (!pm || !bm) return '';
-                const showBadge = Boolean(bm.roleRu);
                 return `
                     <button type="button" class="bm-chip-item ${mid === selId ? 'active' : ''}" data-bm-model="${mid}">
                         <i class="fa-solid ${bm.icon}"></i>
                         <span>${escapeHtml(isRu ? pm.ruName : pm.enName)}</span>
-                        ${showBadge ? `<span class="bm-layer-tag">${escapeHtml(isRu ? bm.roleRu : bm.roleEn)}</span>` : ''}
                     </button>
                 `;
             };
