@@ -8244,7 +8244,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Покупатель платит чек 6 000 ₽ сразу; с учётом 8% возвратов и 3 820 ₽ COGS вклад до маркетинга = 1 700 ₽',
                     revenueEq: 'Заказы × AOV × (1 − Возвраты%)',
                     killerMetric: 'Возвраты > 8,8% (при 2 заказах) или двойной вычет ДРР внутри вклада при отдельном CAC',
-                    notFit: 'Стоп-порог: 1 заказ на юзера при CAC > 567 ₽ (не сходится LTV/CAC ≥ 3×) или возвраты > 8,8%.',
+                    notFit: '1 заказ на юзера при CAC > 567 ₽ (не сходится LTV/CAC ≥ 3×) или возвраты > 8,8%.',
                     steps: [
                         '1. Единый расклад чека: AOV 6 000 ₽ − 8% возвраты (480 ₽) = 5 520 ₽ чистой выручки.',
                         '2. Вычеты товара/логистики (COGS до маркетинга): 3 820 ₽ → Вклад до CAC = 1 700 ₽ (без дубля рекламы!).',
@@ -8255,7 +8255,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Buyer pays 6,000 ₽; after 8% returns & 3,820 ₽ COGS pre-marketing margin = 1,700 ₽',
                     revenueEq: 'Orders × AOV × (1 − Return%)',
                     killerMetric: 'Returns > 8.8% (at 2 orders) or double-counting ads + CAC',
-                    notFit: 'Stop rule: 1 lifetime order when CAC > 567 ₽ (< 3×) or return rate > 8.8%.',
+                    notFit: '1 lifetime order when CAC > 567 ₽ (< 3×) or return rate > 8.8%.',
                     steps: [
                         '1. Order revenue: 6,000 ₽ AOV − 8% returns (480 ₽) = 5,520 ₽ net revenue.',
                         '2. Pre-marketing COGS + fulfillment: 3,820 ₽ → 1,700 ₽ pre-CAC margin (no double marketing).',
@@ -8271,7 +8271,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Подписчик платит 399 ₽/мес; маржа 300 ₽/мес (после 99 ₽ COGS), привлечение = 1 100 ₽ CAC',
                     revenueEq: 'Активные подписчики × ARPU',
                     killerMetric: 'Отток > 8%/мес или Payback > 6 мес (на 14 мес когорта даёт ≈ +1 630 ₽, на ∞: +3 186 ₽)',
-                    notFit: 'Стоп-порог: частота использования реже 1 раза в месяц или отток > 8%/мес.',
+                    notFit: 'Частота использования реже 1 раза в месяц или отток > 8%/мес.',
                     steps: [
                         '1. Единые входы (иллюстрация): 399 ₽/мес − 99 ₽ COGS = 300 ₽/мес вклада, CAC = 1 100 ₽ (триал 28% по 308 ₽).',
                         '2. Дискретная когорта с 7% оттока окупает CAC на ~4,1 мес; к 14 мес сумма = +1 633 ₽, на ∞ = +3 186 ₽.',
@@ -8282,7 +8282,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Subscriber pays 399 ₽/mo; 300 ₽/mo margin (after 99 ₽ COGS) vs. 1,100 ₽ CAC',
                     revenueEq: 'Active Subscribers × ARPU',
                     killerMetric: 'Churn > 8%/mo or Payback > 6 mo (14-mo cumulative: +1,630 ₽; ∞: +3,186 ₽)',
-                    notFit: 'Stop rule: usage < 1×/month or monthly churn > 8%.',
+                    notFit: 'Usage < 1×/month or monthly churn > 8%.',
                     steps: [
                         '1. Unified inputs: 399 ₽/mo − 99 ₽ COGS = 300 ₽/mo margin, 1,100 ₽ CAC.',
                         '2. Cohort at 7% churn crosses 0 ₽ at 4.1 mo; month 14 = +1,633 ₽; infinite LTV net = +3,186 ₽.',
@@ -8298,7 +8298,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: '5% PRO (1 200 ₽/мес) окупают 95% бесплатных юзеров (19 чел × 15 ₽ COGS = 285 ₽) + Blended CAC',
                     revenueEq: 'Бесплатные юзеры × CR в PRO (%) × ARPPU',
                     killerMetric: 'COGS бесплатных > 25% от цены PRO (напр. тяжёлый LLM/звонок) при CR < 2%',
-                    notFit: 'Стоп-порог: COGS на 1 Free > 25 ₽/мес при CR в PRO ≤ 3% и отсутствии виральности.',
+                    notFit: 'COGS на 1 Free > 25 ₽/мес при CR в PRO ≤ 3% и отсутствии виральности.',
                     steps: [
                         '1. Масштаб воронки: 100% вход 0 ₽ → 95% остаются Free (−15 ₽/мес COGS каждого = 1 425 ₽).',
                         '2. Узкое горлышко: 5% покупают PRO по 1 200 ₽/мес (6 000 ₽) и полностью окупают 95% базы.',
@@ -8309,7 +8309,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: '5% PRO (1,200 ₽/mo) funds 95% free base (19 users × 15 ₽ COGS = 285 ₽) + Blended CAC',
                     revenueEq: 'Free Users × Free-to-PRO CR (%) × ARPPU',
                     killerMetric: 'Free Cost-to-Serve > 25% of PRO price when CR < 2%',
-                    notFit: 'Stop rule: Free COGS > 25 ₽/mo with ≤ 3% CR and zero virality.',
+                    notFit: 'Free COGS > 25 ₽/mo with ≤ 3% CR and zero virality.',
                     steps: [
                         '1. True scale: 100% Free entry → 95% stay free (15 ₽/mo infra each = 1,425 ₽).',
                         '2. Narrow 5% PRO neck (1,200 ₽/mo = 6,000 ₽ revenue) pays for the 95% free base.',
@@ -8325,7 +8325,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Облачная B2B-подписка с жёсткой синхронизацией с Пирамидой: GRR ≥ 85% (Logo Churn ≤ 1,3%/мес)',
                     revenueEq: 'Аккаунты × ACV × NRR',
                     killerMetric: 'Logo Churn > 1,3%/мес (ломает GRR < 85%) или долгий Payback > 12 мес',
-                    notFit: 'Стоп-порог: GRR < 85% (отток > 1,3%/мес) или кастомная доработка > 2 мес на клиента.',
+                    notFit: 'GRR < 85% (отток > 1,3%/мес) или кастомная доработка > 2 мес на клиента.',
                     steps: [
                         '1. Год 1: база даёт 100% ARR и окупает B2B-продажи (Payback ≤ 12 мес).',
                         '2. Единое правило с Пирамидой: +2,1%/мес Expansion (≈ +20% в год) − 1,2%/мес Logo Churn (GRR 86,5%) = 112% NRR.',
@@ -8336,7 +8336,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Cloud B2B software synced with Pyramid: GRR ≥ 85% (Logo Churn ≤ 1.3%/mo)',
                     revenueEq: 'Accounts × ACV × NRR',
                     killerMetric: 'Logo Churn > 1.3%/mo (breaks GRR < 85%) or Payback > 12 mo',
-                    notFit: 'Stop rule: GRR < 85% (> 1.3%/mo logo churn) or custom onboarding > 2 mo.',
+                    notFit: 'GRR < 85% (> 1.3%/mo logo churn) or custom onboarding > 2 mo.',
                     steps: [
                         '1. Year 1: 100% baseline ARR recovers B2B sales & onboarding CAC (≤ 12 mo).',
                         '2. Unified math: +2.1%/mo Expansion (+20%/yr) − 1.2%/mo Logo Churn (86.5% GRR) = 112% NRR.',
@@ -8352,7 +8352,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Оплата строго за объём (лог. шкала: 0 ₽ грант → 500 ₽ → 50 000 ₽ → 250к+ ₽/мес)',
                     revenueEq: 'Потреблённые единицы × Тариф − Сжатие объёмов',
                     killerMetric: 'Сжатие объёмов клиентом (оптимизация) + отток > 2,5%/мес или COGS GPU > 40%',
-                    notFit: 'Стоп-порог: чистый отток + сжатие > 2,5%/мес при отсутствии годовых коммитов.',
+                    notFit: 'Чистый отток + сжатие > 2,5%/мес при отсутствии годовых коммитов.',
                     steps: [
                         '1. Логарифмическая шкала роста (×10 на шаг): старт 0 ₽ → пилот 500 ₽ → прод 50 000 ₽/мес.',
                         '2. В калькулятор добавлен главный риск модели: сжатие объёмов (клиент оптимизирует запросы на 1%/мес).',
@@ -8363,7 +8363,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Pay strictly by usage (log scale: 0 ₽ → 500 ₽ → 50k ₽ → 250k+ ₽/mo)',
                     revenueEq: 'Units × Rate − Contraction%',
                     killerMetric: 'Usage contraction + churn > 2.5%/mo or compute COGS > 40%',
-                    notFit: 'Stop rule: Churn + contraction > 2.5%/mo without annual commits.',
+                    notFit: 'Churn + contraction > 2.5%/mo without annual commits.',
                     steps: [
                         '1. Log-scale ramp (×10/step): 0 ₽ grant → 500 ₽ pilot → 50k ₽/mo prod.',
                         '2. Models real contraction risk (clients optimizing prompts/calls by 1%/mo).',
@@ -8379,7 +8379,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'На заказе 1 000 ₽: 720 ₽ селлеру; 150 ₽ комиссия − 130 ₽ логистика = 20 ₽ вклада (2% GMV до CAC)',
                     revenueEq: '(GMV × Take Rate %) − Логистика и ПВЗ',
                     killerMetric: 'Логистика + возвраты > комиссии (вывод вклада падает ниже 2% GMV) и кассовый разрыв',
-                    notFit: 'Стоп-порог: чистый вклад до CAC < 2% GMV или 2-сторонний CAC > LTV/3.',
+                    notFit: 'Чистый вклад до CAC < 2% GMV или 2-сторонний CAC > LTV/3.',
                     steps: [
                         '1. Делёж 1 000 ₽ заказа: 720 ₽ уходят селлеру за товар (не доход площадки!), 150 ₽ комиссия (15%), 130 ₽ логистика.',
                         '2. Главный вывод до CAC: 150 ₽ − 130 ₽ = 20 ₽ вклада площадки (2% от GMV); C2C добавляет эскроу.',
@@ -8390,7 +8390,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'On 1,000 ₽ order: 720 ₽ seller | 150 ₽ fee − 130 ₽ logistics = 20 ₽ margin (2% GMV)',
                     revenueEq: '(GMV × Take Rate %) − Fulfillment',
                     killerMetric: 'Fulfillment + returns > commission (< 2% GMV pre-CAC margin)',
-                    notFit: 'Stop rule: pre-CAC margin < 2% GMV or 2-sided CAC > LTV/3.',
+                    notFit: 'Pre-CAC margin < 2% GMV or 2-sided CAC > LTV/3.',
                     steps: [
                         '1. 1,000 ₽ order split: 720 ₽ seller payout, 150 ₽ commission (15%), 130 ₽ logistics.',
                         '2. Core takeaway: 150 − 130 = 20 ₽ pre-CAC contribution (2% GMV); C2C adds escrow.',
@@ -8406,7 +8406,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Продавцы/профи платят за лид или буст (4 000 ₽/мес при 45% лидов со звонком); сделка МИМО площадки',
                     revenueEq: 'Объявления + (Лиды × Доля звонков × CPL) + Бусты',
                     killerMetric: 'Доля звонков/откликов < 25% → мастера уходят, отток профи > 10%/мес',
-                    notFit: 'Стоп-порог: конверсия в реальный звонок < 25% или отток профи > 10%/мес.',
+                    notFit: 'Конверсия в реальный звонок < 25% или отток профи > 10%/мес.',
                     steps: [
                         '1. Сделка и деньги идут мимо площадки (частники за 0 ₽ решают холодный старт).',
                         '2. Главный рычаг в калькуляторе: доля качественных лидов со звонком (45% — норма, < 25% — риск!).',
@@ -8417,7 +8417,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Sellers pay per qualified lead/boost (4,000 ₽/mo at 45% call rate); cash goes OFF-platform',
                     revenueEq: 'Listings + (Leads × Call Rate × CPL) + Boosts',
                     killerMetric: 'Qualified call rate < 25% or monthly seller churn > 10%',
-                    notFit: 'Stop rule: qualified call rate < 25% or seller churn > 10%/mo.',
+                    notFit: 'Qualified call rate < 25% or seller churn > 10%/mo.',
                     steps: [
                         '1. Cash trades off-platform; 0 ₽ private posts seed buyer supply.',
                         '2. Dedicated risk input: % of leads converting to real calls (45% ok, < 25% kills supply).',
@@ -8433,7 +8433,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Бесплатный сервис для юзеров; рекламодатели платят на аукционе (Слот #1 = Ставка #2 + 1 ₽)',
                     revenueEq: '(Показы × Ad Load × Fill Rate / 1000) × CPM',
                     killerMetric: 'Ad Load > 15% выдачи убивает органику и D30 Retention юзеров',
-                    notFit: 'Стоп-порог: MAU < 100k (нет ликвидности аукциона) или Ad Load > 15% роняет Retention.',
+                    notFit: 'MAU < 100k (нет ликвидности аукциона) или Ad Load > 15% роняет Retention.',
                     steps: [
                         '1. Аукцион слотов: победитель платит цену конкурента ниже + 1 ₽.',
                         '2. Денежная отдача: 450 ₽ RPM − 110 ₽ TAC/серверы = 340 ₽ вклада на 1 000 показов.',
@@ -8444,7 +8444,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Free for users; advertisers bid in auction (Slot #1 pays Bid #2 + 1 ₽)',
                     revenueEq: '(Views × Ad Load × Fill Rate / 1000) × CPM',
                     killerMetric: 'Ad Load > 15% killing organic CR & user retention',
-                    notFit: 'Stop rule: low traffic liquidity (< 100k MAU) or Ad Load > 15%.',
+                    notFit: 'Low traffic liquidity (< 100k MAU) or Ad Load > 15%.',
                     steps: [
                         '1. Multi-slot auction: top slot pays second-highest bid + 1 ₽.',
                         '2. Unit math: 450 ₽ RPM − 110 ₽ TAC/infra = 340 ₽ margin per 1k views.',
@@ -8460,7 +8460,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Карты: 1,8% комиссия − 1,0% кэшбэк = 0,8% (8 ₽ с 1 000 ₽); Кредит: +22 − 12 фонд − 4 NPL = 6% NIM',
                     revenueEq: 'TPV × Чистая ставка% + Портфель × (Доход − Фонд − NPL)',
                     killerMetric: 'Потери NPL > 8% (переводят кредит в убыток!) или фондирование > 15%',
-                    notFit: 'Стоп-порог: просрочка NPL > 8% годовых или стоимость фондирования > доходности − 4%.',
+                    notFit: 'Просрочка NPL > 8% годовых или стоимость фондирования > доходности − 4%.',
                     steps: [
                         '1. Карточный эквайринг (1 000 ₽): 18 ₽ комиссии делят Эмитент, Эквайер и ПС; −10 ₽ кэшбэка = ~8 ₽.',
                         '2. Кредитный портфель (100 ₽): +22 ₽ доход − 12 ₽ фондирование − 4 ₽ NPL = +6 ₽ (6% NIM).',
@@ -8471,7 +8471,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Cards: 1.8% − 1.0% cashback = 0.8% net; Credit: 22% yield − 12% funding − 4% NPL = 6% NIM',
                     revenueEq: 'TPV × Net% + Loan Balance × (Yield − Funding − NPL)',
                     killerMetric: 'NPL defaults > 8% (turns portfolio negative!) or funding spike > 15%',
-                    notFit: 'Stop rule: NPL > 8%/yr or NIM < 4% after cost of funds.',
+                    notFit: 'NPL > 8%/yr or NIM < 4% after cost of funds.',
                     steps: [
                         '1. Card fee (1,000 ₽): 18 ₽ fee minus ~10 ₽ cashback = ~8 ₽ net.',
                         '2. Credit book (100 ₽): 22 ₽ yield − 12 ₽ funding − 4 ₽ NPL = 6 ₽ NIM.',
@@ -8487,7 +8487,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Клиент платит 2 000 ₽ партнёру; RevShare 50/50 при Attach Rate 2,5% и цене интеграции/промо ≠ 0',
                     revenueEq: 'Чеки партнёра × Наша доля% × Attach Rate − Интеграция/Промо',
                     killerMetric: 'Attach Rate < 1,5% базы партнёра (API интеграция не окупается)',
-                    notFit: 'Стоп-порог: Attach Rate < 1,5% или затраты на API/промо > LTV/3 (никогда не равно 0!).',
+                    notFit: 'Attach Rate < 1,5% или затраты на API/промо > LTV/3 (никогда не равно 0!).',
                     steps: [
                         '1. Деньги проходят через витрину партнёра: при RevShare 50% вы получаете 1 000 ₽ с чека 2 000 ₽.',
                         '2. Главная метрика риска: Attach Rate (сколько % базы партнёра реально покупают сервис, напр. 2,5%).',
@@ -8498,7 +8498,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'User pays 2,000 ₽ via partner; 50% RevShare at 2.5% Attach Rate & non-zero promo/API cost',
                     revenueEq: 'Partner Sales × Our Share % × Attach Rate − API/Promo',
                     killerMetric: 'Attach rate < 1.5% making API integration unprofitable',
-                    notFit: 'Stop rule: Attach rate < 1.5% or API/promo CAC > LTV/3 (never zero!).',
+                    notFit: 'Attach rate < 1.5% or API/promo CAC > LTV/3 (never zero!).',
                     steps: [
                         '1. Checkout sits in partner app: 50% RevShare gives 1,000 ₽ on 2,000 ₽ order.',
                         '2. Core risk input: partner Attach Rate (2.5% target; < 1.5% fails payback).',
@@ -8514,7 +8514,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: '1 витрина (1P 450 ₽ + 3P/Реклама 470 ₽ × 80% инкр. − 120 ₽ субсидии = 706 ₽/мес вклада)',
                     revenueEq: 'Поток 1 + (Поток 2 × Инкрементальность%) − Субсидии/Каннибализация',
                     killerMetric: 'Инкрементальность < 60% или субсидии доставки > 30% вклада съедают маржу 1P',
-                    notFit: 'Стоп-порог: инкрементальность 2-го потока < 50% или субсидии > чистой добавки.',
+                    notFit: 'Инкрементальность 2-го потока < 50% или субсидии > чистой добавки.',
                     steps: [
                         '1. Валовая выручка 450 + 470 = 920 ₽, НО 20% заказов 3P отбирают свой же товар (каннибализация).',
                         '2. С учётом 80% инкрементальности и −120 ₽ промо/доставки реальный вклад = 706 ₽/мес.',
@@ -8525,7 +8525,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: '1 product (450 ₽ 1P + 470 ₽ 3P/Ads × 80% incrementality − 120 ₽ subsidy = 706 ₽/mo margin)',
                     revenueEq: 'Stream 1 + (Stream 2 × Incrementality%) − Subsidies',
                     killerMetric: 'Incrementality < 60% or shipping subsidies > 30% of net margin',
-                    notFit: 'Stop rule: 2nd stream incrementality < 50% or subsidies exceed gain.',
+                    notFit: '2nd stream incrementality < 50% or subsidies exceed gain.',
                     steps: [
                         '1. Gross streams sum to 920 ₽, but 20% cannibalizes existing 1P sales.',
                         '2. At 80% incrementality minus 120 ₽ bundle subsidy, real margin = 706 ₽/mo.',
@@ -8541,7 +8541,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Переток по Единому ID (Маркет 400 ₽ + Банк 450 ₽ − Кэшбэк 200 ₽ = 650 ₽/мес; CAC перелива = 350 ₽)',
                     revenueEq: 'Сервис А + Переток Б − Кэшбэк/Доставка vs (CAC входа + CAC перелива)',
                     killerMetric: 'Стоимость перелива CAC_cross + кэшбэк > прироста от второго сервиса',
-                    notFit: 'Стоп-порог: суммарный CAC_перелива + кэшбэк > 40% добавленной маржи или отток > 5%/мес.',
+                    notFit: 'Суммарный CAC_перелива + кэшбэк > 40% добавленной маржи или отток > 5%/мес.',
                     steps: [
                         '1. Миф про «перелив бесплатно (CAC = 0)» убран: переток стоит кэшбэка/промо (CAC_cross = 350 ₽ vs 1 800 ₽ холодного).',
                         '2. На 1 клиента в месяц: +400 ₽ Маркет + 450 ₽ Банк − 200 ₽ субсидии лояльности = +650 ₽ вклада.',
@@ -8552,7 +8552,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     whoPays: 'Single ID network (Retail 400 ₽ + Bank 450 ₽ − Cashback 200 ₽ = 650 ₽/mo; Cross-CAC = 350 ₽ ≠ 0)',
                     revenueEq: 'App A + Cross-App B − Subsidies vs (Entry CAC + Cross-CAC)',
                     killerMetric: 'Cross-CAC + cashback subsidies exceeding incremental cross-product profit',
-                    notFit: 'Stop rule: Cross-CAC + cashback > 40% incremental margin or network churn > 5%/mo.',
+                    notFit: 'Cross-CAC + cashback > 40% incremental margin or network churn > 5%/mo.',
                     steps: [
                         '1. No "CAC = 0" myth: cross-activation costs cashback + promo (350 ₽ Cross-CAC vs 1,800 ₽ cold).',
                         '2. Monthly net contribution: +400 ₽ Retail + 450 ₽ Bank − 200 ₽ loyalty subsidy = +650 ₽/mo.',
@@ -10015,9 +10015,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                                 <span style="font-size:12px;color:var(--text-muted);margin-right:0.2rem;">${isRu ? 'Связанные скиллы:' : 'Related skills:'}</span>
                                 ${selPm.skills.map(sid => `<span class="pyr-skill-tag" onclick="openSkillDetail('${sid}', event)">/${sid}</span>`).join('')}
                             </div>
-                            <button type="button" class="pyr-chip-btn" id="bm-load-into-sandbox-btn">
-                                ${isRu ? 'Посчитать в конструкторе ↓' : 'Open in Calculator ↓'}
-                            </button>
                         </div>
                     </div>
                 </section>
@@ -10088,9 +10085,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
 
                     ${renderCompareGridHtml()}
 
-                    <div class="bm-illus-note">
-                        <span>${isRu ? 'Нишевые модели (справочно): 1) Виртуальные товары / донаты (до 95% маржа, 1–3% платящих), 2) Данные и IP-лицензии (оплата за доступ и роялти с жёстким комплаенсом), 3) Железо + сервис (razor-blade: низкая маржа устройства окупается подпиской на расходники).' : 'Niche models: 1) Virtual goods (~95% margin, 1–3% payers), 2) Data/IP licensing, 3) Hardware + consumable subscription.'}</span>
-                    </div>
                 </section>
             `;
 
