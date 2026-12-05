@@ -23,7 +23,7 @@
     <style>
         /* ── Editorial Design System ───────────────────────────────────────── */
         :root {
-            /* Light — Warm Paper + Modern UI */
+            /* Light - Warm Paper + Modern UI */
             --bg-primary: #fdfbf8;
             --bg-secondary: #f5f2ed;
             --bg-tertiary: #ede8e0;
@@ -51,7 +51,7 @@
         }
 
         [data-theme="dark"] {
-            /* Dark — Deep Ink + Warm Accents */
+            /* Dark - Deep Ink + Warm Accents */
             --bg-primary: #0f0e0d;
             --bg-secondary: #171614;
             --bg-tertiary: #1f1e1b;
@@ -1447,7 +1447,7 @@
                 font-size: 0.85rem;
 
             }
-            /* Hide text labels in header buttons — icon only */
+            /* Hide text labels in header buttons - icon only */
             #theme-text, #lang-text { display: none; }
             .version { display: none; }
 
@@ -1472,7 +1472,7 @@
             }
             .sidebar-section { min-width: unset; flex: none; width: 100%; }
 
-            /* Preset buttons — larger touch targets */
+            /* Preset buttons - larger touch targets */
             .preset-btn { padding: 0.55rem 0.75rem; font-size: 0.82rem; min-height: 40px; }
 
             /* Content area */
@@ -1561,7 +1561,7 @@
                 display: flex !important;
             }
 
-            /* ── Picker row (IDE selector) — slides in from top ── */
+            /* ── Picker row (IDE selector) - slides in from top ── */
             .mob-bar-picker {
                 display: flex;
                 align-items: center;
@@ -1587,7 +1587,7 @@
                 padding: 0.7rem 1rem;
             }
 
-            /* ── Summary row (count + trigger) — fades out ── */
+            /* ── Summary row (count + trigger) - fades out ── */
             .mob-bar-summary {
                 display: flex;
                 align-items: center;
@@ -5672,7 +5672,7 @@
             if (target === 'cursor') {
                 const folder = zip.folder(".cursor/rules");
                 selectedList.forEach(s => {
-                    const ruleContent = `---\ndescription: ${getSkillDesc(s)}\nglobs: *\n---\n\n# /${s.id} — ${getSkillName(s)}\n\n${getSkillContent(s)}`;
+                    const ruleContent = `---\ndescription: ${getSkillDesc(s)}\nglobs: *\n---\n\n# /${s.id} - ${getSkillName(s)}\n\n${getSkillContent(s)}`;
                     folder.file(`${s.id}.mdc`, ruleContent);
                 });
             } else if (target === 'agents') {
@@ -5684,38 +5684,38 @@
             } else if (target === 'vscode') {
                 const folder = zip.folder(".clinerules.d");
                 selectedList.forEach(s => {
-                    folder.file(`${s.id}.md`, `# /${s.id} — ${getSkillName(s)}\n\n${getSkillContent(s)}`);
+                    folder.file(`${s.id}.md`, `# /${s.id} - ${getSkillName(s)}\n\n${getSkillContent(s)}`);
                 });
             } else if (target === 'copilot') {
                 const folder = zip.folder(".github/copilot-instructions.d");
                 selectedList.forEach(s => {
-                    folder.file(`${s.id}.md`, `# /${s.id} — ${getSkillName(s)}\n\n${getSkillContent(s)}`);
+                    folder.file(`${s.id}.md`, `# /${s.id} - ${getSkillName(s)}\n\n${getSkillContent(s)}`);
                 });
             } else if (target === 'windsurf') {
                 const folder = zip.folder(".windsurfrules.d");
                 selectedList.forEach(s => {
-                    folder.file(`${s.id}.md`, `# /${s.id} — ${getSkillName(s)}\n\n${getSkillContent(s)}`);
+                    folder.file(`${s.id}.md`, `# /${s.id} - ${getSkillName(s)}\n\n${getSkillContent(s)}`);
                 });
             } else if (target === 'aider') {
                 const folder = zip.folder("conventions.d");
                 selectedList.forEach(s => {
-                    folder.file(`${s.id}.md`, `# /${s.id} — ${getSkillName(s)}\n\n${getSkillContent(s)}`);
+                    folder.file(`${s.id}.md`, `# /${s.id} - ${getSkillName(s)}\n\n${getSkillContent(s)}`);
                 });
             } else if (target === 'pi') {
                 const folder = zip.folder("skills");
                 selectedList.forEach(s => {
-                    folder.file(`${s.id}.md`, `# /${s.id} — ${getSkillName(s)}\n\n${getSkillContent(s)}`);
+                    folder.file(`${s.id}.md`, `# /${s.id} - ${getSkillName(s)}\n\n${getSkillContent(s)}`);
                 });
             } else if (target === 'claudeprompt') {
                 const folder = zip.folder(".claude/skills");
                 selectedList.forEach(s => {
-                    folder.file(`${s.id}.md`, `# /${s.id} — ${getSkillName(s)}\n\n${getSkillContent(s)}`);
+                    folder.file(`${s.id}.md`, `# /${s.id} - ${getSkillName(s)}\n\n${getSkillContent(s)}`);
                 });
             } else {
                 // Universal Markdown (ChatGPT / Claude Web / Custom)
                 const folder = zip.folder("skills");
                 selectedList.forEach(s => {
-                    folder.file(`${s.id}.md`, `# /${s.id} — ${getSkillName(s)}\n\n> **Описание:** ${getSkillDesc(s)}\n> **Домен:** ${getPresetLabel(s.preset || 'core')}\n\n---\n\n${getSkillContent(s)}`);
+                    folder.file(`${s.id}.md`, `# /${s.id} - ${getSkillName(s)}\n\n> **Описание:** ${getSkillDesc(s)}\n> **Домен:** ${getPresetLabel(s.preset || 'core')}\n\n---\n\n${getSkillContent(s)}`);
                 });
             }
 
@@ -5842,7 +5842,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             'ltv-cac': {
                 formula: 'LTV / CAC Ratio',
-                ru: { benchmark: 'Здоровый ориентир: ≥ 3×; < 1.5× — рост сжигает деньги; > 5× — недоинвестируете в каналы', trap: 'Оптимистичный LTV на короткой 2-месячной выборке даёт ложные 5×', tools: 'Power BI, DataLens, Metabase' },
+                ru: { benchmark: 'Здоровый ориентир: ≥ 3×; < 1.5× - рост сжигает деньги; > 5× - недоинвестируете в каналы', trap: 'Оптимистичный LTV на короткой 2-месячной выборке даёт ложные 5×', tools: 'Power BI, DataLens, Metabase' },
                 en: { benchmark: 'Healthy target: ≥ 3×; < 1.5× burns cash; > 5× often means under-investing in growth', trap: 'Extrapolating LTV from tiny early cohorts produces fake high ratios', tools: 'Power BI, DataLens, Metabase' }
             },
             'cac-payback': {
@@ -5852,8 +5852,8 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             'arppu': {
                 formula: 'ARPPU = Total Revenue / Unique Paying Users',
-                ru: { benchmark: 'Показывает реальную платёжеспособность ядра клиентов и силу апселлов', trap: 'Один китовый Enterprise-клиент может исказить среднее — проверяйте медиану', tools: 'Биллинг, Amplitude' },
-                en: { benchmark: 'Shows monetization power of actual payers and upsell depth', trap: 'A single whale account skews mean ARPPU — also check median', tools: 'Billing, Amplitude' }
+                ru: { benchmark: 'Показывает реальную платёжеспособность ядра клиентов и силу апселлов', trap: 'Один китовый Enterprise-клиент может исказить среднее - проверяйте медиану', tools: 'Биллинг, Amplitude' },
+                en: { benchmark: 'Shows monetization power of actual payers and upsell depth', trap: 'A single whale account skews mean ARPPU - also check median', tools: 'Billing, Amplitude' }
             },
             'burn-rate': {
                 formula: 'Gross Burn Rate = Total Monthly Cash Outflow',
@@ -5897,7 +5897,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             'capex': {
                 formula: 'CAPEX = Чистый ФОТ команды × Коэф. загрузки (1.3) × Буфер рисков (1.25)',
-                ru: { benchmark: 'Цена входа в фичу; ориентир для MVP — укладываться в 1–2 месяца окупаемости после старта', trap: 'Считать только часы разработчиков, забыв про аналитику, дизайн, QA и митинги', tools: 'Jira + ставки ФОТ' },
+                ru: { benchmark: 'Цена входа в фичу; ориентир для MVP - укладываться в 1–2 месяца окупаемости после старта', trap: 'Считать только часы разработчиков, забыв про аналитику, дизайн, QA и митинги', tools: 'Jira + ставки ФОТ' },
                 en: { benchmark: 'One-off build budget adjusted for team overhead (×1.3) and unknowns (+25%)', trap: 'Counting only coding hours while ignoring QA, design, meetings & approvals', tools: 'Jira + Payroll Rates' }
             },
             'cogs': {
@@ -5922,12 +5922,12 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             'roi': {
                 formula: 'ROI = (Валовый эффект − OPEX − CAPEX) / (CAPEX + OPEX) × 100%',
-                ru: { benchmark: 'ROI > 0% за горизонт 12 мес. — проект окупился; для ставок роста целят в ≥ 100%', trap: 'Считать эффект по выручке, а не по валовой марже — завышает ROI в 2–4 раза', tools: 'Бизнес-кейс + Power BI / DataLens' },
+                ru: { benchmark: 'ROI > 0% за горизонт 12 мес. - проект окупился; для ставок роста целят в ≥ 100%', trap: 'Считать эффект по выручке, а не по валовой марже - завышает ROI в 2–4 раза', tools: 'Бизнес-кейс + Power BI / DataLens' },
                 en: { benchmark: 'ROI > 0% over 12m breaks even; growth bets typically target ≥ 100%', trap: 'Using gross revenue instead of gross margin exaggerates feature ROI', tools: 'Business Case + BI' }
             },
             'project-payback': {
                 formula: 'Payback = CAPEX / (Ежемесячная прибыль − Ежемесячный OPEX) (+ TTM до релиза)',
-                ru: { benchmark: 'Хороший ориентир для фичи: 3–9 мес. после релиза (свыше 12 мес. — режьте до MVP)', trap: 'Забывать, что во время разработки (TTM) прибыль = 0', tools: 'Паспорт фичи + P&L' },
+                ru: { benchmark: 'Хороший ориентир для фичи: 3–9 мес. после релиза (свыше 12 мес. - режьте до MVP)', trap: 'Забывать, что во время разработки (TTM) прибыль = 0', tools: 'Паспорт фичи + P&L' },
                 en: { benchmark: 'Target 3–9 months post-launch; > 12 months calls for MVP scope cuts', trap: 'Forgetting zero revenue during pre-launch TTM weeks', tools: 'Feature Passport + P&L' }
             },
             'cost-of-delay': {
@@ -5937,7 +5937,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             'romi-roas': {
                 formula: 'ROMI = (Выручка − Маркетинг) / Маркетинг × 100%; ROAS = Выручка / Маркетинг',
-                ru: { benchmark: 'ROMI > 0% (ROAS > 100%) — базовый порог, но оценивайте на маржинальной прибыли', trap: 'Брендовый поиск даёт искусственно высокий ROAS, забирая органических клиентов', tools: 'Яндекс Метрика, GA4, CRM' },
+                ru: { benchmark: 'ROMI > 0% (ROAS > 100%) - базовый порог, но оценивайте на маржинальной прибыли', trap: 'Брендовый поиск даёт искусственно высокий ROAS, забирая органических клиентов', tools: 'Яндекс Метрика, GA4, CRM' },
                 en: { benchmark: 'ROMI > 0% (ROAS > 100%), always adjust for product gross margin', trap: 'Branded search ads claim credit for users who would convert organically', tools: 'GA4 / Metrica, CRM' }
             },
             'drr': {
@@ -6012,22 +6012,22 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             'ttv': {
                 formula: 'Time to Value = Время(Первое ценное действие) − Время(Регистрация)',
-                ru: { benchmark: 'PLG / B2C: минуты; B2B SaaS: ≤ 7–14 дней', trap: 'Усреднять TTV по всем юзерам — используйте медиану или p75', tools: 'Amplitude, Mixpanel, PostHog' },
-                en: { benchmark: 'PLG / B2C: minutes; B2B SaaS: ≤ 7–14 days', trap: 'Means get skewed by dormant signups — track median & p75', tools: 'Amplitude, Mixpanel, PostHog' }
+                ru: { benchmark: 'PLG / B2C: минуты; B2B SaaS: ≤ 7–14 дней', trap: 'Усреднять TTV по всем юзерам - используйте медиану или p75', tools: 'Amplitude, Mixpanel, PostHog' },
+                en: { benchmark: 'PLG / B2C: minutes; B2B SaaS: ≤ 7–14 days', trap: 'Means get skewed by dormant signups - track median & p75', tools: 'Amplitude, Mixpanel, PostHog' }
             },
             'onboarding-completion': {
                 formula: 'Onboarding CR = Прошедшие все шаги онбординга / Начавшие × 100%',
-                ru: { benchmark: 'Сокращайте число обязательных полей; лучший онбординг — сразу в действие', trap: 'Высокий процент прохождения длинных слайдеров не даёт ценности, если юзер сразу уходит', tools: 'Яндекс Метрика, AppMetrica, Amplitude' },
+                ru: { benchmark: 'Сокращайте число обязательных полей; лучший онбординг - сразу в действие', trap: 'Высокий процент прохождения длинных слайдеров не даёт ценности, если юзер сразу уходит', tools: 'Яндекс Метрика, AppMetrica, Amplitude' },
                 en: { benchmark: 'Trim mandatory steps; teach through real product action', trap: 'High swipe-through on intro tooltips correlates poorly with retention', tools: 'Amplitude, PostHog, AppMetrica' }
             },
             'd7-d30': {
                 formula: 'Dn Retention = Активные на день N / Размер когорты дня 0 × 100%',
-                ru: { benchmark: 'Ключевой критерий Product-Market Fit — выход кривой удержания на горизонтальное плато', trap: 'Засчитывать фоновый пуш/открытие письма как возврат в продукт', tools: 'Amplitude, Mixpanel, PostHog' },
+                ru: { benchmark: 'Ключевой критерий Product-Market Fit - выход кривой удержания на горизонтальное плато', trap: 'Засчитывать фоновый пуш/открытие письма как возврат в продукт', tools: 'Amplitude, Mixpanel, PostHog' },
                 en: { benchmark: 'Key PMF proof: retention curve flattens into a stable horizontal plateau', trap: 'Counting passive push opens or email clicks as active product retention', tools: 'Amplitude, Mixpanel, PostHog' }
             },
             'cohort-retention': {
                 formula: 'Таблица удержания когорт по дате регистрации / первой покупки',
-                ru: { benchmark: 'Показывает, становятся ли новые релизы полезнее старых (кривые идут выше)', trap: 'Смотреть только общий Retention без когорт — старые фанаты маскируют провал у новичков', tools: 'Amplitude, Mixpanel, DWH' },
+                ru: { benchmark: 'Показывает, становятся ли новые релизы полезнее старых (кривые идут выше)', trap: 'Смотреть только общий Retention без когорт - старые фанаты маскируют провал у новичков', tools: 'Amplitude, Mixpanel, DWH' },
                 en: { benchmark: 'Compares cohort curves across releases to verify real product improvement', trap: 'Blended retention hides worsening new-user retention behind loyal veterans', tools: 'Amplitude, Mixpanel, DWH' }
             },
             'reactivation-rate': {
@@ -6042,7 +6042,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             'session-duration': {
                 formula: 'Avg Session Duration = Общее время активных сессий / Число сессий',
-                ru: { benchmark: 'Для медиа/игр — «чем больше, тем лучше»; для утилит/B2B — быстрое решение лучше долгого', trap: 'Рост длительности в сервисе заказа может означать, что люди запутались в UX', tools: 'Яндекс Метрика, GA4, Amplitude' },
+                ru: { benchmark: 'Для медиа/игр - «чем больше, тем лучше»; для утилит/B2B - быстрое решение лучше долгого', trap: 'Рост длительности в сервисе заказа может означать, что люди запутались в UX', tools: 'Яндекс Метрика, GA4, Amplitude' },
                 en: { benchmark: 'Good when higher for media/gaming; bad if utility users are stuck searching', trap: 'Longer sessions in checkout or SaaS often signal UX friction, not engagement', tools: 'GA4, Metrica, Amplitude' }
             },
             'dau-mau': {
@@ -6077,7 +6077,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             'k-factor': {
                 formula: 'K-Factor = Приглашений на юзера × Конверсия приглашения',
-                ru: { benchmark: 'K ≥ 1 — взрывной виральный рост; K = 0.2–0.5 — бесплатно снижает общий CAC на 20–40%', trap: 'Краткосрочный всплеск в первую неделю без учёта скорости цикла виральности', tools: 'События приглашений + биллинг' },
+                ru: { benchmark: 'K ≥ 1 - взрывной виральный рост; K = 0.2–0.5 - бесплатно снижает общий CAC на 20–40%', trap: 'Краткосрочный всплеск в первую неделю без учёта скорости цикла виральности', tools: 'События приглашений + биллинг' },
                 en: { benchmark: 'K ≥ 1 gives exponential viral growth; 0.2–0.5 subsidizes paid CAC', trap: 'Ignoring viral cycle time (1 day vs 60 days makes huge growth difference)', tools: 'Referral Events + Billing' }
             },
             'core-action': {
@@ -6098,11 +6098,11 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             'time-to-complete': {
                 formula: 'Time to Complete = Время окончания сценария − Время старта сценария',
                 ru: { benchmark: 'Смотрите медиану и p90; для рабочих B2B-инструментов это прямая экономия времени клиента', trap: 'Оценивать по среднему, когда 10% людей отвлекаются и оставляют вкладку открытой на час', tools: 'Amplitude, UX-исследования' },
-                en: { benchmark: 'Track median & p90; directly quantifies productivity gains for B2B users', trap: 'Tab-idle outliers ruin mean completion times — filter idle gaps or use median', tools: 'Amplitude, Usability Testing' }
+                en: { benchmark: 'Track median & p90; directly quantifies productivity gains for B2B users', trap: 'Tab-idle outliers ruin mean completion times - filter idle gaps or use median', tools: 'Amplitude, Usability Testing' }
             },
             'nsm': {
                 formula: 'North Star Metric = Единая метрика ценности, полученной пользователем',
-                ru: { benchmark: 'Должна коррелировать с долгосрочной выручкой, но отражать пользу (напр. «оплаченные заказы вовремя»)', trap: 'Выбрать чистую выручку как NSM — команда начнёт душить продукт платными пейволлами в ущерб удержанию', tools: 'Power BI, DataLens, Metabase' },
+                ru: { benchmark: 'Должна коррелировать с долгосрочной выручкой, но отражать пользу (напр. «оплаченные заказы вовремя»)', trap: 'Выбрать чистую выручку как NSM - команда начнёт душить продукт платными пейволлами в ущерб удержанию', tools: 'Power BI, DataLens, Metabase' },
                 en: { benchmark: 'Captures real user value delivered AND predicts long-term revenue', trap: 'Using raw revenue as NSM encourages short-term dark patterns over retention', tools: 'Power BI, DataLens, Metabase' }
             },
             'nps': {
@@ -6117,7 +6117,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             'ces': {
                 formula: 'CES = Средний балл усилий («Насколько легко было решить задачу?»)',
-                ru: { benchmark: 'Один из лучших предикторов оттока — сложный продукт бросают даже при хорошем бренде', trap: 'Опрашивать только тех, кто дошёл до конца сценария, игнорируя бросивших', tools: 'In-app микроопросы, Hotjar' },
+                ru: { benchmark: 'Один из лучших предикторов оттока - сложный продукт бросают даже при хорошем бренде', trap: 'Опрашивать только тех, кто дошёл до конца сценария, игнорируя бросивших', tools: 'In-app микроопросы, Hotjar' },
                 en: { benchmark: 'Strong churn predictor; high friction pushes users away quietly', trap: 'Surveying only completers misses the users who abandoned due to high effort', tools: 'In-app Microsurveys, Hotjar' }
             },
             'user-feedback': {
@@ -6152,8 +6152,8 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             'wip': {
                 formula: 'WIP = Количество задач в активной работе одновременно',
-                ru: { benchmark: 'Закон Литтла: рост WIP линейно увеличивает Cycle Time — ограничивайте WIP-лимитами', trap: 'Разработчики начинают 5 задач сразу, но ни одна не доходит до прода месяцами', tools: 'Jira / Kanban-доска' },
-                en: { benchmark: 'Little’s Law: higher WIP stretches Cycle Time — enforce strict WIP limits', trap: 'Starting 5 parallel features results in 0 shipped value by sprint end', tools: 'Jira / Kanban Board' }
+                ru: { benchmark: 'Закон Литтла: рост WIP линейно увеличивает Cycle Time - ограничивайте WIP-лимитами', trap: 'Разработчики начинают 5 задач сразу, но ни одна не доходит до прода месяцами', tools: 'Jira / Kanban-доска' },
+                en: { benchmark: 'Little’s Law: higher WIP stretches Cycle Time - enforce strict WIP limits', trap: 'Starting 5 parallel features results in 0 shipped value by sprint end', tools: 'Jira / Kanban Board' }
             },
             'work-item-age': {
                 formula: 'Work Item Age = Сегодня − Дата старта ещё не завершённой задачи',
@@ -6207,7 +6207,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             'saturation': {
                 formula: 'Saturation = % загрузки узких ресурсов (CPU, RAM, диск, пул БД, очереди)',
-                ru: { benchmark: 'При загрузке > 75–80% задержки начинают расти нелинейно — пора масштабировать', trap: 'Ориентироваться только на средний CPU, когда кончился пул соединений к БД', tools: 'Prometheus, Grafana, Zabbix' },
+                ru: { benchmark: 'При загрузке > 75–80% задержки начинают расти нелинейно - пора масштабировать', trap: 'Ориентироваться только на средний CPU, когда кончился пул соединений к БД', tools: 'Prometheus, Grafana, Zabbix' },
                 en: { benchmark: 'Above 75–80% utilization, tail latency spikes exponentially', trap: 'Checking only CPU while DB connection pool or disk I/O is saturated', tools: 'Prometheus, Grafana, Zabbix' }
             },
             'client-error-rate': {
@@ -6223,7 +6223,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             'core-web-vitals': {
                 formula: 'LCP ≤ 2.5с (загрузка), INP ≤ 200мс (отклик), CLS ≤ 0.1 (сдвиги)',
                 ru: { benchmark: 'Реальная скорость глазами пользователя; прямо влияет на SEO и конверсию лендингов', trap: 'Тестировать только на быстром офисно-разработческом Mac по кабелю вместо 3G/4G', tools: 'Lighthouse, Google Search Console, Grafana Faro' },
-                en: { benchmark: 'LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 — directly impacts SEO & conversion', trap: 'Measuring only lab tests on fast office Wi-Fi instead of real-user field RUM', tools: 'Search Console, Grafana Faro, Lighthouse' }
+                en: { benchmark: 'LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 - directly impacts SEO & conversion', trap: 'Measuring only lab tests on fast office Wi-Fi instead of real-user field RUM', tools: 'Search Console, Grafana Faro, Lighthouse' }
             },
             'sla-attainment': {
                 formula: 'SLA Attainment = Обращения, решённые в срок SLA / Все обращения × 100%',
@@ -6392,7 +6392,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     outcome: 'Оплаченные качественные контакты (45% лидов → сделка) при удержании профи ≥ 92%/мес',
                     inputs: 'Доля объявлений с реальным звонком, прикрепление бустов (VAS)',
                     guardrails: 'Доля звонков/откликов ≥ 25%, отток профи ≤ 10%/мес, фейки/дубли < 2%',
-                    trap: 'Продавать показы без реальных звонков — мастера отваливаются за 2 месяца.'
+                    trap: 'Продавать показы без реальных звонков - мастера отваливаются за 2 месяца.'
                 },
                 en: {
                     formula: 'Revenue = Listings + (Leads × Qualified Call % × CPL) + Boosts',
@@ -6414,7 +6414,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     outcome: '450 ₽ RPM − 110 ₽ TAC/сервер = 340 ₽ вклада на 1 000 показов; ROAS рекламодателя ≥ 3×',
                     inputs: 'DAU/MAU, глубина сессии, Fill Rate аукциона, CTR',
                     guardrails: 'Ad Load ≤ 15% выдачи, падение органики/Retention < 1%, Payback ≤ 6 мес',
-                    trap: 'Перегрузить выдачу платными карточками (> 20%) — падают покупки и уходят юзеры.'
+                    trap: 'Перегрузить выдачу платными карточками (> 20%) - падают покупки и уходят юзеры.'
                 },
                 en: {
                     formula: 'Revenue = (Views × Ad Load × Fill Rate / 1000) × CPM',
@@ -6721,7 +6721,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                             {
                                 title: 'Ценность и использование продукта',
                                 sub: 'Product Value & Usage',
-                                note: 'Продукт — это не только привлечение, но и реальная ценность для пользователя.',
+                                note: 'Продукт - это не только привлечение, но и реальная ценность для пользователя.',
                                 skills: ['north-star-metric', 'metrics-tree', 'product-health-review'],
                                 metrics: [
                                     { id: 'core-action', key: 'Core Action Success Rate', desc: 'доля успешно выполненных ключевых действий' },
@@ -7018,7 +7018,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         ],
                         cards: [
                             {
-                                title: 'Product Value & Usage', sub: 'Core value', note: 'Product is not just acquisition — it is real value delivered to users.',
+                                title: 'Product Value & Usage', sub: 'Core value', note: 'Product is not just acquisition - it is real value delivered to users.',
                                 skills: ['north-star-metric', 'metrics-tree', 'product-health-review'],
                                 metrics: [
                                     { id: 'core-action', key: 'Core Action Success Rate', desc: 'share of successfully completed core actions' },
@@ -7197,7 +7197,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     <li>
                         <button type="button" class="pyr-metric-item ${isHighlighted ? 'is-highlighted' : ''} ${isDimmedItem ? 'is-dimmed-item' : ''}"
                             onclick="openMetricDetail('${m.id}', '${tierId}', '${escapeHtml(cardTitle).replace(/'/g, "\\'")}')">
-                            <span class="pyr-metric-key">${escapeHtml(m.key)}</span> — ${escapeHtml(m.desc)}
+                            <span class="pyr-metric-key">${escapeHtml(m.key)}</span> - ${escapeHtml(m.desc)}
                         </button>
                     </li>
                 `;
@@ -7648,8 +7648,8 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 return {
                     statusClass: 'is-bad',
                     html: isRu
-                        ? `<strong style="color: var(--danger);">Вердикт — Экономика не сходится:</strong> ${reasonRu}. Чтобы выйти в плюс, либо повышайте конверсию/чек, либо снижайте CAPEX до MVP-среза (~${escapeHtml(mvpTargetCost)}) и режьте рекламу.`
-                        : `<strong style="color: var(--danger);">Verdict — Economics Don't Work:</strong> ${reasonEn}. Raise conversion/check, cut ad spend, or shrink scope to an MVP (~${escapeHtml(mvpTargetCost)}).`
+                        ? `<strong style="color: var(--danger);">Вердикт - Экономика не сходится:</strong> ${reasonRu}. Чтобы выйти в плюс, либо повышайте конверсию/чек, либо снижайте CAPEX до MVP-среза (~${escapeHtml(mvpTargetCost)}) и режьте рекламу.`
+                        : `<strong style="color: var(--danger);">Verdict - Economics Don't Work:</strong> ${reasonEn}. Raise conversion/check, cut ad spend, or shrink scope to an MVP (~${escapeHtml(mvpTargetCost)}).`
                 };
             }
 
@@ -7657,8 +7657,8 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 return {
                     statusClass: 'is-warn',
                     html: isRu
-                        ? `<strong style="color: var(--warning);">Вердикт — Нужен MVP-срез (риск раздутого CAPEX):</strong> по плану фича окупается за ${escapeHtml(paybackStr)} (ROI ${Math.round(res.roi)}%), но при спаде до ${econState.pessimisticShare}% окупаемость растягивается до ${escapeHtml(pessPaybackStr)} (ROI ${Math.round(res.pessRoi)}%). Отрежьте сложные интеграции и проверьте гипотезу на MVP за ~30% бюджета (${escapeHtml(mvpTargetCost)}).`
-                        : `<strong style="color: var(--warning);">Verdict — Cut to MVP (CAPEX risk):</strong> base plan pays back in ${escapeHtml(paybackStr)} (ROI ${Math.round(res.roi)}%), but at ${econState.pessimisticShare}% downside it stretches to ${escapeHtml(pessPaybackStr)} (ROI ${Math.round(res.pessRoi)}%). Test an MVP slice at ~30% budget (${escapeHtml(mvpTargetCost)}).`
+                        ? `<strong style="color: var(--warning);">Вердикт - Нужен MVP-срез (риск раздутого CAPEX):</strong> по плану фича окупается за ${escapeHtml(paybackStr)} (ROI ${Math.round(res.roi)}%), но при спаде до ${econState.pessimisticShare}% окупаемость растягивается до ${escapeHtml(pessPaybackStr)} (ROI ${Math.round(res.pessRoi)}%). Отрежьте сложные интеграции и проверьте гипотезу на MVP за ~30% бюджета (${escapeHtml(mvpTargetCost)}).`
+                        : `<strong style="color: var(--warning);">Verdict - Cut to MVP (CAPEX risk):</strong> base plan pays back in ${escapeHtml(paybackStr)} (ROI ${Math.round(res.roi)}%), but at ${econState.pessimisticShare}% downside it stretches to ${escapeHtml(pessPaybackStr)} (ROI ${Math.round(res.pessRoi)}%). Test an MVP slice at ~30% budget (${escapeHtml(mvpTargetCost)}).`
                 };
             }
 
@@ -7666,16 +7666,16 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 return {
                     statusClass: 'is-strong',
                     html: isRu
-                        ? `<strong style="color: var(--success);">Вердикт — Отличный эффект (высокий приоритет):</strong> ROI ${Math.round(res.roi)}%, фича полностью окупится за ${escapeHtml(paybackStr)} и принесёт ${escapeHtml(formatMoney(res.netProfit))} чистой прибыли (даже в худшем случае ROI ${Math.round(res.pessRoi)}%). Потеря от каждой недели задержки — ${escapeHtml(formatMoney(res.costOfDelayPerWeek))}, стоит забирать в ближайший спринт.`
-                        : `<strong style="color: var(--success);">Verdict — Strong Impact (High Priority):</strong> ROI ${Math.round(res.roi)}%, pays back in ${escapeHtml(paybackStr)} with ${escapeHtml(formatMoney(res.netProfit))} net profit (even downside ROI is ${Math.round(res.pessRoi)}%). Delay costs ${escapeHtml(formatMoney(res.costOfDelayPerWeek))}/wk — ship ASAP.`
+                        ? `<strong style="color: var(--success);">Вердикт - Отличный эффект (высокий приоритет):</strong> ROI ${Math.round(res.roi)}%, фича полностью окупится за ${escapeHtml(paybackStr)} и принесёт ${escapeHtml(formatMoney(res.netProfit))} чистой прибыли (даже в худшем случае ROI ${Math.round(res.pessRoi)}%). Потеря от каждой недели задержки - ${escapeHtml(formatMoney(res.costOfDelayPerWeek))}, стоит забирать в ближайший спринт.`
+                        : `<strong style="color: var(--success);">Verdict - Strong Impact (High Priority):</strong> ROI ${Math.round(res.roi)}%, pays back in ${escapeHtml(paybackStr)} with ${escapeHtml(formatMoney(res.netProfit))} net profit (even downside ROI is ${Math.round(res.pessRoi)}%). Delay costs ${escapeHtml(formatMoney(res.costOfDelayPerWeek))}/wk - ship ASAP.`
                 };
             }
 
             return {
                 statusClass: 'is-ok',
                 html: isRu
-                    ? `<strong style="color: var(--success);">Вердикт — Хорошая экономика (можно запускать):</strong> сходится и по плану (ROI ${Math.round(res.roi)}%, окупаемость ${escapeHtml(paybackStr)}), и при спаде до ${econState.pessimisticShare}% (ROI ${Math.round(res.pessRoi)}%, окупаемость ${escapeHtml(pessPaybackStr)}). Можно брать в разработку.`
-                    : `<strong style="color: var(--success);">Verdict — Healthy Economics (Go):</strong> holds in both base case (ROI ${Math.round(res.roi)}%, payback ${escapeHtml(paybackStr)}) and at ${econState.pessimisticShare}% downside (ROI ${Math.round(res.pessRoi)}%, payback ${escapeHtml(pessPaybackStr)}). Safe to schedule.`
+                    ? `<strong style="color: var(--success);">Вердикт - Хорошая экономика (можно запускать):</strong> сходится и по плану (ROI ${Math.round(res.roi)}%, окупаемость ${escapeHtml(paybackStr)}), и при спаде до ${econState.pessimisticShare}% (ROI ${Math.round(res.pessRoi)}%, окупаемость ${escapeHtml(pessPaybackStr)}). Можно брать в разработку.`
+                    : `<strong style="color: var(--success);">Verdict - Healthy Economics (Go):</strong> holds in both base case (ROI ${Math.round(res.roi)}%, payback ${escapeHtml(paybackStr)}) and at ${econState.pessimisticShare}% downside (ROI ${Math.round(res.pessRoi)}%, payback ${escapeHtml(pessPaybackStr)}). Safe to schedule.`
             };
         }
 
@@ -7755,7 +7755,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                                     </div>
                                     <div class="pyr-econ-field">
                                         <label for="econ-uplift">${econState.calcMode === 'ads'
-                                            ? (isRu ? 'Выкуп рекламы — Fill Rate (%)' : 'Ad Fill Rate (%)')
+                                            ? (isRu ? 'Выкуп рекламы - Fill Rate (%)' : 'Ad Fill Rate (%)')
                                             : (isRu ? 'Какой % из них заплатит' : 'Share Who Pay (%)')}</label>
                                         <input type="number" id="econ-uplift" data-econ-key="upliftCr" min="0" max="100" step="0.5" value="${econState.upliftCr}">
                                         <small class="pyr-field-hint">${econState.calcMode === 'ads'
@@ -7766,7 +7766,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                                         <label for="econ-arpu">${econState.calcMode === 'marketplace'
                                             ? (isRu ? `Средний чек сделки / GMV (${econState.currency})` : `Avg Transaction / GMV (${econState.currency})`)
                                             : econState.calcMode === 'ads'
-                                                ? (isRu ? `Доход за 1000 показов — RPM (${econState.currency})` : `Revenue per 1k Impressions — RPM (${econState.currency})`)
+                                                ? (isRu ? `Доход за 1000 показов - RPM (${econState.currency})` : `Revenue per 1k Impressions - RPM (${econState.currency})`)
                                                 : (isRu ? `Сколько заплатит 1 клиент (${econState.currency})` : `Revenue per Paying User (${econState.currency})`)}</label>
                                         <input type="number" id="econ-arpu" data-econ-key="${econState.calcMode === 'ads' ? 'rpm' : 'arpu'}" min="0" step="50" value="${econState.calcMode === 'ads' ? econState.rpm : econState.arpu}">
                                         <small class="pyr-field-hint">${econState.calcMode === 'marketplace'
@@ -7777,7 +7777,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                                     </div>
                                     ${econState.calcMode === 'subscription' ? `
                                         <div class="pyr-econ-field">
-                                            <label for="econ-churn">${isRu ? 'Ежемесячный отток — Churn (%)' : 'Monthly Subscriber Churn (%)'}</label>
+                                            <label for="econ-churn">${isRu ? 'Ежемесячный отток - Churn (%)' : 'Monthly Subscriber Churn (%)'}</label>
                                             <input type="number" id="econ-churn" data-econ-key="churnRate" min="0.5" max="100" step="0.5" value="${econState.churnRate}">
                                             <small class="pyr-field-hint">${isRu ? 'Какой % подписчиков отменяет подписку каждый месяц (норма 3–7%)' : '% of subscribers canceling monthly (typical 3–7%)'}</small>
                                         </div>
@@ -7789,7 +7789,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                                         </div>
                                     ` : econState.calcMode === 'marketplace' ? `
                                         <div class="pyr-econ-field">
-                                            <label for="econ-takerate">${isRu ? 'Комиссия площадки — Take Rate (%)' : 'Platform Commission — Take Rate (%)'}</label>
+                                            <label for="econ-takerate">${isRu ? 'Комиссия площадки - Take Rate (%)' : 'Platform Commission - Take Rate (%)'}</label>
                                             <input type="number" id="econ-takerate" data-econ-key="takeRate" min="0" max="100" step="1" value="${econState.takeRate}">
                                             <small class="pyr-field-hint">${isRu ? 'Сколько % от суммы сделки (GMV) забирает платформа' : '% of GMV retained as platform fee'}</small>
                                         </div>
@@ -7872,7 +7872,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                                     <div class="pyr-econ-field">
                                         <label for="econ-mkt-budget">${isRu ? `Бюджет на рекламу и маркетинг (${econState.currency}/мес)` : `Monthly Ad / Marketing Budget (${econState.currency}/mo)`}</label>
                                         <input type="number" id="econ-mkt-budget" data-econ-key="marketingBudget" min="0" step="10000" value="${econState.marketingBudget}">
-                                        <small class="pyr-field-hint">${isRu ? 'Траты на привлечение новых пользователей из Шага 1 (0 — без рекламы)' : 'Monthly spend to acquire new users from Step 1'}</small>
+                                        <small class="pyr-field-hint">${isRu ? 'Траты на привлечение новых пользователей из Шага 1 (0 - без рекламы)' : 'Monthly spend to acquire new users from Step 1'}</small>
                                     </div>
                                     <div class="pyr-econ-field">
                                         <label for="econ-ttm">${isRu ? 'Через сколько недель фича выйдет в прод' : 'Weeks Until Live Release'}</label>
@@ -8079,7 +8079,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     <span class="pyr-modal-chip">${escapeHtml(foundCard.title)} (${escapeHtml(foundCard.sub)})</span>
                 </div>
                 <p style="font-size: 0.95rem; color: var(--text-primary); line-height: 1.55;">
-                    <strong>${escapeHtml(foundMetric.key)}</strong> — ${escapeHtml(foundMetric.desc)}.
+                    <strong>${escapeHtml(foundMetric.key)}</strong> - ${escapeHtml(foundMetric.desc)}.
                 </p>
                 ${extra ? (() => {
                     const locExtra = extra[currentLang] || extra.ru || extra;
@@ -8328,7 +8328,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     notFit: 'Конверсия в реальный звонок < 25% или отток профи > 10%/мес.',
                     steps: [
                         '1. Сделка и деньги идут мимо площадки (частники за 0 ₽ решают холодный старт).',
-                        '2. Главный рычаг в калькуляторе: доля качественных лидов со звонком (45% — норма, < 25% — риск!).',
+                        '2. Главный рычаг в калькуляторе: доля качественных лидов со звонком (45% - норма, < 25% - риск!).',
                         '3. Подключая онлайн-оплату и доставку, классифайд становится маркетплейсом.'
                     ]
                 },
@@ -9731,7 +9731,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
 
             box.innerHTML = `
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-                    <strong style="font-family:var(--font-display);font-size:0.98rem;">${escapeHtml(st.product || '—')}</strong>
+                    <strong style="font-family:var(--font-display);font-size:0.98rem;">${escapeHtml(st.product || '-')}</strong>
                     <span class="bm-layer-tag" style="color:${ratioColor};border-color:${ratioColor};">${escapeHtml(res.lightLabel)}</span>
                 </div>
 
@@ -9765,7 +9765,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 <div class="bm-cpo-box">
                     <div><strong>LTV / CAC =</strong> ${fmt(res.ltv)} ÷ ${fmt(res.effCac)} = <strong style="color:${ratioColor};">${ratioDisplay}</strong> <span style="color:var(--text-muted);font-size:12px;">(${isRu ? 'норма ≥ 3×' : 'target ≥ 3×'})</span></div>
                     <div><strong>${isRu ? 'Допущения:' : 'Math:'}</strong> ${escapeHtml(res.assumptions.join(' | '))}</div>
-                    <div><strong>${isRu ? 'Гипотеза:' : 'Hypothesis:'}</strong> ${escapeHtml(st.hypothesis || '—')}</div>
+                    <div><strong>${isRu ? 'Гипотеза:' : 'Hypothesis:'}</strong> ${escapeHtml(st.hypothesis || '-')}</div>
                     <div style="color:${res.light === 'is-good' ? 'var(--success)' : 'var(--danger)'};font-weight:700;">${escapeHtml(res.autoKillRule)}</div>
                 </div>
             `;
@@ -10059,11 +10059,11 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 const md = [
                     `# ${bmSandboxState.product || 'Business Model Brief'}`,
                     `- **${isRu ? 'Модель' : 'Model'}:** ${isRu ? mObj.ruName : mObj.enName} (${res.lightLabel})`,
-                    `- **${isRu ? 'Формула выручки' : 'Revenue Formula'}:** ${bmMeta.revenueEq || '—'}`,
+                    `- **${isRu ? 'Формула выручки' : 'Revenue Formula'}:** ${bmMeta.revenueEq || '-'}`,
                     `- **${isRu ? 'Юнит-экономика' : 'Unit Economics'}:** ${isRu ? 'Выручка/ед.' : 'Unit Rev'} ${Math.round(res.unitRev)} ₽ | ${isRu ? 'Вклад' : 'Contrib'} ${Math.round(res.unitContrib)} ₽ | LTV ${Math.round(res.ltv)} ₽ | CAC ${Math.round(res.effCac)} ₽ | LTV/CAC ${res.ltvCac >= 99 ? '>50×' : res.ltvCac.toFixed(1) + '×'} | ${isRu ? 'Окупаемость' : 'Payback'} ${isFinite(res.payback) ? res.payback.toFixed(1) + ' ' + res.unitLabel : '∞'}`,
                     `- **${isRu ? 'Допущения' : 'Assumptions'}:** ${res.assumptions.join('; ')}`,
-                    `- **${isRu ? 'Главный риск' : 'Killer Metric'}:** ${bmMeta.killerMetric || '—'}`,
-                    `- **${isRu ? 'Гипотеза проверки' : 'First Test'}:** ${bmSandboxState.hypothesis || '—'}`,
+                    `- **${isRu ? 'Главный риск' : 'Killer Metric'}:** ${bmMeta.killerMetric || '-'}`,
+                    `- **${isRu ? 'Гипотеза проверки' : 'First Test'}:** ${bmSandboxState.hypothesis || '-'}`,
                     `- **${res.autoKillRule}**`
                 ].join('\n');
                 navigator.clipboard?.writeText(md);
