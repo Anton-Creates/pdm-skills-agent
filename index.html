@@ -5771,7 +5771,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
         // ── Top Navigation Tabs & Metrics Pyramid ───────────────────────────
         let activeMainTab = 'catalog';
         let pyrSearchQuery = '';
-        let pyrTierFilter = 'all';
         let pyrActiveModel = null;
         let bmSelectedModelId = 'purchase';
 
@@ -7229,7 +7228,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             };
 
             const tiersHtml = data.tiers
-                .filter(t => pyrTierFilter === 'all' || pyrTierFilter === t.id)
                 .map(tier => {
                     let bodyHtml = '';
                     if (tier.funnelCards) {
@@ -7266,7 +7264,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                             </div>
                         `;
                     }
-                    const isTierOpen = Boolean(q || pyrActiveModel || pyrTierFilter !== "all" || pyrExpandedTiers.has(tier.id));
+                    const isTierOpen = Boolean(q || pyrActiveModel || pyrExpandedTiers.has(tier.id));
                     return `
                         <article class="pyr-tier ${isTierOpen ? "" : "is-collapsed"}" data-tier="${tier.id}">
                             <div class="pyr-tier-header">
@@ -7298,11 +7296,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <button type="button" id="pyr-search-clear" class="pyr-search-clear ${pyrSearchQuery ? 'is-visible' : ''}" aria-label="Clear">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
-                    </div>
-                    <div class="pyr-filters">
-                        ${Object.entries(data.filters).map(([fKey, fLabel]) => `
-                            <button type="button" class="pyr-pill-btn ${pyrTierFilter === fKey ? 'active' : ''}" data-pyr-filter="${fKey}">${escapeHtml(fLabel)}</button>
-                        `).join('')}
                     </div>
                     <div class="pyr-actions-group">
                         <button type="button" class="pyr-pill-btn" id="pyr-add-analytics-btn">
@@ -7374,19 +7367,10 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 pyrSearchQuery = '';
                 renderMetricsPyramid();
             });
-            root.querySelectorAll('[data-pyr-filter]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    pyrTierFilter = btn.getAttribute('data-pyr-filter');
-                    renderMetricsPyramid();
-                });
-            });
             root.querySelectorAll('[data-model-id]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const mid = btn.getAttribute('data-model-id');
                     pyrActiveModel = pyrActiveModel === mid ? null : mid;
-                    if (pyrActiveModel) {
-                        pyrTierFilter = 'all';
-                    }
                     renderMetricsPyramid();
                 });
             });
@@ -10065,7 +10049,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             document.getElementById('bm-sandbox-pyramid-btn')?.addEventListener('click', () => {
                 pyrActiveModel = bmSandboxState.modelId;
                 pyrActiveChain = null;
-                pyrTierFilter = 'all';
                 switchMainTab('pyramid');
             });
 
