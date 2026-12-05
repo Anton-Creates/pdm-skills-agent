@@ -9594,9 +9594,9 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
 
             // Decision verdict + "What lever to fix first" simulation (+20% sensitivity check!)
             let lightLabel = '';
-            if (res.unitContrib <= 0 || res.ltvCac < 1.5) lightLabel = isRu ? 'Убыточно · LTV < 1,5× CAC' : 'Loss · LTV < 1.5× CAC';
-            else if (res.extraFailReason || res.paybackBreached || res.ltvCac < 3) lightLabel = isRu ? 'На грани · LTV < 3× CAC или порог' : 'Tight · LTV < 3× CAC or Limit';
-            else lightLabel = isRu ? 'Экономика сходится · LTV ≥ 3× CAC' : 'Economics OK · LTV ≥ 3× CAC';
+            if (res.unitContrib <= 0 || res.ltvCac < 1.5) lightLabel = isRu ? 'Убыточно · LTV / CAC < 1,5' : 'Loss · LTV / CAC < 1.5';
+            else if (res.extraFailReason || res.paybackBreached || res.ltvCac < 3) lightLabel = isRu ? 'На грани · LTV / CAC < 3 или порог' : 'Tight · LTV / CAC < 3 or Limit';
+            else lightLabel = isRu ? 'Экономика сходится · LTV / CAC ≥ 3' : 'Economics OK · LTV / CAC ≥ 3';
 
             // Compute best lever (+20% gain test)
             const baseR = res.ltvCac;
