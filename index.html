@@ -6276,7 +6276,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     formula: 'Выручка = Заказы × AOV × (1 − Возвраты%)',
                     outcome: 'Вклад 1 700 ₽ до маркетинга (6 000 − 480 возвраты − 3 820 COGS); LTV при 2 заказах = 3 400 ₽',
                     inputs: 'Purchase CR, AOV, повторные заказы, выкуп после примерки',
-                    guardrails: 'Возвраты ≤ 8,8%, Payback ≤ 1,5 заказа, не вычитать ДРР дважды вместе с CAC',
+                    guardrails: 'Возвраты ≤ 8,8%, Payback ≤ 1,5 заказа, не вычитать маркетинг дважды',
                     trap: 'Считать маржу без возвратов и доставки или вычитать ДРР внутри вклада при отдельном CAC.'
                 },
                 en: {
@@ -6472,14 +6472,14 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 skills: ['build-buy-partner', 'api-product-spec', 'platform-strategy', 'channel-mix'],
                 ru: {
                     formula: 'Вклад = Чеки × (1 − RevShare партнёра %) × Attach Rate − API/Промо',
-                    outcome: '50% от чека 2 000 ₽ = 1 000 ₽ при Attach Rate 2,5% и цене привлечения/онбординга ≠ 0',
+                    outcome: '50% от чека 2 000 ₽ = 1 000 ₽ при Attach Rate 2,5% и цене интеграции/онбординга',
                     inputs: 'Attach Rate базы партнёра (≥ 2%), скорость API-интеграции, повторные сделки',
-                    guardrails: 'Attach Rate ≥ 1,5%, прямая стоимость промо+интеграции ≤ LTV/3 (≠ 0)',
+                    guardrails: 'Attach Rate ≥ 1,5%, прямая стоимость промо+интеграции ≤ LTV/3',
                     trap: 'Считать канал бесплатным («CAC = 0»), игнорируя отданную 50% маржу и 6 мес разработки.'
                 },
                 en: {
                     formula: 'Contrib = Partner Sales × Our Share % × Attach Rate − API/Promo',
-                    outcome: '50% of 2,000 ₽ order at 2.5% partner attach rate (integration + promo CAC ≠ 0)',
+                    outcome: '50% of 2,000 ₽ order at 2.5% partner attach rate (includes integration + promo CAC)',
                     inputs: 'Partner attach rate (≥ 2%), API speed, repeat orders',
                     guardrails: 'Attach rate ≥ 1.5%, integration + promo CAC ≤ LTV/3 (never zero)',
                     trap: 'Assuming partner distribution costs zero CAC while sacrificing 50% margin.'
@@ -6523,7 +6523,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 },
                 en: {
                     formula: 'Network Margin = (App A + App B Cross-flow − Subsidies) vs (Entry CAC + Cross CAC)',
-                    outcome: 'Retail 400 ₽ + Bank 450 ₽ − Cashback 200 ₽ = +650 ₽/mo; Cross-CAC = 350 ₽ (≠ 0!)',
+                    outcome: 'Retail 400 ₽ + Bank 450 ₽ − Cashback 200 ₽ = +650 ₽/mo; Cross-CAC = 350 ₽',
                     inputs: 'Cross-app products per ID, loyalty retention lift',
                     guardrails: 'Cross-CAC + cashback subsidies ≤ 40% margin, network churn ≤ 5%/mo',
                     trap: 'Claiming cross-sell CAC = 0 while funding expensive cashback & delivery subsidies.'
@@ -7547,14 +7547,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             }
         };
 
-        const CALC_MODES = [
-            { id: 'purchase', ru: 'Покупка (разовая)', en: 'One-Off Purchase' },
-            { id: 'subscription', ru: 'Подписка / SaaS', en: 'Subscription / SaaS' },
-            { id: 'freemium', ru: 'Freemium', en: 'Freemium' },
-            { id: 'marketplace', ru: 'Маркетплейс / C2C', en: 'Marketplace / C2C' },
-            { id: 'ads', ru: 'Реклама / Retail Media', en: 'Ads / Retail Media' }
-        ];
-
         function computeFeatureEcon() {
             const totalReach = (econState.mau || 0) + (econState.marketingUsers || 0);
             const activeUsers = totalReach * ((econState.adoption || 0) / 100);
@@ -8069,21 +8061,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 });
             });
 
-            document.querySelectorAll('[data-calc-mode]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const prevMode = econState.calcMode;
-                    const nextMode = btn.getAttribute('data-calc-mode');
-                    econState.calcMode = nextMode;
-                    if (nextMode === 'ads' && prevMode !== 'ads' && econState.upliftCr < 20) {
-                        econState.upliftCr = 80;
-                    } else if (prevMode === 'ads' && nextMode !== 'ads' && econState.upliftCr >= 50) {
-                        econState.upliftCr = 8;
-                    }
-                    econState.preset = 'custom';
-                    renderMetricsPyramid();
-                });
-            });
-
             document.querySelectorAll('[data-econ-key]').forEach(el => {
                 const handler = () => {
                     const key = el.getAttribute('data-econ-key');
@@ -8244,7 +8221,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
         const BM_MODELS_V3 = {
             purchase: {
                 layer: 'classic',
-                roleRu: 'Сделка', roleEn: 'Transaction',
                 icon: 'fa-bag-shopping',
                 ru: {
                     whoPays: 'Покупатель платит чек 6 000 ₽ сразу; с учётом 8% возвратов и 3 820 ₽ COGS вклад до маркетинга = 1 700 ₽',
@@ -8252,8 +8228,8 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     killerMetric: 'Возвраты > 8,8% (при 2 заказах) или двойной вычет ДРР внутри вклада при отдельном CAC',
                     notFit: '1 заказ на юзера при CAC > 567 ₽ (не сходится LTV/CAC ≥ 3×) или возвраты > 8,8%.',
                     steps: [
-                        '1. Единый расклад чека: AOV 6 000 ₽ − 8% возвраты (480 ₽) = 5 520 ₽ чистой выручки.',
-                        '2. Вычеты товара/логистики (COGS до маркетинга): 3 820 ₽ → Вклад до CAC = 1 700 ₽ (без дубля рекламы!).',
+                        '1. Выручка с заказа: AOV 6 000 ₽ − 8% возвраты (480 ₽) = 5 520 ₽ чистой выручки.',
+                        '2. Закупка, сборка и доставка: 3 820 ₽ → вклад до маркетинга (CAC) = 1 700 ₽.',
                         '3. Проверка CAC (1 100 ₽): 1-й заказ даёт 1 700 − 1 100 = +600 ₽; при 2 заказах LTV = 3 400 ₽ (3,1×).'
                     ]
                 },
@@ -8271,7 +8247,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             subscription: {
                 layer: 'classic',
-                roleRu: 'Доступ', roleEn: 'Recurring',
                 icon: 'fa-rotate',
                 ru: {
                     whoPays: 'Подписчик платит 399 ₽/мес; маржа 300 ₽/мес (после 99 ₽ COGS), привлечение = 1 100 ₽ CAC',
@@ -8279,7 +8254,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     killerMetric: 'Отток > 8%/мес или Payback > 6 мес (на 14 мес когорта даёт ≈ +1 630 ₽, на ∞: +3 186 ₽)',
                     notFit: 'Частота использования реже 1 раза в месяц или отток > 8%/мес.',
                     steps: [
-                        '1. Единые входы (иллюстрация): 399 ₽/мес − 99 ₽ COGS = 300 ₽/мес вклада, CAC = 1 100 ₽ (триал 28% по 308 ₽).',
+                        '1. Тариф 399 ₽/мес − 99 ₽ COGS = 300 ₽/мес вклада; привлечение (CAC) = 1 100 ₽ (триал 28% по 308 ₽).',
                         '2. Дискретная когорта с 7% оттока окупает CAC на ~4,1 мес; к 14 мес сумма = +1 633 ₽, на ∞ = +3 186 ₽.',
                         '3. 3 ограничения: LTV/CAC ≥ 3×, Payback ≤ 6 мес, Отток ≤ 8,0%/мес.'
                     ]
@@ -8298,7 +8273,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             freemium: {
                 layer: 'classic',
-                roleRu: 'Воронка', roleEn: 'Funnel',
                 icon: 'fa-filter',
                 ru: {
                     whoPays: '5% PRO (1 200 ₽/мес) окупают 95% бесплатных юзеров (19 чел × 15 ₽ COGS = 285 ₽) + Blended CAC',
@@ -8325,17 +8299,16 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             saas: {
                 layer: 'classic',
-                roleRu: 'B2B-облако', roleEn: 'B2B Cloud',
                 icon: 'fa-cloud',
                 ru: {
-                    whoPays: 'Облачная B2B-подписка с жёсткой синхронизацией с Пирамидой: GRR ≥ 85% (Logo Churn ≤ 1,3%/мес)',
+                    whoPays: 'Облачная B2B-подписка: рост за счёт апселлов (NRR 112%) при удержании базы GRR ≥ 85%',
                     revenueEq: 'Аккаунты × ACV × NRR',
                     killerMetric: 'Logo Churn > 1,3%/мес (ломает GRR < 85%) или долгий Payback > 12 мес',
                     notFit: 'GRR < 85% (отток > 1,3%/мес) или кастомная доработка > 2 мес на клиента.',
                     steps: [
                         '1. Год 1: база даёт 100% ARR и окупает B2B-продажи (Payback ≤ 12 мес).',
-                        '2. Единое правило с Пирамидой: +2,1%/мес Expansion (≈ +20% в год) − 1,2%/мес Logo Churn (GRR 86,5%) = 112% NRR.',
-                        '3. Срабатывает жёсткий лимит GRR: даже при высоком NRR отток > 1,3%/мес краснеет!'
+                        '2. Год 2: +2,1%/мес апселл − 1,2%/мес отток (GRR 86,5%) = 112% NRR.',
+                        '3. При Logo Churn > 1,3%/мес удержание базы падает ниже нормы GRR ≥ 85%.'
                     ]
                 },
                 en: {
@@ -8352,7 +8325,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             usage: {
                 layer: 'classic',
-                roleRu: 'Счётчик', roleEn: 'Metered',
                 icon: 'fa-gauge-high',
                 ru: {
                     whoPays: 'Оплата строго за объём (лог. шкала: 0 ₽ грант → 500 ₽ → 50 000 ₽ → 250к+ ₽/мес)',
@@ -8361,8 +8333,8 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     notFit: 'Чистый отток + сжатие > 2,5%/мес при отсутствии годовых коммитов.',
                     steps: [
                         '1. Логарифмическая шкала роста (×10 на шаг): старт 0 ₽ → пилот 500 ₽ → прод 50 000 ₽/мес.',
-                        '2. В калькулятор добавлен главный риск модели: сжатие объёмов (клиент оптимизирует запросы на 1%/мес).',
-                        '3. Лимит удержания синхронизирован с Пирамидой: Отток + Сжатие ≤ 2,5%/мес.'
+                        '2. Риск сжатия объёмов: клиент оптимизирует запросы и снижает чек примерно на 1%/мес.',
+                        '3. Суммарный чистый отток (уход клиентов + оптимизация объёмов) не должен превышать 2,5%/мес.'
                     ]
                 },
                 en: {
@@ -8379,7 +8351,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             marketplace: {
                 layer: 'platform',
-                roleRu: '3P-площадка', roleEn: '3P Platform',
                 icon: 'fa-store',
                 ru: {
                     whoPays: 'На заказе 1 000 ₽: 720 ₽ селлеру; 150 ₽ комиссия − 130 ₽ логистика = 20 ₽ вклада (2% GMV до CAC)',
@@ -8406,7 +8377,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             classifieds: {
                 layer: 'platform',
-                roleRu: 'Доска / Лиды', roleEn: 'Listings / Leads',
                 icon: 'fa-bullhorn',
                 ru: {
                     whoPays: 'Продавцы/профи платят за лид или буст (4 000 ₽/мес при 45% лидов со звонком); сделка МИМО площадки',
@@ -8433,7 +8403,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             ads: {
                 layer: 'platform',
-                roleRu: 'Внимание', roleEn: 'Attention',
                 icon: 'fa-rectangle-ad',
                 ru: {
                     whoPays: 'Бесплатный сервис для юзеров; рекламодатели платят на аукционе (Слот #1 = Ставка #2 + 1 ₽)',
@@ -8460,7 +8429,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             payments: {
                 layer: 'platform',
-                roleRu: 'Финтех', roleEn: 'Fintech',
                 icon: 'fa-building-columns',
                 ru: {
                     whoPays: 'Карты: 1,8% комиссия − 1,0% кэшбэк = 0,8% (8 ₽ с 1 000 ₽); Кредит: +22 − 12 фонд − 4 NPL = 6% NIM',
@@ -8470,7 +8438,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     steps: [
                         '1. Карточный эквайринг (1 000 ₽): 18 ₽ комиссии делят Эмитент, Эквайер и ПС; −10 ₽ кэшбэка = ~8 ₽.',
                         '2. Кредитный портфель (100 ₽): +22 ₽ доход − 12 ₽ фондирование − 4 ₽ NPL = +6 ₽ (6% NIM).',
-                        '3. В калькуляторе ниже зашиты поля TPV, портфеля, доходности, фондирования и NPL!'
+                        '3. Баланс финтеха держится на 3 рычагах: чистая ставка карты, стоимость фондирования и потери NPL.'
                     ]
                 },
                 en: {
@@ -8481,23 +8449,22 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     steps: [
                         '1. Card fee (1,000 ₽): 18 ₽ fee minus ~10 ₽ cashback = ~8 ₽ net.',
                         '2. Credit book (100 ₽): 22 ₽ yield − 12 ₽ funding − 4 ₽ NPL = 6 ₽ NIM.',
-                        '3. Dedicated fintech fields below compute real NIM & NPL sensitivity.'
+                        '3. Profit depends on net card rate, funding cost, and credit NPL defaults.'
                     ]
                 }
             },
             b2b2c: {
                 layer: 'platform',
-                roleRu: 'Канал API', roleEn: 'API Channel',
                 icon: 'fa-handshake',
                 ru: {
-                    whoPays: 'Клиент платит 2 000 ₽ партнёру; RevShare 50/50 при Attach Rate 2,5% и цене интеграции/промо ≠ 0',
+                    whoPays: 'Клиент платит 2 000 ₽ партнёру; RevShare 50/50 при Attach Rate 2,5% и цене интеграции + промо',
                     revenueEq: 'Чеки партнёра × Наша доля% × Attach Rate − Интеграция/Промо',
                     killerMetric: 'Attach Rate < 1,5% базы партнёра (API интеграция не окупается)',
                     notFit: 'Attach Rate < 1,5% или затраты на API/промо > LTV/3 (никогда не равно 0!).',
                     steps: [
                         '1. Деньги проходят через витрину партнёра: при RevShare 50% вы получаете 1 000 ₽ с чека 2 000 ₽.',
                         '2. Главная метрика риска: Attach Rate (сколько % базы партнёра реально покупают сервис, напр. 2,5%).',
-                        '3. CAC ≠ 0: вы платите отданной маржой (50%), ценой API-поддержки и промо (350 ₽/юзера).'
+                        '3. Реальный CAC = отданная маржа (50%) + стоимость API-поддержки и промо (~350 ₽/юзера).'
                     ]
                 },
                 en: {
@@ -8514,7 +8481,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             hybrid: {
                 layer: 'hybrid',
-                roleRu: 'В 1 продукте', roleEn: 'In 1 Product',
                 icon: 'fa-layer-group',
                 ru: {
                     whoPays: '1 витрина (1P 450 ₽ + 3P/Реклама 470 ₽ × 80% инкр. − 120 ₽ субсидии = 706 ₽/мес вклада)',
@@ -8524,7 +8490,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     steps: [
                         '1. Валовая выручка 450 + 470 = 920 ₽, НО 20% заказов 3P отбирают свой же товар (каннибализация).',
                         '2. С учётом 80% инкрементальности и −120 ₽ промо/доставки реальный вклад = 706 ₽/мес.',
-                        '3. Пробуй в калькуляторе поднять субсидию до 400 ₽ — сразу видна зона убытка!'
+                        '3. Если субсидии и скидки съедают > 30% добавленной маржи, гибрид уходит в минус.'
                     ]
                 },
                 en: {
@@ -8541,7 +8507,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             },
             ecosystem: {
                 layer: 'hybrid',
-                roleRu: 'Сеть продуктов', roleEn: 'Network',
                 icon: 'fa-diagram-project',
                 ru: {
                     whoPays: 'Переток по Единому ID (Маркет 400 ₽ + Банк 450 ₽ − Кэшбэк 200 ₽ = 650 ₽/мес; CAC перелива = 350 ₽)',
@@ -8549,18 +8514,18 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     killerMetric: 'Стоимость перелива CAC_cross + кэшбэк > прироста от второго сервиса',
                     notFit: 'Суммарный CAC_перелива + кэшбэк > 40% добавленной маржи или отток > 5%/мес.',
                     steps: [
-                        '1. Миф про «перелив бесплатно (CAC = 0)» убран: переток стоит кэшбэка/промо (CAC_cross = 350 ₽ vs 1 800 ₽ холодного).',
+                        '1. Перелив между продуктами не бесплатный (кэшбэк и промо ≈ 350 ₽), но в 5 раз дешевле холодного привлечения (1 800 ₽).',
                         '2. На 1 клиента в месяц: +400 ₽ Маркет + 450 ₽ Банк − 200 ₽ субсидии лояльности = +650 ₽ вклада.',
                         '3. Суммарный CAC (1 800 + 350 = 2 150 ₽) окупается за счёт сниженного оттока (4%/мес) и LTV/CAC = 7,6×.'
                     ]
                 },
                 en: {
-                    whoPays: 'Single ID network (Retail 400 ₽ + Bank 450 ₽ − Cashback 200 ₽ = 650 ₽/mo; Cross-CAC = 350 ₽ ≠ 0)',
+                    whoPays: 'Single ID network (Retail 400 ₽ + Bank 450 ₽ − Cashback 200 ₽ = 650 ₽/mo; Cross-CAC = 350 ₽)',
                     revenueEq: 'App A + Cross-App B − Subsidies vs (Entry CAC + Cross-CAC)',
                     killerMetric: 'Cross-CAC + cashback subsidies exceeding incremental cross-product profit',
                     notFit: 'Cross-CAC + cashback > 40% incremental margin or network churn > 5%/mo.',
                     steps: [
-                        '1. No "CAC = 0" myth: cross-activation costs cashback + promo (350 ₽ Cross-CAC vs 1,800 ₽ cold).',
+                        '1. Cross-activation costs cashback & promo (~350 ₽ Cross-CAC vs 1,800 ₽ cold entry).',
                         '2. Monthly net contribution: +400 ₽ Retail + 450 ₽ Bank − 200 ₽ loyalty subsidy = +650 ₽/mo.',
                         '3. Total CAC (2,150 ₽) pays back smoothly with 4%/mo retention (7.6×).'
                     ]
@@ -8736,7 +8701,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <rect x="438" y="146" width="248" height="52" rx="5" fill="var(--bg-secondary)" stroke="var(--success)" stroke-width="1.6"/>
                         <text x="562" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="var(--success)">5% PRO · 1 200 ₽/мес</text>
                         <text x="562" y="188" text-anchor="middle" font-size="12" fill="var(--text-primary)">${isRu ? '= 6 000 ₽ (кормит всех 95%)' : '= 6,000 ₽ (funds all Free)'}</text>
-                        <text x="200" y="176" text-anchor="middle" font-size="12" fill="var(--text-muted)">${isRu ? 'Масштаб 5% к 100% соблюдён' : 'True 5% width scale'}</text>
+                        <text x="200" y="176" text-anchor="middle" font-size="12" fill="var(--text-muted)">${isRu ? '95% базы кормит узкий PRO-сегмент' : '5% PRO sustains 95% free base'}</text>
                     </svg>
                 `;
                 narrow = `
@@ -8751,7 +8716,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <rect x="68" y="130" width="202" height="52" rx="4" fill="var(--bg-secondary)" stroke="var(--success)"/>
                         <text x="169" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">5% PRO · 1 200 ₽</text>
                         <text x="169" y="170" text-anchor="middle" font-size="12" fill="var(--text-primary)">${isRu ? 'окупают 95% базы' : 'funds 95% free'}</text>
-                        <text x="140" y="206" text-anchor="middle" font-size="12" fill="var(--text-muted)">${isRu ? 'Ширина блока PRO = реальные 5%' : 'True 5% visual scale'}</text>
+                        <text x="140" y="206" text-anchor="middle" font-size="12" fill="var(--text-muted)">${isRu ? '5% PRO окупают 95% базы' : '5% PRO sustains free base'}</text>
                     </svg>
                 `;
             } else if (modelId === 'saas') {
@@ -8934,7 +8899,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <text x="619" y="90" text-anchor="middle" font-size="12" fill="var(--success)">−250 ₽ COGS</text>
 
                         <rect x="80" y="148" width="560" height="44" rx="5" fill="var(--bg-secondary)" stroke="var(--warning)"/>
-                        <text x="360" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-primary)">${isRu ? 'CAC ≠ 0: отданная доля 50% + интеграция API + 350 ₽ промо' : 'CAC ≠ 0: 50% margin cut + API build + 350 ₽ promo'}</text>
+                        <text x="360" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-primary)">${isRu ? 'CAC = 50% доля партнёра + интеграция API + 350 ₽ промо' : 'CAC = 50% margin cut + API build + 350 ₽ promo'}</text>
                     </svg>
                 `;
                 narrow = `
@@ -8953,7 +8918,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <text x="236" y="74" text-anchor="middle" font-size="12" fill="var(--success)">1 000 ₽</text>
                         <rect x="10" y="122" width="260" height="62" rx="5" fill="var(--bg-secondary)" stroke="var(--warning)"/>
                         <text x="140" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">${isRu ? 'Attach Rate 2,5% (< 1,5% стоп)' : 'Attach 2.5% (< 1.5% stop)'}</text>
-                        <text x="140" y="170" text-anchor="middle" font-size="12" fill="var(--warning)">${isRu ? 'CAC = API + 350 ₽ промо (≠ 0)' : 'CAC = API + 350 ₽ promo'}</text>
+                        <text x="140" y="170" text-anchor="middle" font-size="12" fill="var(--warning)">${isRu ? 'CAC = API + 350 ₽ промо' : 'CAC = API + 350 ₽ promo'}</text>
                     </svg>
                 `;
             } else if (modelId === 'hybrid') {
@@ -9034,7 +8999,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <text x="140" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger)">${isRu ? 'Минус кэшбэк и доставка: −200 ₽' : 'Minus cashback: −200 ₽'}</text>
                         <line x1="140" y1="154" x2="140" y2="164" stroke="var(--success)" stroke-width="1.8" marker-end="url(#ag-${uid})"/>
                         <rect x="6" y="166" width="268" height="42" rx="5" fill="var(--success)"/>
-                        <text x="140" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${isRu ? '= +650 ₽/мес · CAC_cross ≠ 0' : '= +650 ₽/mo · Cross CAC ≠ 0'}</text>
+                        <text x="140" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${isRu ? '= +650 ₽/мес · Перелив 350 ₽' : '= +650 ₽/mo · Cross CAC 350 ₽'}</text>
                     </svg>
                 `;
             } else { // 'purchase' -> 6,000 - 480 returns = 5,520 net rev; - 3,820 COGS = 1,700 pre-marketing contrib; vs CAC 1,100
@@ -9057,7 +9022,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <text x="258" y="157" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-primary)">${isRu ? 'COGS + Сборка/Дост.: 3 820 ₽' : 'COGS + Ship: 3,820 ₽'}</text>
                         <rect x="486" y="132" width="204" height="40" rx="4" fill="var(--success)"/>
                         <text x="588" y="157" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${isRu ? 'Вклад 1 700 ₽' : '1,700 ₽ Margin'}</text>
-                        <text x="360" y="202" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">${isRu ? 'Без двойного ДРР! 1-й чек: 1 700 − 1 100 CAC = +600 ₽ | 2 заказа = 3 400 ₽ (3,1×)' : 'No double-ads! #1: 1,700 − 1,100 CAC = +600 ₽ | 2 orders = 3,400 ₽ (3.1×)'}</text>
+                        <text x="360" y="202" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">${isRu ? '1-й заказ: 1 700 − 1 100 CAC = +600 ₽ | 2 заказа = 3 400 ₽ (3,1×)' : 'Order #1: 1,700 − 1,100 CAC = +600 ₽ | 2 orders = 3,400 ₽ (3.1×)'}</text>
                     </svg>
                 `;
                 narrow = `
@@ -9292,7 +9257,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     { key: 'subsidy', label: 'Субсидии (кэшбэк + доставка, ₽/мес)', min: 0 },
                     { key: 'churnPct', label: 'Месячный отток сети (%)', min: 0.5, max: 40, step: 0.5 },
                     { key: 'buyerCac', label: 'CAC входа в первый сервис (₽)', min: 0 },
-                    { key: 'crossCac', label: 'CAC перелива по Единому ID (₽, ≠ 0)', min: 0 }
+                    { key: 'crossCac', label: 'CAC перелива по Единому ID (₽)', min: 0 }
                 ],
                 en: [
                     { key: 'price', label: 'Core App Profit (₽/mo)', min: 0 },
@@ -9300,7 +9265,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     { key: 'subsidy', label: 'Loyalty Cashback + Delivery (₽/mo)', min: 0 },
                     { key: 'churnPct', label: 'Network Monthly Churn (%)', min: 0.5, max: 40, step: 0.5 },
                     { key: 'buyerCac', label: 'Entry CAC (₽)', min: 0 },
-                    { key: 'crossCac', label: 'Cross-Sell Activation CAC (₽, ≠ 0)', min: 0 }
+                    { key: 'crossCac', label: 'Cross-Sell Activation CAC (₽)', min: 0 }
                 ]
             }
         };
@@ -9318,7 +9283,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             payments: { modelId: 'payments', product: 'Карты + Эквайринг + Кредиты', tpv: 25000, netCardPct: 0.8, loanBal: 28000, loanYieldPct: 22, fundingPct: 12, nplPct: 4.0, churnPct: 4.5, buyerCac: 1800, hypothesis: 'Скоринг удержит NPL ≤ 4% при чистой ставке карты 0,8%' },
             b2b2c: { modelId: 'b2b2c', product: 'Виджет страхования у партнёра', gmv: 2000, revSharePct: 50, attachRatePct: 2.5, ordersLife: 3.0, cogs: 250, buyerCac: 350, hypothesis: 'Нативный чекаут партнёра даст Attach Rate ≥ 2,5% при CAC 350 ₽' },
             hybrid: { modelId: 'hybrid', product: 'Магазин-гибрид (1P + 3P + Реклама)', price: 450, streamB: 470, incPct: 80, subsidy: 120, churnPct: 6.0, buyerCac: 1800, hypothesis: 'Реклама и 3P дают ≥ 80% инкрементальности без каннибализации 1P' },
-            ecosystem: { modelId: 'ecosystem', product: 'Экосистема (Маркет + Банк + ID)', price: 400, streamB: 450, subsidy: 200, churnPct: 4.0, buyerCac: 1800, crossCac: 350, hypothesis: 'Единый ID переливает в банк при CAC 350 ₽ (≠ 0) и удержании 96%/мес' }
+            ecosystem: { modelId: 'ecosystem', product: 'Экосистема (Маркет + Банк + ID)', price: 400, streamB: 450, subsidy: 200, churnPct: 4.0, buyerCac: 1800, crossCac: 350, hypothesis: 'Единый ID переливает в банк при цене перелива 350 ₽ и удержании 96%/мес' }
         };
 
         let bmSandboxState = { ...BM_SANDBOX_PRESETS.subscription };
@@ -9594,8 +9559,8 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     isRu ? `B2B Payback: ${isFinite(res.payback) ? res.payback.toFixed(1) : '∞'} мес (лимит ≤ 12 мес)` : `Payback: ${res.payback.toFixed(1)} mo (≤ 12 mo)`
                 ];
                 autoKillRule = isRu
-                    ? `Синхронно с Пирамидой: Logo Churn ≤ ${res.maxChurnPct.toFixed(1)}%/мес (GRR ≥ 85%) | Max CAC ≤ ${Math.round(res.maxCac)} ₽`
-                    : `Pyramid Sync: Logo Churn ≤ ${res.maxChurnPct.toFixed(1)}%/mo (GRR ≥ 85%)`;
+                    ? `Пороги: Logo Churn ≤ ${res.maxChurnPct.toFixed(1)}%/мес (GRR ≥ 85%) | Max CAC ≤ ${Math.round(res.maxCac)} ₽`
+                    : `Limits: Logo Churn ≤ ${res.maxChurnPct.toFixed(1)}%/mo (GRR ≥ 85%)`;
             } else if (res.schema === 'usage') {
                 const tot = (Number(st.churnPct) || 1.5) + (Number(st.contractPct) || 1.0);
                 assumptions = [
@@ -9603,7 +9568,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     isRu ? `Валовая маржа API: ${Math.round(res.unitRev > 0 ? (res.unitContrib / res.unitRev) * 100 : 0)}%` : `API Gross Margin: ${Math.round((res.unitContrib / res.unitRev) * 100)}%`
                 ];
                 autoKillRule = isRu
-                    ? `Лимиты (3× · ≤12 мес · GRR): Отток+Сжатие ≤ ${res.maxChurnPct.toFixed(1)}%/мес`
+                    ? `Пороги: Отток+Сжатие ≤ ${res.maxChurnPct.toFixed(1)}%/мес | Payback ≤ 12 мес`
                     : `Limits: Churn+Contraction ≤ ${res.maxChurnPct.toFixed(1)}%/mo`;
             } else if (res.schema === 'marketplace') {
                 unitLabel = isRu ? 'заказов' : 'orders';
@@ -9644,7 +9609,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 unitLabel = isRu ? 'сделок' : 'orders';
                 assumptions = [
                     isRu ? `Attach Rate = ${st.attachRatePct || 2.5}% (порог окупаемости API ≥ 1,5%)` : `Attach Rate = ${st.attachRatePct}% (≥ 1.5%)`,
-                    isRu ? `CAC канала (RevShare ${100 - (st.revSharePct || 50)}% + промо ${st.buyerCac || 0} ₽ ≠ 0)` : `True CAC = API + ${st.buyerCac} ₽ promo`
+                    isRu ? `CAC канала (RevShare ${100 - (st.revSharePct || 50)}% + промо ${st.buyerCac || 0} ₽)` : `True CAC = API + ${st.buyerCac} ₽ promo`
                 ];
                 autoKillRule = isRu
                     ? `Отказ: если Attach Rate < 1,5% или затраты API/промо > ${Math.round(res.maxCac)} ₽`
@@ -9653,7 +9618,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 unitLabel = isRu ? 'заказов' : 'orders';
                 assumptions = [
                     isRu ? `Выручка ${Math.round(res.unitRev)} ₽ (−${st.returnPct}% возвр.) − ${st.cogs} ₽ COGS = ${Math.round(res.unitContrib)} ₽ до CAC` : `Pre-CAC margin = ${Math.round(res.unitContrib)} ₽`,
-                    isRu ? `Без дубля ДРР: чистый маркетинг = CAC ${Math.round(res.effCac)} ₽` : `CAC = ${Math.round(res.effCac)} ₽`
+                    isRu ? `Маркетинг учитывается в CAC = ${Math.round(res.effCac)} ₽` : `CAC = ${Math.round(res.effCac)} ₽`
                 ];
                 autoKillRule = isRu
                     ? `Отказ (< 3×): если возвраты > ${res.maxReturnPct.toFixed(1)}% или CAC > ${Math.round(res.maxCac)} ₽`
@@ -9672,7 +9637,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             } else { // ecosystem
                 assumptions = [
                     isRu ? `Вклад = ${st.price} + ${st.streamB} − ${st.subsidy} кэшбэк = ${Math.round(res.unitContrib)} ₽/мес` : `Net = ${Math.round(res.unitContrib)} ₽/mo`,
-                    isRu ? `Сумм. CAC = ${st.buyerCac} вход + ${st.crossCac} перелив (≠ 0) = ${Math.round(res.effCac)} ₽` : `Total CAC = ${Math.round(res.effCac)} ₽`
+                    isRu ? `Сумм. CAC = ${st.buyerCac} вход + ${st.crossCac} перелив = ${Math.round(res.effCac)} ₽` : `Total CAC = ${Math.round(res.effCac)} ₽`
                 ];
                 autoKillRule = isRu
                     ? `Лимиты: отток ≤ ${res.maxChurnPct.toFixed(1)}%/мес | Max сумм. CAC ≤ ${Math.round(res.maxCac)} ₽`
@@ -9681,9 +9646,9 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
 
             // Decision verdict + "What lever to fix first" simulation (+20% sensitivity check!)
             let lightLabel = '';
-            if (res.unitContrib <= 0 || res.ltvCac < 1.5) lightLabel = isRu ? 'Остановить (Убыток / <1,5×)' : 'Stop (Loss / <1.5×)';
-            else if (res.extraFailReason || res.paybackBreached || res.ltvCac < 3) lightLabel = isRu ? 'Чинить рычаг (порог нарушен)' : 'Fix Lever (Limit Breached)';
-            else lightLabel = isRu ? 'Масштабировать (Все 3 нормы OK)' : 'Scale (All Guardrails OK)';
+            if (res.unitContrib <= 0 || res.ltvCac < 1.5) lightLabel = isRu ? 'Не сходится (Убыток)' : 'Stop (Loss / <1.5×)';
+            else if (res.extraFailReason || res.paybackBreached || res.ltvCac < 3) lightLabel = isRu ? 'На грани (нарушен порог)' : 'Fix Lever (Limit Breached)';
+            else lightLabel = isRu ? 'Сходится (≥ 3×)' : 'Healthy (≥ 3×)';
 
             // Compute best lever (+20% gain test)
             const baseR = res.ltvCac;
@@ -9844,7 +9809,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 </div>
 
                 <div class="bm-lever-box">
-                    <strong>${isRu ? 'Что чинить первым:' : 'Priority Lever:'}</strong> ${escapeHtml(res.bestLeverText)}
+                    <strong>${isRu ? 'Главный рычаг роста:' : 'Top Growth Lever:'}</strong> ${escapeHtml(res.bestLeverText)}
                 </div>
 
                 ${res.sensHtml}
@@ -9908,7 +9873,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <div class="bm-compare-cell" style="color:var(--danger);">${escapeHtml(b.bml.killerMetric)}</div>
                     </div>
                     <div class="bm-compare-row">
-                        <div class="bm-compare-cell is-axis">${isRu ? 'Стоп-порог (числа)' : 'Numeric Stop Rule'}</div>
+                        <div class="bm-compare-cell is-axis">${isRu ? 'Когда не подходит' : 'When Not Fit'}</div>
                         <div class="bm-compare-cell">${escapeHtml(a.bml.notFit)}</div>
                         <div class="bm-compare-cell">${escapeHtml(b.bml.notFit)}</div>
                     </div>
@@ -10105,19 +10070,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 renderBusinessModelsView();
             });
 
-            document.getElementById('bm-jump-pyramid-btn')?.addEventListener('click', () => {
-                pyrActiveModel = bmSelectedModelId;
-                pyrActiveChain = null;
-                pyrTierFilter = 'all';
-                switchMainTab('pyramid');
-            });
 
-            document.getElementById('bm-load-into-sandbox-btn')?.addEventListener('click', () => {
-                const preset = BM_SANDBOX_PRESETS[bmSelectedModelId] || BM_SANDBOX_PRESETS.subscription;
-                bmSandboxState = { ...preset };
-                renderBusinessModelsView();
-                document.getElementById('bm-sandbox-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
 
             document.getElementById('bm-sb-model')?.addEventListener('change', (e) => {
                 const nextId = e.target.value;
