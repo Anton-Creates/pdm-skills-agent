@@ -3652,6 +3652,12 @@
             background: transparent;
         }
 
+        .bm-layer-tag.is-active-group {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: transparent;
+        }
+
         .bm-chips-rail {
             display: flex;
             flex-wrap: wrap;
@@ -9951,15 +9957,15 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 <section class="bm-section">
                     <div class="bm-desktop-selector" style="display:flex;flex-direction:column;gap:0.5rem;">
                         <div class="bm-chips-rail">
-                            <span class="bm-layer-tag">${isRu ? '1. Классические · Прямая продажа:' : '1. Classic · Direct Sales:'}</span>
+                            <span class="bm-layer-tag ${BM_CLASSIC_ORDER.includes(selId) ? 'is-active-group' : ''}">${isRu ? '1. Классические · Прямая продажа:' : '1. Classic · Direct Sales:'}</span>
                             ${BM_CLASSIC_ORDER.map(renderChip).join('')}
                         </div>
                         <div class="bm-chips-rail">
-                            <span class="bm-layer-tag">${isRu ? '2. Платформы и посредники:' : '2. Platforms & Channels:'}</span>
+                            <span class="bm-layer-tag ${BM_PLATFORM_ORDER.includes(selId) ? 'is-active-group' : ''}">${isRu ? '2. Платформы и посредники:' : '2. Platforms & Channels:'}</span>
                             ${BM_PLATFORM_ORDER.map(renderChip).join('')}
                         </div>
                         <div class="bm-chips-rail">
-                            <span class="bm-layer-tag is-addon">${isRu ? '3. Гибридные и экосистемы:' : '3. Hybrid & Ecosystems:'}</span>
+                            <span class="bm-layer-tag ${BM_HYBRID_ORDER.includes(selId) ? 'is-active-group' : ''}">${isRu ? '3. Гибридные и экосистемы:' : '3. Hybrid & Ecosystems:'}</span>
                             ${BM_HYBRID_ORDER.map(renderChip).join('')}
                         </div>
                     </div>
