@@ -7313,9 +7313,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                             ${escapeHtml(currentLang === 'ru' ? m.ruName : m.enName)}
                         </button>
                     `).join('')}
-                    <button type="button" class="pyr-pill-btn" id="pyr-open-models-tab-btn" style="margin-left: auto;">
-                        <i class="fa-solid fa-briefcase"></i> ${currentLang === 'ru' ? 'Атлас 12 моделей →' : '12 Models Atlas →'}
-                    </button>
                 </div>
 
                 ${activeModelObj ? (() => {
@@ -7376,10 +7373,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             document.getElementById('pyr-clear-model-btn')?.addEventListener('click', () => {
                 pyrActiveModel = null;
                 renderMetricsPyramid();
-            });
-            document.getElementById('pyr-open-models-tab-btn')?.addEventListener('click', () => {
-                if (pyrActiveModel) bmSelectedModelId = pyrActiveModel;
-                switchMainTab('models');
             });
             document.getElementById('pyr-add-analytics-btn')?.addEventListener('click', (e) => {
                 const metricSkills = ['metrics-tree', 'metrics-analyzer', 'north-star-metric', 'funnel-analysis', 'ab-test-design', 'unit-economics', 'saas-metrics'];
