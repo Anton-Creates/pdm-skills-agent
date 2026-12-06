@@ -4043,6 +4043,7 @@
         .bm-sens-cell.is-good { color: var(--success); font-weight: 700; }
         .bm-sens-cell.is-ok { color: var(--warning); font-weight: 700; }
         .bm-sens-cell.is-warn { color: var(--danger); font-weight: 700; }
+        .bm-sens-cell.is-check { color: var(--accent); font-weight: 700; }
         .bm-sens-cell.is-base { background: var(--bg-selected); }
 
         .bm-cpo-box {
@@ -9274,7 +9275,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 const leadCac = Math.max(0, Number(s.leadCac) || 0);
                 unitRev = arpu;
                 unitContrib = arpu - cogs;
-                ltv = unitContrib * (1 / churn);
+                ltv = unitContrib * Math.min(36, 1 / churn);
                 paidCac = leadCac / conv;
                 effCac = paidCac * (1 - orgPct);
                 payback = calcCohortPayback(unitContrib, effCac, churn);
@@ -9292,7 +9293,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 const freePerPro = (1 / conv) - 1;
                 unitRev = arppu;
                 unitContrib = arppu - (paidCogs + freeCogs * freePerPro);
-                ltv = unitContrib * (1 / churn);
+                ltv = unitContrib * Math.min(36, 1 / churn);
                 paidCac = leadCac / conv;
                 effCac = paidCac * (1 - orgPct);
                 payback = calcCohortPayback(unitContrib, effCac, churn);
@@ -9330,7 +9331,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 const netDecay = logoChurn + contract;
                 unitRev = spend;
                 unitContrib = spend - cogs;
-                ltv = unitContrib * (1 / Math.max(0.005, netDecay));
+                ltv = unitContrib * Math.min(36, 1 / Math.max(0.005, netDecay));
                 effCac = leadCac / conv;
                 payback = calcCohortPayback(unitContrib, effCac, netDecay);
                 maxCac = Math.max(0, ltv / 3);
@@ -9361,7 +9362,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 const effChurn = Math.min(0.95, churn * (45 / Math.max(10, lq)));
                 unitRev = price;
                 unitContrib = price - cogs;
-                ltv = unitContrib * (1 / effChurn);
+                ltv = unitContrib * Math.min(36, 1 / effChurn);
                 payback = calcCohortPayback(unitContrib, effCac, effChurn);
                 maxCac = Math.max(0, ltv / 3);
                 maxChurnPct = Math.min(10.0, effCac > 0 && unitContrib > 0 ? (unitContrib / (3 * effCac)) * 100 : 100);
@@ -9381,7 +9382,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 const creditMargin = loanBal * (nimRate / 12);
                 unitRev = cardMargin + (loanBal * (loanYield / 12));
                 unitContrib = cardMargin + creditMargin;
-                ltv = unitContrib * (1 / churn);
+                ltv = unitContrib * Math.min(36, 1 / churn);
                 payback = calcCohortPayback(unitContrib, effCac, churn);
                 maxCac = Math.max(0, ltv / 3);
                 maxNplPct = loanBal > 0 ? Math.max(0, ((loanYield - funding) + (cardMargin - 3 * effCac * churn) / (loanBal / 12)) * 100) : 8;
@@ -9432,7 +9433,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 effCac = Math.max(0, Number(s.buyerCac) || 0);
                 unitRev = pA + pB;
                 unitContrib = pA + (pB * inc) - sub;
-                ltv = unitContrib * (1 / churn);
+                ltv = unitContrib * Math.min(36, 1 / churn);
                 payback = calcCohortPayback(unitContrib, effCac, churn);
                 maxCac = Math.max(0, ltv / 3);
                 maxChurnPct = Math.min(7.0, effCac > 0 && unitContrib > 0 ? (unitContrib / (3 * effCac)) * 100 : 100);
@@ -9447,7 +9448,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 const cCac = Math.max(0, Number(s.crossCac) || 0);
                 unitRev = pA + pB;
                 unitContrib = unitRev - sub;
-                ltv = unitContrib * (1 / churn);
+                ltv = unitContrib * Math.min(36, 1 / churn);
                 effCac = eCac + cCac;
                 payback = calcCohortPayback(unitContrib, effCac, churn);
                 maxCac = Math.max(0, ltv / 3);
@@ -9461,6 +9462,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             let light = 'is-good';
             if (unitContrib <= 0 || ltvCac < 1.5) light = 'is-warn';
             else if (ltvCac < 3 || extraFailReason || paybackBreached) light = 'is-ok';
+            else if (ltvCac > 5) light = 'is-check';
 
             return {
                 unitRev, unitContrib, ltv, effCac, paidCac, ltvCac, payback,
@@ -9501,7 +9503,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 const grr = Math.pow(1 - lc / 100, 12) * 100;
                 const nrr = Math.pow(1 + ((Number(st.expPct) || 2.1) - lc) / 100, 12) * 100;
                 assumptions = [
-                    isRu ? `Годовой GRR: ${grr.toFixed(1)}% (цель ≥ 85%) | NRR: ${Math.round(nrr)}%` : `Annual GRR: ${grr.toFixed(1)}% (≥ 85%) | NRR: ${Math.round(nrr)}%`,
+                    isRu ? `Годовой GRR: ${grr.toFixed(1)}% (цель ≥ 85%) | NRR: ${Math.round(nrr)}% | Горизонт LTV ≤ 48 мес` : `Annual GRR: ${grr.toFixed(1)}% (≥ 85%) | NRR: ${Math.round(nrr)}% | LTV cap 48 mo`,
                     isRu ? `B2B Payback: ${isFinite(res.payback) ? res.payback.toFixed(1) : '∞'} мес (лимит ≤ 12 мес)` : `Payback: ${res.payback.toFixed(1)} mo (≤ 12 mo)`
                 ];
                 autoKillRule = isRu
@@ -9594,7 +9596,8 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             let lightLabel = '';
             if (res.unitContrib <= 0 || res.ltvCac < 1.5) lightLabel = isRu ? 'Убыточно · LTV / CAC < 1,5' : 'Loss · LTV / CAC < 1.5';
             else if (res.extraFailReason || res.paybackBreached || res.ltvCac < 3) lightLabel = isRu ? 'На грани · LTV / CAC < 3 или порог' : 'Tight · LTV / CAC < 3 or Limit';
-            else lightLabel = isRu ? 'Экономика сходится · LTV / CAC ≥ 3' : 'Economics OK · LTV / CAC ≥ 3';
+            else if (res.ltvCac > 5) lightLabel = isRu ? 'LTV / CAC > 5 · проверьте допущения' : 'LTV / CAC > 5 · check assumptions';
+            else lightLabel = isRu ? 'Экономика сходится · LTV / CAC 3–5×' : 'Economics OK · LTV / CAC 3–5×';
 
             // Compute best lever (+20% gain test)
             const baseR = res.ltvCac;
@@ -9657,6 +9660,14 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     { label: `${baseSub} ₽`, patch: {}, isBase: true },
                     { label: `${Math.round(baseSub * 2.5 + 100)} ₽`, patch: { subsidy: baseSub * 2.5 + 100 } }
                 ];
+            } else if (res.schema === 'saas') {
+                const baseP = Number(st.price) || 3500;
+                colHeader = 'ARPU';
+                colDeltas = [
+                    { label: `${Math.round(baseP * 1.2)} ₽`, patch: { price: baseP * 1.2 } },
+                    { label: `${baseP} ₽`, patch: {}, isBase: true },
+                    { label: `${Math.round(baseP * 0.7)} ₽`, patch: { price: baseP * 0.7 } }
+                ];
             } else if (st.churnPct !== undefined) {
                 const baseC = Number(st.churnPct) || 5;
                 colHeader = isRu ? 'Отток' : 'Churn';
@@ -9669,7 +9680,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             } else {
                 const baseP = Number(st.price || st.gmv || 450);
                 const k = st.price !== undefined ? 'price' : 'gmv';
-                colHeader = isRu ? 'Чек/RPM' : 'Price';
+                colHeader = st.price !== undefined ? (isRu ? 'Чек/RPM' : 'Price') : 'GMV';
                 colDeltas = [
                     { label: `${Math.round(baseP * 1.2)} ₽`, patch: { [k]: baseP * 1.2 } },
                     { label: `${baseP} ₽`, patch: {}, isBase: true },
@@ -9724,7 +9735,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             const mObj = PYRAMID_MODELS.find(m => m.id === st.modelId) || PYRAMID_MODELS[0];
 
             const fmt = (n) => isFinite(n) ? `${Math.round(n).toLocaleString(isRu ? 'ru-RU' : 'en-US')} ₽` : '∞';
-            const ratioColor = res.light === 'is-good' ? 'var(--success)' : (res.light === 'is-warn' ? 'var(--danger)' : 'var(--warning)');
+            const ratioColor = res.light === 'is-good' ? 'var(--success)' : (res.light === 'is-warn' ? 'var(--danger)' : (res.light === 'is-check' ? 'var(--accent)' : 'var(--warning)'));
             const ratioDisplay = res.unitContrib <= 0 ? (isRu ? 'Убыток' : 'Loss') : (res.ltvCac >= 99 ? '>50×' : res.ltvCac.toFixed(1) + '×');
 
             box.innerHTML = `
@@ -9764,7 +9775,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     <div><strong>LTV / CAC =</strong> ${fmt(res.ltv)} ÷ ${fmt(res.effCac)} = <strong style="color:${ratioColor};">${ratioDisplay}</strong> <span style="color:var(--text-muted);font-size:12px;">(${isRu ? 'норма ≥ 3×' : 'target ≥ 3×'})</span></div>
                     <div><strong>${isRu ? 'Допущения:' : 'Math:'}</strong> ${escapeHtml(res.assumptions.join(' | '))}</div>
                     <div><strong>${isRu ? 'Гипотеза:' : 'Hypothesis:'}</strong> ${escapeHtml(st.hypothesis || '-')}</div>
-                    <div style="color:${res.light === 'is-good' ? 'var(--success)' : 'var(--danger)'};font-weight:700;">${escapeHtml(res.autoKillRule)}</div>
+                    <div style="color:${(res.light === 'is-good' || res.light === 'is-check') ? 'var(--success)' : 'var(--danger)'};font-weight:700;">${escapeHtml(res.autoKillRule)}</div>
                 </div>
             `;
         }
