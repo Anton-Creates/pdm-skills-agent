@@ -8711,11 +8711,10 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
 
                         <circle cx="650" cy="48" r="5" fill="var(--success)"/>
                         <text x="640" y="34" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--success)">${isRu ? '14 мес: +1 630 ₽ · ∞: +3 186 ₽' : '14 mo: +1,630 ₽ · ∞: +3,186 ₽'}</text>
-                        <text x="380" y="216" text-anchor="middle" font-size="12" fill="var(--text-secondary)">${isRu ? 'Тариф 399 ₽ − 99 ₽ COGS = 300 ₽/мес (отток 7%/мес)' : '399 ₽ − 99 ₽ COGS = 300 ₽/mo (7% churn)'}</text>
                     </svg>
                 `;
                 narrow = `
-                    <svg class="bm-canvas-svg bm-svg-narrow" viewBox="0 0 280 220" role="img" aria-label="Subscription payback curve">
+                    <svg class="bm-canvas-svg bm-svg-narrow" viewBox="0 0 280 200" role="img" aria-label="Subscription payback curve">
                         ${defs}${badgeMob}
                         <line x1="20" y1="114" x2="264" y2="114" stroke="var(--text-muted)" stroke-dasharray="4 4"/>
                         <path d="M 28 168 Q 76 130 105 114 T 252 46" fill="none" stroke="var(--accent)" stroke-width="3" marker-end="url(#ab-${uid})"/>
@@ -8724,7 +8723,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <circle cx="105" cy="114" r="5" fill="var(--success)"/>
                         <text x="114" y="102" font-size="12" font-weight="700" fill="var(--success)">${isRu ? '4,1 мес' : '4.1 mo'}</text>
                         <text x="260" y="36" text-anchor="end" font-size="12" font-weight="700" fill="var(--success)">14м: +1 630 ₽</text>
-                        <text x="140" y="208" text-anchor="middle" font-size="12" fill="var(--text-muted)">${isRu ? '∞ горизонт: +3 186 ₽ (7% churn)' : '∞ net: +3,186 ₽ (7% churn)'}</text>
                     </svg>
                 `;
             } else if (modelId === 'freemium') {
@@ -8802,7 +8800,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <text x="177" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger)">−8%</text>
                         <text x="177" y="188" text-anchor="middle" font-size="12" fill="var(--danger)">GRR 86%</text>
                         <rect x="216" y="60" width="54" height="110" rx="4" fill="var(--bg-secondary)" stroke="var(--success)" stroke-width="1.8"/>
-                        <text x="243" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="var(--success)">112%</text>
+                        <text x="243" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="var(--success)">111%</text>
                         <text x="243" y="134" text-anchor="middle" font-size="12" fill="var(--text-primary)">NRR</text>
                     </svg>
                 `;
@@ -8820,6 +8818,35 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <text x="285" y="200" text-anchor="middle" font-size="12" fill="var(--text-secondary)">${isRu ? 'Пилот' : 'Pilot'}</text>
 
                         <rect x="385" y="76" width="120" height="104" rx="4" fill="var(--success)"/>
+                        <text x="445" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--success)">50 000 ₽</text>
+                        <text x="445" y="200" text-anchor="middle" font-size="12" fill="var(--text-secondary)">${isRu ? 'Рост' : 'Scale'}</text>
+
+                        <rect x="545" y="28" width="120" height="152" rx="4" fill="var(--success)"/>
+                        <text x="605" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="var(--success)">250 000+ ₽</text>
+                        <text x="605" y="200" text-anchor="middle" font-size="12" fill="var(--text-secondary)">Enterprise</text>
+                    </svg>
+                `;
+                narrow = `
+                    <svg class="bm-canvas-svg bm-svg-narrow" viewBox="0 0 280 215" role="img" aria-label="Usage log scale">
+                        ${defs}${badgeMob}
+                        <text x="8" y="24" font-size="12" fill="var(--text-muted)">${isRu ? 'Лог. шкала (×10)' : 'Log scale (×10)'}</text>
+                        <rect x="12" y="150" width="54" height="22" rx="3" fill="var(--bg-secondary)" stroke="var(--border-color)"/>
+                        <text x="39" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">0 ₽</text>
+                        <rect x="78" y="120" width="54" height="52" rx="3" fill="var(--accent)"/>
+                        <text x="105" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">500</text>
+                        <rect x="144" y="72" width="54" height="100" rx="3" fill="var(--success)"/>
+                        <text x="171" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">50к</text>
+                        <rect x="210" y="42" width="58" height="130" rx="3" fill="var(--success)"/>
+                        <text x="239" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">250к+</text>
+                        <text x="140" y="198" text-anchor="middle" font-size="12" fill="var(--text-muted)">${isRu ? 'Плата растёт за объёмом' : 'Scales with volume'}</text>
+                    </svg>
+                `;
+            } else if (modelId === 'ads') {
+                wide = `
+                    <svg class="bm-canvas-svg bm-svg-wide" viewBox="0 0 720 205" role="img" aria-label="Multi-slot Ad Auction">
+                        ${defs}${badge}
+                        <rect x="30" y="40" width="320" height="44" rx="5" fill="var(--success)"/>
+                        <text x="190" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${isRu ? 'Слот #1 = Ставка #2 + 1 ₽' : 'Slot #1 = Bid #2 + 1 ₽'}</text>
                         <rect x="30" y="96" width="265" height="40" rx="5" fill="var(--accent)"/>
                         <text x="162" y="121" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">${isRu ? 'Слот #2 = Ставка #3 + 1 ₽' : 'Slot #2 = Bid #3 + 1 ₽'}</text>
                         <rect x="30" y="148" width="210" height="38" rx="5" fill="var(--bg-secondary)" stroke="var(--border-color)"/>
@@ -8834,6 +8861,8 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     </svg>
                 `;
                 narrow = `
+                    <svg class="bm-canvas-svg bm-svg-narrow" viewBox="0 0 280 205" role="img" aria-label="Ad Auction">
+                        ${defs}${badgeMob}
                         <rect x="10" y="28" width="260" height="36" rx="4" fill="var(--success)"/>
                         <text x="140" y="51" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${isRu ? 'Слот #1 = Ставка #2 + 1 ₽' : 'Slot #1 = Bid #2 + 1 ₽'}</text>
                         <rect x="10" y="72" width="220" height="34" rx="4" fill="var(--accent)"/>
@@ -8869,11 +8898,10 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <line x1="515" y1="148" x2="533" y2="148" stroke="var(--success)" stroke-width="1.8" marker-end="url(#ag-${uid})"/>
                         <rect x="537" y="126" width="153" height="44" rx="4" fill="var(--bg-secondary)" stroke="var(--success)" stroke-width="1.8"/>
                         <text x="613" y="153" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--success)">= 6 ₽ NIM</text>
-                        <text x="360" y="202" text-anchor="middle" font-size="12" fill="var(--text-muted)">${isRu ? 'Кредит в убытке при NPL > 8% или дорогом фондировании' : 'Loss if NPL > 8% or high funding'}</text>
                     </svg>
                 `;
                 narrow = `
-                    <svg class="bm-canvas-svg bm-svg-narrow" viewBox="0 0 280 220" role="img" aria-label="Payments and Credit">
+                    <svg class="bm-canvas-svg bm-svg-narrow" viewBox="0 0 280 180" role="img" aria-label="Payments and Credit">
                         ${defs}${badgeMob}
                         <rect x="6" y="30" width="126" height="36" rx="4" fill="var(--bg-secondary)" stroke="var(--border-color)"/>
                         <text x="69" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">${isRu ? '982 ₽ Маг.' : '982 ₽ Shop'}</text>
@@ -8891,7 +8919,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <rect x="198" y="86" width="76" height="40" rx="4" fill="var(--bg-secondary)" stroke="var(--success)"/>
                         <text x="236" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">6 ₽ NIM</text>
                         <text x="140" y="162" text-anchor="middle" font-size="12" fill="var(--text-secondary)">${isRu ? 'Кэшбэк 10 ₽ из 18 ₽ комиссии' : '10 ₽ cashback out of 18 ₽ fee'}</text>
-                        <text x="140" y="186" text-anchor="middle" font-size="12" fill="var(--danger)">${isRu ? 'NPL > 8% → портфель в убытке' : 'NPL > 8% → loss'}</text>
                     </svg>
                 `;
             } else if (modelId === 'b2b2c') {
