@@ -3631,10 +3631,14 @@
         }
 
         .bm-layer-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.25;
             font-family: var(--font-mono);
             font-size: 12px;
             text-transform: uppercase;
-            padding: 0.14rem 0.45rem;
+            padding: 0.28rem 0.55rem;
             border-radius: var(--radius-sm);
             background: var(--bg-secondary);
             border: 1px solid var(--border-color);
@@ -3661,6 +3665,7 @@
         .bm-chips-rail {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             gap: 0.42rem;
             min-width: 0;
         }
@@ -9916,12 +9921,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                             </div>
                         </div>
 
-                        <div class="bm-inspector-foot">
-                            <div class="pyr-card-skills">
-                                <span style="font-size:12px;color:var(--text-muted);margin-right:0.2rem;">${isRu ? 'Связанные скиллы:' : 'Related skills:'}</span>
-                                ${selPm.skills.map(sid => `<span class="pyr-skill-tag" onclick="openSkillDetail('${sid}', event)">/${sid}</span>`).join('')}
-                            </div>
-                        </div>
                     </div>
                 </section>
 
