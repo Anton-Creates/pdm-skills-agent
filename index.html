@@ -87,7 +87,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            overflow-x: hidden;
+            overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
@@ -2967,7 +2967,7 @@
             width: 100%;
             max-width: 100%;
             min-width: 0;
-            overflow-x: hidden;
+            overflow-x: clip;
             background: var(--bg-primary);
             padding: 1.5rem 1.5rem 3rem;
         }
@@ -4054,6 +4054,19 @@
         .bm-mobile-kpi {
             display: none;
         }
+        .pyr-chain-group {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+        .pyr-chain-group-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-right: 0.1rem;
+        }
 
         .bm-cpo-box {
             display: flex;
@@ -4115,16 +4128,22 @@
             }
         }
         @media (max-width: 480px) {
-            #models .bm-input,
-            #models .bm-select,
-            #models .bm-chip-btn,
-            #models .bm-model-pill,
-            #models .bm-toggle-btn {
+            #business-models-view input,
+            #business-models-view select,
+            #business-models-view button,
+            #business-models-view .bm-input,
+            #business-models-view .bm-select,
+            #business-models-view .bm-chip-btn,
+            #business-models-view .bm-model-pill,
+            #business-models-view .bm-toggle-btn {
                 min-height: 44px;
             }
-            #models .bm-field label,
-            #models .bm-kpi-label,
-            #models .bm-sens-legend {
+            #business-models-view .bm-field label,
+            #business-models-view .bm-kpi-label,
+            #business-models-view .bm-sens-legend,
+            #business-models-view .bm-section-sub,
+            #business-models-view .bm-cpo-box,
+            #business-models-view .bm-mobile-kpi {
                 font-size: 12px;
             }
         }
@@ -6340,7 +6359,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     formula: 'Выручка = Заказы × AOV × (1 − Возвраты%)',
                     outcome: 'Вклад 1 700 ₽ до маркетинга (6 000 − 480 возвраты − 3 820 COGS); LTV при 2 заказах = 3 400 ₽',
                     inputs: 'Purchase CR, AOV, повторные заказы, выкуп после примерки',
-                    guardrails: 'Возвраты ≤ 8% (для примера 2 заказа), Payback ≤ 1,5 заказа, не вычитать маркетинг дважды',
+                    guardrails: 'Возвраты ≤ 8,8% (при 2 заказах), Payback ≤ 1,5 заказа, не вычитать маркетинг дважды',
                     trap: 'Считать маржу без возвратов и доставки или вычитать ДРР внутри вклада при отдельном CAC.'
                 },
                 en: {
@@ -6404,14 +6423,14 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 skills: ['saas-metrics', 'pricing-model', 'enterprise-discovery'],
                 ru: {
                     formula: 'ARR = Аккаунты × ACV × NRR',
-                    outcome: '100% база + 20% апселл − 8% год. отток = 112% NRR; GRR ≥ 85% (отток ≤ 1,3%/мес)',
+                    outcome: '100% база + 20% апселл − 8% год. отток = 111% NRR; GRR ≥ 85% (отток ≤ 1,3%/мес)',
                     inputs: 'Time to Value, занятость лицензий (Seats), Feature Adoption',
                     guardrails: 'GRR ≥ 85% (Logo Churn ≤ 1,3%/мес), Payback ≤ 12 мес, LTV/CAC ≥ 3×',
                     trap: 'Апселл 2 китов рисует NRR 112%, пока SMB-сегмент вымирает по Logo Churn.'
                 },
                 en: {
                     formula: 'ARR = Accounts × ACV × NRR',
-                    outcome: '100% start + 20% expansion − 8% annual churn = 112% NRR; GRR ≥ 85% (≤ 1.3%/mo churn)',
+                    outcome: '100% start + 20% expansion − 8% annual churn = 111% NRR; GRR ≥ 85% (≤ 1.3%/mo churn)',
                     inputs: 'Time to Value, seat utilization, Feature Adoption',
                     guardrails: 'GRR ≥ 85% (Logo Churn ≤ 1.3%/mo), Payback ≤ 12 mo, LTV/CAC ≥ 3×',
                     trap: 'Whale expansion masks SMB logo churn (> 2%/mo).'
@@ -6448,14 +6467,14 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 skills: ['marketplace-model', 'c2c-dynamics', 'seller-economics'],
                 ru: {
                     formula: 'Вклад = (GMV × Take Rate %) − Логистика/ПВЗ',
-                    outcome: 'На заказе 1 000 ₽: 720 ₽ селлеру | 150 ₽ комиссия − 130 ₽ логистика = 20 ₽ вклада (2% GMV)',
+                    outcome: 'На заказе 1 000 ₽: 820 ₽ селлеру | 180 ₽ комиссия − 100 ₽ логистика = 80 ₽ вклада (8% GMV)',
                     inputs: 'Ликвидность (Match Rate), повторные заказы с затуханием, скорость отгрузки',
                     guardrails: 'Вклад до CAC ≥ 8% GMV (≥ 250 ₽ на чеке 3 000 ₽), цикл выплат селлеру (Working Capital)',
                     trap: 'Путать 1 000 ₽ GMV с выручкой и сжигать комиссию бесплатной доставкой и возвратами.'
                 },
                 en: {
                     formula: 'Contribution = (GMV × Take Rate %) − Fulfillment/Shipping',
-                    outcome: 'On 1,000 ₽ order: 720 ₽ seller | 150 ₽ fee − 130 ₽ logistics = 20 ₽ margin (2% GMV)',
+                    outcome: 'On 1,000 ₽ order: 820 ₽ seller | 180 ₽ fee − 100 ₽ logistics = 80 ₽ margin (8% GMV)',
                     inputs: 'Match rate liquidity, cohort repeat orders, shipping SLA',
                     guardrails: 'Pre-CAC margin ≥ 8% GMV, seller payout working capital float, dispute rate < 2%',
                     trap: 'Confusing GMV with revenue or subsidizing reverse shipping.'
@@ -6495,14 +6514,14 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     outcome: '450 ₽ RPM − 110 ₽ TAC/сервер = 340 ₽ вклада на 1 000 показов; ROAS рекламодателя ≥ 3×',
                     inputs: 'DAU/MAU, глубина сессии, Fill Rate аукциона, CTR',
                     guardrails: 'Ad Load ≤ 15% выдачи, падение органики/Retention < 1%, Payback ≤ 6 мес',
-                    trap: 'Перегрузить выдачу платными карточками (> 20%) - падают покупки и уходят юзеры.'
+                    trap: 'Перегрузить выдачу платными карточками (> 15%) - падают покупки и уходят юзеры.'
                 },
                 en: {
                     formula: 'Revenue = (Views × Ad Load × Fill Rate / 1000) × CPM',
                     outcome: '450 ₽ RPM − 110 ₽ TAC/infra = 340 ₽ margin per 1k views; ROAS ≥ 3×',
                     inputs: 'DAU/MAU, session depth, Fill Rate, CTR',
                     guardrails: 'Ad Load ≤ 15%, organic CR drop < 1%, Payback ≤ 6 mo',
-                    trap: 'Overloading organic search (> 20% ad slots) tanks retention.'
+                    trap: 'Overloading organic search (> 15% ad slots) tanks retention.'
                 }
             },
             {
@@ -7389,10 +7408,18 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
 
                 <div class="pyr-chains-bar">
                     <span class="pyr-chains-label">${currentLang === 'ru' ? 'Акцент по модели:' : 'Model Accent:'}</span>
-                    ${PYRAMID_MODELS.map(m => `
-                        <button type="button" class="pyr-chain-btn ${pyrActiveModel === m.id ? 'active' : ''}" data-model-id="${m.id}">
-                            ${escapeHtml(currentLang === 'ru' ? m.ruName : m.enName)}
-                        </button>
+                    ${[
+                        { label: currentLang === 'ru' ? '1. Классика:' : '1. Classic:', ids: ['purchase', 'subscription', 'freemium', 'saas', 'usage'] },
+                        { label: currentLang === 'ru' ? '2. Платформы:' : '2. Platforms:', ids: ['marketplace', 'classifieds', 'ads', 'payments'] },
+                        { label: currentLang === 'ru' ? '3. Гибриды:' : '3. Hybrids:', ids: ['b2b2c', 'hybrid', 'ecosystem'] }
+                    ].map(grp => `
+                        <span class="pyr-chain-group">
+                            <span class="pyr-chain-group-label">${grp.label}</span>
+                            ${grp.ids.map(id => {
+                                const m = PYRAMID_MODELS.find(x => x.id === id);
+                                return m ? `<button type="button" class="pyr-chain-btn ${pyrActiveModel === m.id ? 'active' : ''}" data-model-id="${m.id}">${escapeHtml(currentLang === 'ru' ? m.ruName : m.enName)}</button>` : '';
+                            }).join('')}
+                        </span>
                     `).join('')}
                 </div>
 
@@ -8318,13 +8345,13 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 layer: 'classic',
                 icon: 'fa-cloud',
                 ru: {
-                    whoPays: 'Облачная B2B-подписка: рост за счёт апселлов (NRR 112%) при удержании базы GRR ≥ 85%',
+                    whoPays: 'Облачная B2B-подписка: рост за счёт апселлов (NRR 111%) при удержании базы GRR ≥ 85%',
                     revenueEq: 'Аккаунты × ACV × NRR',
                     killerMetric: 'Logo Churn > 1,3%/мес (ломает GRR < 85%) или долгий Payback > 12 мес',
                     notFit: 'GRR < 85% (отток > 1,3%/мес) или кастомная доработка > 2 мес на клиента.',
                     steps: [
                         '1. Год 1: база даёт 100% ARR и окупает B2B-продажи (Payback ≤ 12 мес).',
-                        '2. Год 2: +2,1%/мес апселл − 1,2%/мес отток (GRR 86,5%) = 112% NRR.',
+                        '2. Год 2: +2,1%/мес апселл − 1,2%/мес отток (GRR 86,5%) = 111% NRR.',
                         '3. При Logo Churn > 1,3%/мес удержание базы падает ниже нормы GRR ≥ 85%.'
                     ]
                 },
@@ -8335,7 +8362,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     notFit: 'GRR < 85% (> 1.3%/mo logo churn) or custom onboarding > 2 mo.',
                     steps: [
                         '1. Year 1: 100% baseline ARR recovers B2B sales & onboarding CAC (≤ 12 mo).',
-                        '2. Unified math: +2.1%/mo Expansion (+20%/yr) − 1.2%/mo Logo Churn (86.5% GRR) = 112% NRR.',
+                        '2. Unified math: +2.1%/mo Expansion (+20%/yr) − 1.2%/mo Logo Churn (86.5% GRR) = 111% NRR.',
                         '3. Strict GRR guardrail: Logo Churn > 1.3%/mo triggers red alert.'
                     ]
                 }
@@ -8370,24 +8397,24 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 layer: 'platform',
                 icon: 'fa-store',
                 ru: {
-                    whoPays: 'На заказе 1 000 ₽: 720 ₽ селлеру; 150 ₽ комиссия − 130 ₽ логистика = 20 ₽ вклада (2% GMV до CAC)',
+                    whoPays: 'На заказе 1 000 ₽: 820 ₽ селлеру; 180 ₽ комиссия − 100 ₽ логистика = 80 ₽ вклада (8% GMV до CAC)',
                     revenueEq: '(GMV × Take Rate %) − Логистика и ПВЗ',
-                    killerMetric: 'Логистика + возвраты > комиссии (вывод вклада падает ниже 2% GMV) и кассовый разрыв',
-                    notFit: 'Чистый вклад до CAC < 2% GMV или 2-сторонний CAC > LTV/3.',
+                    killerMetric: 'Логистика + возвраты > комиссии (вклад падает ниже 8% GMV) и кассовый разрыв',
+                    notFit: 'Чистый вклад до CAC < 8% GMV или 2-сторонний CAC > LTV/3.',
                     steps: [
-                        '1. Делёж 1 000 ₽ заказа: 720 ₽ уходят селлеру за товар (не доход площадки!), 150 ₽ комиссия (15%), 130 ₽ логистика.',
-                        '2. Главный вывод до CAC: 150 ₽ − 130 ₽ = 20 ₽ вклада площадки (2% от GMV); C2C добавляет эскроу.',
+                        '1. Делёж 1 000 ₽ заказа: 820 ₽ уходят селлеру за товар (не доход площадки!), 180 ₽ комиссия (18%), 100 ₽ логистика.',
+                        '2. Главный вывод до CAC: 180 ₽ − 100 ₽ = 80 ₽ вклада площадки (8% от GMV); C2C добавляет эскроу.',
                         '3. Оборотный капитал: отсрочка выплат селлеру 7–14 дней частично финансирует операционку.'
                     ]
                 },
                 en: {
-                    whoPays: 'On 1,000 ₽ order: 720 ₽ seller | 150 ₽ fee − 130 ₽ logistics = 20 ₽ margin (2% GMV)',
+                    whoPays: 'On 1,000 ₽ order: 820 ₽ seller | 180 ₽ fee − 100 ₽ logistics = 80 ₽ margin (8% GMV)',
                     revenueEq: '(GMV × Take Rate %) − Fulfillment',
-                    killerMetric: 'Fulfillment + returns > commission (< 2% GMV pre-CAC margin)',
-                    notFit: 'Pre-CAC margin < 2% GMV or 2-sided CAC > LTV/3.',
+                    killerMetric: 'Fulfillment + returns > commission (< 8% GMV pre-CAC margin)',
+                    notFit: 'Pre-CAC margin < 8% GMV or 2-sided CAC > LTV/3.',
                     steps: [
-                        '1. 1,000 ₽ order split: 720 ₽ seller payout, 150 ₽ commission (15%), 130 ₽ logistics.',
-                        '2. Core takeaway: 150 − 130 = 20 ₽ pre-CAC contribution (2% GMV); C2C adds escrow.',
+                        '1. 1,000 ₽ order split: 820 ₽ seller payout, 180 ₽ commission (18%), 100 ₽ logistics.',
+                        '2. Core takeaway: 180 − 100 = 80 ₽ pre-CAC contribution (8% GMV); C2C adds escrow.',
                         '3. Working capital: 7–14 day seller payout float funds marketplace ops.'
                     ]
                 }
@@ -8585,19 +8612,19 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
 
                         <rect x="554" y="34" width="146" height="70" rx="6" fill="var(--bg-card)" stroke="var(--success)" stroke-width="1.6"/>
                         <text x="627" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text-primary)">${isRu ? 'Селлер' : 'Seller'}</text>
-                        <text x="627" y="86" text-anchor="middle" font-size="12" fill="var(--text-secondary)">720 ₽ (72%)</text>
+                        <text x="627" y="86" text-anchor="middle" font-size="12" fill="var(--text-secondary)">820 ₽ (82%)</text>
 
-                        <!-- Split bar + 20 RUB contribution callout -->
+                        <!-- Split bar + 80 RUB contribution callout -->
                         <rect x="20" y="136" width="489" height="42" rx="4" fill="var(--bg-secondary)" stroke="var(--border-color)"/>
-                        <text x="264" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-primary)" font-family="var(--font-mono)">${isRu ? '720 ₽ Селлеру' : '720 ₽ Seller'}</text>
-                        <rect x="509" y="136" width="102" height="42" fill="var(--success)"/>
-                        <text x="560" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="var(--font-mono)">150 ₽</text>
-                        <rect x="611" y="136" width="89" height="42" rx="4" fill="var(--accent)"/>
-                        <text x="655" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="var(--font-mono)">130 ₽</text>
+                        <text x="264" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-primary)" font-family="var(--font-mono)">${isRu ? '820 ₽ Селлеру' : '820 ₽ Seller'}</text>
+                        <rect x="509" y="136" width="112" height="42" fill="var(--success)"/>
+                        <text x="565" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="var(--font-mono)">180 ₽</text>
+                        <rect x="621" y="136" width="79" height="42" rx="4" fill="var(--accent)"/>
+                        <text x="660" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="var(--font-mono)">100 ₽</text>
 
-                        <text x="560" y="196" text-anchor="middle" font-size="12" fill="var(--success)" font-weight="700">${isRu ? 'Комиссия' : 'Fee'}</text>
-                        <text x="655" y="196" text-anchor="middle" font-size="12" fill="var(--accent)" font-weight="700">${isRu ? 'Логистика' : 'Ship'}</text>
-                        <text x="20" y="218" font-size="13" font-weight="700" fill="var(--success)" font-family="var(--font-mono)">${isRu ? 'Вывод: 150 ₽ − 130 ₽ = 20 ₽ вклада (2% GMV до CAC)' : 'Result: 150 − 130 = 20 ₽ contribution (2% GMV)'}</text>
+                        <text x="565" y="196" text-anchor="middle" font-size="12" fill="var(--success)" font-weight="700">${isRu ? 'Комиссия' : 'Fee'}</text>
+                        <text x="660" y="196" text-anchor="middle" font-size="12" fill="var(--accent)" font-weight="700">${isRu ? 'Логистика' : 'Ship'}</text>
+                        <text x="20" y="218" font-size="13" font-weight="700" fill="var(--success)" font-family="var(--font-mono)">${isRu ? 'Вывод: 180 ₽ − 100 ₽ = 80 ₽ вклада (8% GMV до CAC)' : 'Result: 180 − 100 = 80 ₽ contribution (8% GMV)'}</text>
                     </svg>
                 `;
                 narrow = `
@@ -8609,20 +8636,20 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <line x1="82" y1="57" x2="96" y2="57" stroke="var(--success)" stroke-width="2" marker-end="url(#ag-${uid})"/>
                         <rect x="100" y="26" width="80" height="62" rx="5" fill="var(--bg-secondary)" stroke="var(--text-primary)"/>
                         <text x="140" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">${isRu ? '3P Сайт' : '3P Hub'}</text>
-                        <text x="140" y="74" text-anchor="middle" font-size="12" fill="var(--success)" font-family="var(--font-mono)">= 20 ₽</text>
+                        <text x="140" y="74" text-anchor="middle" font-size="12" fill="var(--success)" font-family="var(--font-mono)">= 80 ₽</text>
                         <line x1="182" y1="57" x2="196" y2="57" stroke="var(--accent)" stroke-width="2" marker-end="url(#ab-${uid})"/>
                         <rect x="200" y="30" width="76" height="54" rx="5" fill="var(--bg-card)" stroke="var(--success)"/>
                         <text x="238" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">${isRu ? 'Селлер' : 'Seller'}</text>
-                        <text x="238" y="72" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">720 ₽</text>
+                        <text x="238" y="72" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">820 ₽</text>
 
                         <rect x="4" y="112" width="152" height="38" rx="4" fill="var(--bg-secondary)" stroke="var(--border-color)"/>
-                        <text x="80" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">${isRu ? '720 ₽ Селлеру' : '720 ₽ Seller'}</text>
-                        <rect x="156" y="112" width="60" height="38" fill="var(--success)"/>
-                        <text x="186" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">150 ₽</text>
-                        <rect x="216" y="112" width="60" height="38" rx="4" fill="var(--accent)"/>
-                        <text x="246" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">130 ₽</text>
-                        <text x="140" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">${isRu ? '150 − 130 = 20 ₽ вклада' : '150 − 130 = 20 ₽ margin'}</text>
-                        <text x="140" y="198" text-anchor="middle" font-size="12" fill="var(--text-muted)">${isRu ? '2% GMV до вычета CAC' : '2% GMV pre-CAC'}</text>
+                        <text x="80" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">${isRu ? '820 ₽ Селлеру' : '820 ₽ Seller'}</text>
+                        <rect x="156" y="112" width="66" height="38" fill="var(--success)"/>
+                        <text x="189" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">180 ₽</text>
+                        <rect x="222" y="112" width="54" height="38" rx="4" fill="var(--accent)"/>
+                        <text x="249" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">100 ₽</text>
+                        <text x="140" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">${isRu ? '180 − 100 = 80 ₽ вклада' : '180 − 100 = 80 ₽ margin'}</text>
+                        <text x="140" y="198" text-anchor="middle" font-size="12" fill="var(--text-muted)">${isRu ? '8% GMV до вычета CAC' : '8% GMV pre-CAC'}</text>
                     </svg>
                 `;
             } else if (modelId === 'classifieds') {
@@ -9281,7 +9308,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             purchase: { modelId: 'purchase', product: 'Онлайн-магазин обуви (1P)', gmv: 6000, ordersLife: 2.0, returnPct: 8, cogs: 3820, buyerCac: 1100, organicPct: 0, hypothesis: 'Размерная сетка и ПВЗ удержат возвраты ≤ 8% и дадут ≥ 2 заказа' },
             subscription: { modelId: 'subscription', product: 'Стриминг-клуб контента', price: 399, convPct: 28, churnPct: 7.0, cogs: 99, leadCac: 308, organicPct: 0, hypothesis: 'Годовой план снизит отток с 7% до 5%/мес и поднимет LTV на +40%' },
             freemium: { modelId: 'freemium', product: 'AI-редактор документов', price: 1200, convPct: 5.0, churnPct: 5.5, freeCogs: 15, cogs: 180, leadCac: 95, organicPct: 30, hypothesis: 'Лимит командной работы удержит Free→PRO ≥ 5% при 30% органики' },
-            saas: { modelId: 'saas', product: 'Облачная CRM для бизнеса', price: 3500, convPct: 18, churnPct: 1.2, expPct: 2.1, cogs: 450, leadCac: 2500, hypothesis: 'Онбординг за 1 день удержит GRR ≥ 86% (Logo Churn ≤ 1,3%) и 112% NRR' },
+            saas: { modelId: 'saas', product: 'Облачная CRM для бизнеса', price: 3500, convPct: 18, churnPct: 1.2, expPct: 2.1, cogs: 450, leadCac: 2500, hypothesis: 'Онбординг за 1 день удержит GRR ≥ 86% (Logo Churn ≤ 1,3%) и 111% NRR' },
             usage: { modelId: 'usage', product: 'Облачный GPU / AI API', price: 12500, convPct: 35, churnPct: 1.5, contractPct: 1.0, cogs: 4000, leadCac: 3200, hypothesis: 'Годовые коммиты сократят риск сжатия объёмов с 1% до 0,3%/мес' },
             marketplace: { modelId: 'marketplace', product: 'Маркетплейс товаров (3P)', gmv: 3000, takeRatePct: 18, ordersLife: 5.0, cogs: 260, buyerCac: 350, supplyCacPerBuyer: 100, payoutDelayDays: 14, hypothesis: 'Быстрые слоты удержат 5 заказов, а отсрочка 14 дн. закроет оборотку' },
             classifieds: { modelId: 'classifieds', product: 'Доска услуг и авто', price: 4000, leadQualityPct: 45, churnPct: 8.0, cogs: 400, leadCac: 1400, hypothesis: 'Фильтр звонков поднимет долю реальных сделок с 45% до 55%' },
@@ -9371,7 +9398,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 unitRev = arpu;
                 unitContrib = arpu - cogs;
                 const effNetDecay = Math.max(0.01, logoChurn - expDec * 0.35);
-                ltv = unitContrib * Math.min(48, 1 / effNetDecay);
+                ltv = unitContrib * Math.min(36, 1 / effNetDecay);
                 effCac = leadCac / conv;
                 payback = calcCohortPayback(unitContrib, effCac, logoChurn);
                 maxCac = Math.max(0, ltv / 3);
@@ -9517,6 +9544,16 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             }
 
             const ltvCac = unitContrib <= 0 ? 0 : (effCac > 0 ? (ltv / effCac) : 99);
+            const ltvCapped = (
+                (schema === 'sub' && (1 / (Math.min(100, Math.max(0.5, Number(s.churnPct) || 7)) / 100)) > 36) ||
+                (schema === 'freemium' && (1 / (Math.min(100, Math.max(0.5, Number(s.churnPct) || 5.5)) / 100)) > 36) ||
+                (schema === 'saas' && (1 / Math.max(0.01, (Math.min(50, Math.max(0.1, Number(s.churnPct) || 1.2)) / 100) - (Math.min(20, Math.max(0, Number(s.expPct) || 2.1)) / 100) * 0.35)) > 36) ||
+                (schema === 'usage' && (1 / Math.max(0.005, (Math.min(50, Math.max(0.1, Number(s.churnPct) || 1.5)) + Math.min(50, Math.max(0, Number(s.contractPct) || 1.0))) / 100)) > 36) ||
+                (schema === 'classifieds' && (1 / Math.min(0.95, (Math.min(100, Math.max(0.5, Number(s.churnPct) || 8)) / 100) * (45 / Math.max(10, Math.min(100, Math.max(1, Number(s.leadQualityPct) || 45)))))) > 36) ||
+                (schema === 'payments' && (1 / (Math.min(50, Math.max(0.5, Number(s.churnPct) || 4.5)) / 100)) > 36) ||
+                (schema === 'hybrid' && (1 / (Math.min(100, Math.max(0.5, Number(s.churnPct) || 6)) / 100)) > 36) ||
+                (schema === 'ecosystem' && (1 / (Math.min(100, Math.max(0.5, Number(s.churnPct) || 4)) / 100)) > 36)
+            );
             const paybackBreached = schema !== 'marketplace' && schema !== 'purchase' && schema !== 'ads' && schema !== 'b2b2c' && payback > maxPaybackRule;
 
             let light = 'is-good';
@@ -9527,7 +9564,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             return {
                 unitRev, unitContrib, ltv, effCac, paidCac, ltvCac, payback,
                 maxCac, maxChurnPct, minTakeRatePct, maxReturnPct, maxNplPct,
-                maxPaybackRule, extraFailReason, paybackBreached, light, schema
+                maxPaybackRule, extraFailReason, paybackBreached, light, schema, ltvCapped
             };
         }
 
@@ -9563,7 +9600,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 const grr = Math.pow(1 - lc / 100, 12) * 100;
                 const nrr = Math.pow(1 + ((Number(st.expPct) || 2.1) - lc) / 100, 12) * 100;
                 assumptions = [
-                    isRu ? `Годовой GRR: ${grr.toFixed(1)}% (цель ≥ 85%) | NRR: ${Math.round(nrr)}% | Горизонт LTV ≤ 48 мес` : `Annual GRR: ${grr.toFixed(1)}% (≥ 85%) | NRR: ${Math.round(nrr)}% | LTV cap 48 mo`,
+                    isRu ? `Годовой GRR: ${grr.toFixed(1)}% (цель ≥ 85%) | NRR: ${Math.round(nrr)}%` : `Annual GRR: ${grr.toFixed(1)}% (≥ 85%) | NRR: ${Math.round(nrr)}%`,
                     isRu ? `B2B Payback: ${isFinite(res.payback) ? res.payback.toFixed(1) : '∞'} мес (лимит ≤ 12 мес)` : `Payback: ${res.payback.toFixed(1)} mo (≤ 12 mo)`
                 ];
                 autoKillRule = isRu
@@ -9650,6 +9687,10 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 autoKillRule = isRu
                     ? `Лимиты: отток ≤ ${res.maxChurnPct.toFixed(1)}%/мес | Max сумм. CAC ≤ ${Math.round(res.maxCac)} ₽`
                     : `Limits: churn ≤ ${res.maxChurnPct.toFixed(1)}%/mo`;
+            }
+
+            if (res.ltvCapped) {
+                assumptions.push(isRu ? 'LTV упёрся в потолок 36 мес (отток < 2,8% не меняет оценку)' : 'LTV capped at 36 mo (churn < 2.8% won\'t raise LTV)');
             }
 
             // Decision verdict + "What lever to fix first" simulation (+20% sensitivity check!)
