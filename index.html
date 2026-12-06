@@ -4045,6 +4045,15 @@
         .bm-sens-cell.is-warn { color: var(--danger); font-weight: 700; }
         .bm-sens-cell.is-check { color: var(--accent); font-weight: 700; }
         .bm-sens-cell.is-base { background: var(--bg-selected); }
+        .bm-sens-legend {
+            margin-top: 0.35rem;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+        .bm-mobile-kpi {
+            display: none;
+        }
 
         .bm-cpo-box {
             display: flex;
@@ -4086,6 +4095,38 @@
             .bm-flow-pill { flex: 1 1 140px; }
             .bm-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .bm-kpis-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .bm-mobile-kpi {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                position: sticky;
+                top: 52px;
+                z-index: 20;
+                padding: 0.55rem 0.75rem;
+                margin-bottom: 0.7rem;
+                background: var(--bg-card);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-sm);
+                box-shadow: var(--shadow-sm);
+                font-family: var(--font-mono);
+                font-size: 12px;
+            }
+        }
+        @media (max-width: 480px) {
+            #models .bm-input,
+            #models .bm-select,
+            #models .bm-chip-btn,
+            #models .bm-model-pill,
+            #models .bm-toggle-btn {
+                min-height: 44px;
+            }
+            #models .bm-field label,
+            #models .bm-kpi-label,
+            #models .bm-sens-legend {
+                font-size: 12px;
+            }
         }
 
         /* ── Pyramid V7: Mobile Accordion & Model Lever Highlight ── */
@@ -6299,7 +6340,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     formula: 'Выручка = Заказы × AOV × (1 − Возвраты%)',
                     outcome: 'Вклад 1 700 ₽ до маркетинга (6 000 − 480 возвраты − 3 820 COGS); LTV при 2 заказах = 3 400 ₽',
                     inputs: 'Purchase CR, AOV, повторные заказы, выкуп после примерки',
-                    guardrails: 'Возвраты ≤ 8,8%, Payback ≤ 1,5 заказа, не вычитать маркетинг дважды',
+                    guardrails: 'Возвраты ≤ 8% (для примера 2 заказа), Payback ≤ 1,5 заказа, не вычитать маркетинг дважды',
                     trap: 'Считать маржу без возвратов и доставки или вычитать ДРР внутри вклада при отдельном CAC.'
                 },
                 en: {
@@ -6363,14 +6404,14 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 skills: ['saas-metrics', 'pricing-model', 'enterprise-discovery'],
                 ru: {
                     formula: 'ARR = Аккаунты × ACV × NRR',
-                    outcome: '100% база + 20% апселл − 8% отток = 112% NRR; GRR ≥ 85% (отток ≤ 1,3%/мес)',
+                    outcome: '100% база + 20% апселл − 8% год. отток = 112% NRR; GRR ≥ 85% (отток ≤ 1,3%/мес)',
                     inputs: 'Time to Value, занятость лицензий (Seats), Feature Adoption',
                     guardrails: 'GRR ≥ 85% (Logo Churn ≤ 1,3%/мес), Payback ≤ 12 мес, LTV/CAC ≥ 3×',
                     trap: 'Апселл 2 китов рисует NRR 112%, пока SMB-сегмент вымирает по Logo Churn.'
                 },
                 en: {
                     formula: 'ARR = Accounts × ACV × NRR',
-                    outcome: '100% start + 20% expansion − 8% churn = 112% NRR; GRR ≥ 85% (≤ 1.3%/mo churn)',
+                    outcome: '100% start + 20% expansion − 8% annual churn = 112% NRR; GRR ≥ 85% (≤ 1.3%/mo churn)',
                     inputs: 'Time to Value, seat utilization, Feature Adoption',
                     guardrails: 'GRR ≥ 85% (Logo Churn ≤ 1.3%/mo), Payback ≤ 12 mo, LTV/CAC ≥ 3×',
                     trap: 'Whale expansion masks SMB logo churn (> 2%/mo).'
@@ -6387,7 +6428,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     formula: 'Выручка = Потреблённый объём × Тариф − Сжатие объёмов',
                     outcome: 'Выручка растёт с нагрузкой клиента (маржа 68%, учтено 1%/мес оптимизации трафика)',
                     inputs: 'Time to First Call, рост объёмов API, аптайм',
-                    guardrails: 'Отток + сжатие ≤ 2,5%/мес (GRR ≥ 85%), Payback ≤ 12 мес, Latency p95',
+                    guardrails: 'Отток + сжатие ≤ 2,5%/мес, Payback ≤ 12 мес, Latency p95',
                     trap: 'Клиент оптимизирует запросы и урезает чек на 30% за неделю без годового коммита.'
                 },
                 en: {
@@ -6409,14 +6450,14 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     formula: 'Вклад = (GMV × Take Rate %) − Логистика/ПВЗ',
                     outcome: 'На заказе 1 000 ₽: 720 ₽ селлеру | 150 ₽ комиссия − 130 ₽ логистика = 20 ₽ вклада (2% GMV)',
                     inputs: 'Ликвидность (Match Rate), повторные заказы с затуханием, скорость отгрузки',
-                    guardrails: 'Вклад до CAC ≥ 2% GMV (или ≥ 250 ₽ на чеке 3 000 ₽), цикл выплат селлеру (Working Capital)',
+                    guardrails: 'Вклад до CAC ≥ 8% GMV (≥ 250 ₽ на чеке 3 000 ₽), цикл выплат селлеру (Working Capital)',
                     trap: 'Путать 1 000 ₽ GMV с выручкой и сжигать комиссию бесплатной доставкой и возвратами.'
                 },
                 en: {
                     formula: 'Contribution = (GMV × Take Rate %) − Fulfillment/Shipping',
                     outcome: 'On 1,000 ₽ order: 720 ₽ seller | 150 ₽ fee − 130 ₽ logistics = 20 ₽ margin (2% GMV)',
                     inputs: 'Match rate liquidity, cohort repeat orders, shipping SLA',
-                    guardrails: 'Pre-CAC margin ≥ 2% GMV, seller payout working capital float, dispute rate < 2%',
+                    guardrails: 'Pre-CAC margin ≥ 8% GMV, seller payout working capital float, dispute rate < 2%',
                     trap: 'Confusing GMV with revenue or subsidizing reverse shipping.'
                 }
             },
@@ -6429,14 +6470,14 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 skills: ['classifieds-model', 'supply-quality', 'trust-safety'],
                 ru: {
                     formula: 'Выручка = Размещения + (Лиды × Доля звонков × CPL) + Бусты',
-                    outcome: 'Оплаченные качественные контакты (45% лидов → сделка) при удержании профи ≥ 92%/мес',
+                    outcome: 'Оплаченные качественные контакты (45% лидов → сделка) при удержании профи ≥ 90%/мес',
                     inputs: 'Доля объявлений с реальным звонком, прикрепление бустов (VAS)',
                     guardrails: 'Доля звонков/откликов ≥ 25%, отток профи ≤ 10%/мес, фейки/дубли < 2%',
                     trap: 'Продавать показы без реальных звонков - мастера отваливаются за 2 месяца.'
                 },
                 en: {
                     formula: 'Revenue = Listings + (Leads × Qualified Call % × CPL) + Boosts',
-                    outcome: 'Qualified buyer-seller calls (45% call rate) retaining pro sellers ≥ 92%/mo',
+                    outcome: 'Qualified buyer-seller calls (45% call rate) retaining pro sellers ≥ 90%/mo',
                     inputs: 'Verified call conversion %, VAS boost attach rate',
                     guardrails: 'Call/lead quality ≥ 25%, pro seller churn ≤ 10%/mo, spam < 2%',
                     trap: 'Selling empty views without qualified calls burns seller supply.'
@@ -6475,14 +6516,14 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     formula: 'Вклад = (TPV × (Комиссия% − Кэшбэк%)) + Портфель × (Доход − Фонд − NPL)',
                     outcome: 'Карта: 1,8% − 1,0% кэшбэк = 0,8% (8 ₽ с 1 000 ₽); Кредит: +22 − 12 фонд − 4 NPL = 6% NIM',
                     inputs: 'TPV по карте/мес, средний кредитный портфель на клиента, стоимость фондирования',
-                    guardrails: 'NPL ≤ 8% (иначе убыток!), NIM ≥ 4%, Payback ≤ 9 мес',
+                    guardrails: 'NPL ≤ 6% (при NIM ≥ 4%; > 10% убыток), Payback ≤ 9 мес',
                     trap: 'Наращивать выдачу кредитов без учёта NPL и стоимости привлечения депозитов.'
                 },
                 en: {
                     formula: 'Contrib = TPV × (Fee% − Cashback%) + LoanBal × (Yield − Funding − NPL)',
                     outcome: 'Cards: 1.8% − 1.0% cashback = 0.8% net; Credit: 22% yield − 12% fund − 4% NPL = 6% NIM',
                     inputs: 'Monthly TPV, avg loan balance, funding rate',
-                    guardrails: 'NPL ≤ 8% (above = net loss!), NIM ≥ 4%, Payback ≤ 9 mo',
+                    guardrails: 'NPL ≤ 6% (for NIM ≥ 4%; > 10% = loss), Payback ≤ 9 mo',
                     trap: 'Scaling loan originations without pricing NPL defaults or funding cost.'
                 }
             },
@@ -6541,14 +6582,14 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     formula: 'Вклад сети = (Сервис А + Переток в Сервис Б − Субсидии) / (CAC_входа + CAC_перелива)',
                     outcome: 'Маркет 400 ₽ + Банк 450 ₽ − Кэшбэк 200 ₽ = +650 ₽/мес; CAC перелива = 350 ₽ (< 1 800 ₽ холодного)',
                     inputs: 'Cross-Use (сервисов на ID), доля перелива через ID, Retention подписки',
-                    guardrails: 'CAC перелива + кэшбэк-субсидии ≤ 40% инкр. маржи, отток сети ≤ 5%/мес',
+                    guardrails: 'Кэшбэк-субсидии ≤ 35% вклада, отток сети ≤ 5%/мес',
                     trap: 'Писать «перелив бесплатный (CAC = 0)», не считая стоимость кэшбэка, баллов и триггерного промо.'
                 },
                 en: {
                     formula: 'Network Margin = (App A + App B Cross-flow − Subsidies) vs (Entry CAC + Cross CAC)',
                     outcome: 'Retail 400 ₽ + Bank 450 ₽ − Cashback 200 ₽ = +650 ₽/mo; Cross-CAC = 350 ₽',
                     inputs: 'Cross-app products per ID, loyalty retention lift',
-                    guardrails: 'Cross-CAC + cashback subsidies ≤ 40% margin, network churn ≤ 5%/mo',
+                    guardrails: 'Cashback subsidies ≤ 35% margin, network churn ≤ 5%/mo',
                     trap: 'Claiming cross-sell CAC = 0 while funding expensive cashback & delivery subsidies.'
                 }
             }
@@ -9399,6 +9440,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 maxCac = Math.max(0, ltv / 3);
                 maxChurnPct = Math.min(10.0, effCac > 0 && unitContrib > 0 ? (unitContrib / (3 * effCac)) * 100 : 100);
                 if (lq < 25) extraFailReason = 'lead_quality';
+                else if (churn * 100 > maxChurnPct) extraFailReason = 'churn';
             } else if (schema === 'payments') {
                 maxPaybackRule = 9;
                 const tpv = Math.max(0, Number(s.tpv) || 0);
@@ -9419,7 +9461,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 maxCac = Math.max(0, ltv / 3);
                 maxNplPct = loanBal > 0 ? Math.max(0, ((loanYield - funding) + (cardMargin - 3 * effCac * churn) / (loanBal / 12)) * 100) : 8;
                 maxChurnPct = Math.min(8.0, effCac > 0 && unitContrib > 0 ? (unitContrib / (3 * effCac)) * 100 : 100);
-                if (npl * 100 > 8.0) extraFailReason = 'npl';
+                if (npl * 100 > 6.0) extraFailReason = 'npl';
             } else if (schema === 'b2b2c') {
                 const gmv = Math.max(0, Number(s.gmv) || 0);
                 const share = Math.min(100, Math.max(1, Number(s.revSharePct) || 50)) / 100;
@@ -9493,7 +9535,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
 
             let light = 'is-good';
             if (unitContrib <= 0 || ltvCac < 1.5) light = 'is-warn';
-            else if (ltvCac < 3 || extraFailReason || paybackBreached) light = 'is-ok';
+            else if (ltvCac < 3.5 || extraFailReason || paybackBreached) light = 'is-ok';
             else if (ltvCac > 5) light = 'is-check';
 
             return {
@@ -9626,10 +9668,21 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
 
             // Decision verdict + "What lever to fix first" simulation (+20% sensitivity check!)
             let lightLabel = '';
+            const failReasonMap = {
+                grr: isRu ? `Logo Churn ${st.churnPct}% > ${res.maxChurnPct ? res.maxChurnPct.toFixed(1) : '1.3'}%` : `Logo Churn > limit`,
+                churn: isRu ? `отток ${st.churnPct}% > ${res.maxChurnPct ? res.maxChurnPct.toFixed(1) : ''}%` : `churn > limit`,
+                contraction: isRu ? `отток+сжатие > ${res.maxChurnPct ? res.maxChurnPct.toFixed(1) : '2.5'}%` : `churn+contraction > limit`,
+                lead_quality: isRu ? `звонки ${st.leadQualityPct}% < 25%` : `call rate < 25%`,
+                npl: isRu ? `NPL ${st.nplPct}% > 6% (NIM < 4%)` : `NPL > 6% (NIM < 4%)`,
+                attach: isRu ? `Attach Rate ${st.attachRatePct}% < 1,5%` : `Attach < 1.5%`
+            };
             if (res.unitContrib <= 0 || res.ltvCac < 1.5) lightLabel = isRu ? 'Убыточно · LTV / CAC < 1,5' : 'Loss · LTV / CAC < 1.5';
-            else if (res.extraFailReason || res.paybackBreached || res.ltvCac < 3) lightLabel = isRu ? 'На грани · LTV / CAC < 3 или порог' : 'Tight · LTV / CAC < 3 or Limit';
+            else if (res.ltvCac < 3) lightLabel = isRu ? 'На грани · LTV / CAC < 3' : 'Tight · LTV / CAC < 3';
+            else if (res.extraFailReason) lightLabel = isRu ? `Порог: ${failReasonMap[res.extraFailReason] || res.extraFailReason}` : `Limit: ${failReasonMap[res.extraFailReason] || res.extraFailReason}`;
+            else if (res.paybackBreached) lightLabel = isRu ? `Порог: Payback ${res.payback.toFixed(1)} > ${res.maxPaybackRule} мес` : `Limit: Payback > ${res.maxPaybackRule} mo`;
+            else if (res.ltvCac < 3.5) lightLabel = isRu ? `Хрупко · LTV / CAC ${res.ltvCac.toFixed(1)}×` : `Fragile · LTV / CAC ${res.ltvCac.toFixed(1)}×`;
             else if (res.ltvCac > 5) lightLabel = isRu ? 'LTV / CAC > 5 · проверьте допущения' : 'LTV / CAC > 5 · check assumptions';
-            else lightLabel = isRu ? 'Экономика сходится · LTV / CAC 3–5×' : 'Economics OK · LTV / CAC 3–5×';
+            else lightLabel = isRu ? 'Экономика сходится · LTV / CAC 3,5–5×' : 'Economics OK · LTV / CAC 3.5–5×';
 
             // Compute best lever (+20% gain test)
             const baseR = res.ltvCac;
@@ -9712,7 +9765,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             } else {
                 const baseP = Number(st.price || st.gmv || 450);
                 const k = st.price !== undefined ? 'price' : 'gmv';
-                colHeader = st.price !== undefined ? (isRu ? 'Чек/RPM' : 'Price') : 'GMV';
+                colHeader = res.schema === 'ads' ? 'RPM' : (st.price !== undefined ? (isRu ? 'Чек' : 'Price') : 'GMV');
                 colDeltas = [
                     { label: `${Math.round(baseP * 1.2)} ₽`, patch: { [k]: baseP * 1.2 } },
                     { label: `${baseP} ₽`, patch: {}, isBase: true },
@@ -9735,8 +9788,10 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     if (st.crossCac !== undefined) cacPatch.crossCac = Number(st.crossCac) * rm.mult;
                     const ev = evalStateWithOverrides(st, { ...cd.patch, ...cacPatch });
                     const isBaseCell = rm.isBase && cd.isBase;
-                    const cellText = ev.unitContrib <= 0 ? (isRu ? 'Убыток' : 'Loss') : (ev.ltvCac >= 99 ? '>50×' : ev.ltvCac.toFixed(1) + '×');
-                    return `<td class="bm-sens-cell ${ev.light} ${isBaseCell ? 'is-base' : ''}">${cellText}</td>`;
+                    const cellLight = (ev.unitContrib <= 0 || ev.ltvCac < 1.5) ? 'is-warn' : (ev.ltvCac < 3.5 ? 'is-ok' : (ev.ltvCac > 5 ? 'is-check' : 'is-good'));
+                    const limitWarn = (ev.extraFailReason || ev.paybackBreached) ? ' ⚠' : '';
+                    const cellText = ev.unitContrib <= 0 ? (isRu ? 'Убыток' : 'Loss') : (ev.ltvCac >= 99 ? '>50×' : ev.ltvCac.toFixed(1) + '×') + limitWarn;
+                    return `<td class="bm-sens-cell ${cellLight} ${isBaseCell ? 'is-base' : ''}">${cellText}</td>`;
                 }).join('');
                 return `<tr><th>${rm.label}</th>${cells}</tr>`;
             }).join('');
@@ -9752,6 +9807,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         </thead>
                         <tbody>${sensRowsHtml}</tbody>
                     </table>
+                    <div class="bm-sens-legend">${isRu ? 'Цвет ячейки - по значению LTV/CAC; ⚠ - нарушен лимит модели (отток, Payback, NPL и т.д.).' : 'Cell color reflects LTV/CAC ratio; ⚠ indicates a model guardrail breach (churn, Payback, NPL, etc.).'}</div>
                 </div>
             `;
 
@@ -9769,6 +9825,12 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
             const fmt = (n) => isFinite(n) ? `${Math.round(n).toLocaleString(isRu ? 'ru-RU' : 'en-US')} ₽` : '∞';
             const ratioColor = res.light === 'is-good' ? 'var(--success)' : (res.light === 'is-warn' ? 'var(--danger)' : (res.light === 'is-check' ? 'var(--accent)' : 'var(--warning)'));
             const ratioDisplay = res.unitContrib <= 0 ? (isRu ? 'Убыток' : 'Loss') : (res.ltvCac >= 99 ? '>50×' : res.ltvCac.toFixed(1) + '×');
+
+            const mobKpi = document.getElementById('bm-mobile-kpi');
+            if (mobKpi) {
+                const pbText = isFinite(res.payback) ? `${res.payback.toFixed(1)} ${res.unitLabel}` : '∞';
+                mobKpi.innerHTML = `<strong style="color:${ratioColor};">${ratioDisplay}</strong> · <span>${escapeHtml(res.lightLabel)}</span> · <span>Payback: ${pbText}</span>`;
+            }
 
             box.innerHTML = `
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
@@ -9976,6 +10038,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         </div>
                     </div>
 
+                    <div class="bm-mobile-kpi" id="bm-mobile-kpi"></div>
                     <div class="bm-sandbox-grid">
                         <div class="bm-sandbox-form">
                             <div class="bm-form-row-2">
