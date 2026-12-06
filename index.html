@@ -4748,12 +4748,46 @@
             }
         };
 
+        function detectDefaultLang() {
+            const urlLang = new URLSearchParams(window.location.search).get('lang');
+            if (urlLang === 'ru' || urlLang === 'en') return urlLang;
+            const saved = localStorage.getItem('pdm_lang');
+            if (saved === 'ru' || saved === 'en') return saved;
+
+            const cisLangs = new Set(['ru', 'be', 'kk', 'uk', 'uz', 'ky', 'tg', 'hy', 'az', 'tk']);
+            const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+            for (const l of langs) {
+                const code = String(l).toLowerCase().split('-')[0];
+                if (cisLangs.has(code)) return 'ru';
+            }
+
+            try {
+                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+                const cisTzPrefixes = [
+                    'Europe/Moscow', 'Europe/Kaliningrad', 'Europe/Samara', 'Europe/Saratov',
+                    'Europe/Volgograd', 'Europe/Astrakhan', 'Europe/Ulyanovsk', 'Europe/Kirov',
+                    'Europe/Minsk', 'Europe/Chisinau', 'Europe/Kiev', 'Europe/Kyiv',
+                    'Asia/Yekaterinburg', 'Asia/Omsk', 'Asia/Novosibirsk', 'Asia/Barnaul',
+                    'Asia/Tomsk', 'Asia/Novokuznetsk', 'Asia/Krasnoyarsk', 'Asia/Irkutsk',
+                    'Asia/Chita', 'Asia/Yakutsk', 'Asia/Khandyga', 'Asia/Vladivostok',
+                    'Asia/Ust-Nera', 'Asia/Magadan', 'Asia/Sakhalin', 'Asia/Srednekolymsk',
+                    'Asia/Kamchatka', 'Asia/Anadyr', 'Asia/Almaty', 'Asia/Qyzylorda',
+                    'Asia/Qostanay', 'Asia/Aqtobe', 'Asia/Aqtau', 'Asia/Atyrau', 'Asia/Oral',
+                    'Asia/Tashkent', 'Asia/Samarkand', 'Asia/Bishkek', 'Asia/Dushanbe',
+                    'Asia/Ashgabat', 'Asia/Baku', 'Asia/Yerevan', 'Asia/Tbilisi'
+                ];
+                if (cisTzPrefixes.some(prefix => tz === prefix)) return 'ru';
+            } catch (e) {}
+
+            return 'en';
+        }
+
         // App State
         let selectedSkills = new Set();
         let currentPreset = 'all';
         let searchQuery = '';
         let currentView = 'grid';
-        let currentLang = localStorage.getItem('pdm_lang') || 'ru';
+        let currentLang = detectDefaultLang();
         let activeComboId = null;
 
         // DOM References
@@ -8761,8 +8795,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                     </svg>
                 `;
                 narrow = `
-                    <svg class="bm-canvas-svg bm-svg-narrow" viewBox="0 0 280 215" role="img" aria-label="Ad Auction">
-                        ${defs}${badgeMob}
                         <rect x="10" y="28" width="260" height="36" rx="4" fill="var(--success)"/>
                         <text x="140" y="51" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${isRu ? 'Слот #1 = Ставка #2 + 1 ₽' : 'Slot #1 = Bid #2 + 1 ₽'}</text>
                         <rect x="10" y="72" width="220" height="34" rx="4" fill="var(--accent)"/>
