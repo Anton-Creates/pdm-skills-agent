@@ -8597,7 +8597,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
 
             if (modelId === 'marketplace') {
                 wide = `
-                    <svg class="bm-canvas-svg bm-svg-wide" viewBox="0 0 720 238" role="img" aria-label="Marketplace 3P 1000 RUB split">
+                    <svg class="bm-canvas-svg bm-svg-wide" viewBox="0 0 720 210" role="img" aria-label="Marketplace 3P 1000 RUB split">
                         ${defs}${badge}
                         <rect x="20" y="34" width="146" height="70" rx="6" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.6"/>
                         <text x="93" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text-primary)">${isRu ? 'Покупатель' : 'Buyer'}</text>
@@ -8625,7 +8625,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
 
                         <text x="565" y="196" text-anchor="middle" font-size="12" fill="var(--success)" font-weight="700">${isRu ? 'Комиссия' : 'Fee'}</text>
                         <text x="660" y="196" text-anchor="middle" font-size="12" fill="var(--accent)" font-weight="700">${isRu ? 'Логистика' : 'Ship'}</text>
-                        <text x="20" y="218" font-size="13" font-weight="700" fill="var(--success)" font-family="var(--font-mono)">${isRu ? 'Вывод: 180 ₽ − 100 ₽ = 80 ₽ вклада (8% GMV до CAC)' : 'Result: 180 − 100 = 80 ₽ contribution (8% GMV)'}</text>
                     </svg>
                 `;
                 narrow = `
@@ -9023,7 +9022,7 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                 `;
             } else { // 'purchase' -> 6,000 - 480 returns = 5,520 net rev; - 3,820 COGS = 1,700 pre-marketing contrib; vs CAC 1,100
                 wide = `
-                    <svg class="bm-canvas-svg bm-svg-wide" viewBox="0 0 720 225" role="img" aria-label="One-off Purchase pre-CAC margin">
+                    <svg class="bm-canvas-svg bm-svg-wide" viewBox="0 0 720 190" role="img" aria-label="One-off Purchase pre-CAC margin">
                         ${defs}${badge}
                         <rect x="30" y="34" width="180" height="68" rx="6" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.6"/>
                         <text x="120" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text-primary)">${isRu ? 'Покупатель' : 'Buyer'}</text>
@@ -9041,7 +9040,6 @@ Catalog: https://anton-creates.github.io/pdm-skills-agent/
                         <text x="258" y="157" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-primary)">${isRu ? 'COGS + Сборка/Дост.: 3 820 ₽' : 'COGS + Ship: 3,820 ₽'}</text>
                         <rect x="486" y="132" width="204" height="40" rx="4" fill="var(--success)"/>
                         <text x="588" y="157" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${isRu ? 'Вклад 1 700 ₽' : '1,700 ₽ Margin'}</text>
-                        <text x="360" y="202" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">${isRu ? '1-й заказ: 1 700 − 1 100 CAC = +600 ₽ | 2 заказа = 3 400 ₽ (3,1×)' : 'Order #1: 1,700 − 1,100 CAC = +600 ₽ | 2 orders = 3,400 ₽ (3.1×)'}</text>
                     </svg>
                 `;
                 narrow = `
