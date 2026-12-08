@@ -4533,7 +4533,7 @@
                             <th style="width: 190px;">ID Скилла</th>
                             <th style="width: 210px;">Название</th>
                             <th style="width: 400px;">Описание</th>
-                            <th style="width: 140px; text-align: center;">Домен</th>
+                            <th style="width: 130px; text-align: center;">Домен</th>
                             <th style="width: 116px; text-align: center;">Действие</th>
                         </tr>
                     </thead>
@@ -5250,6 +5250,28 @@
             if (dlEl) dlEl.innerText = dlCount;
         });
 
+        function getCompactDomainLabel(preset) {
+            const shortMap = {
+                core: 'CORE',
+                discovery: 'DISCOVERY',
+                growth: 'GROWTH',
+                saas: 'SAAS',
+                b2b: 'B2B',
+                'internal-products': 'INTERNAL',
+                strategy: 'STRATEGY',
+                'platforms-tech': 'PLATFORMS',
+                fintech: 'FINTECH',
+                marketplace: 'MARKETPLACE',
+                'e-commerce': 'E-COMMERCE',
+                'retail-ops': 'RETAIL OPS',
+                'media-adtech': 'ADTECH',
+                edtech: 'EDTECH',
+                telecom: 'TELECOM',
+                'govtech-b2g': 'GOVTECH'
+            };
+            return shortMap[preset] || String(preset || 'core').toUpperCase();
+        }
+
         function getPresetLabel(preset) {
             const t = I18N[currentLang];
             const map = {
@@ -5380,7 +5402,7 @@
             filtered.forEach(skill => {
                 const isSelected = selectedSkills.has(skill.id);
                 const desc = getSkillDesc(skill);
-                const badgeText = getPresetLabel(skill.preset || 'core');
+                const badgeText = getCompactDomainLabel(skill.preset || 'core');
 
                 const card = document.createElement('div');
                 card.className = `skill-card ${isSelected ? 'selected' : ''}`;
@@ -5418,7 +5440,7 @@
                 const presetKey = (skill.preset || 'core').toLowerCase().replace(/[^a-z0-9-]/g, '');
                 const name = getSkillName(skill);
                 const desc = getSkillDesc(skill);
-                const badgeText = getPresetLabel(skill.preset || 'core');
+                const badgeText = getCompactDomainLabel(skill.preset || 'core');
                 
                 const row = document.createElement('tr');
                 row.className = `table-row ${isSelected ? 'selected' : ''}`;
@@ -5437,7 +5459,7 @@
                     <td class="table-cell-id">/${escapeHtml(skill.id)}</td>
                     <td class="table-cell-name">${escapeHtml(name)}</td>
                     <td class="table-cell-desc" title="${escapeHtml(desc)}">${escapeHtml(desc)}</td>
-                    <td style="text-align: center;"><span class="card-badge badge-${presetKey}">${escapeHtml(badgeText)}</span></td>
+                    <td style="text-align: center;"><span class="card-preset-label">${escapeHtml(badgeText)}</span></td>
                     <td style="text-align: center;">
                         <button class="btn-card" style="display: inline-flex; justify-content: center; margin: 0 auto;" onclick="openSkillDetail('${skill.id}', event)" title="${t.tooltipSkillInfo}">
                             <i class="fa-regular fa-file-lines"></i> ${t.btnInfo}
