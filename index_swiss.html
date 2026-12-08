@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pdm+skills — Product Management Skills for AI Agents</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Swiss+Tech Palette */
+      --ground-white: #ffffff;
+      --ground-dark: #111111;
+      --ground-research: #f7f5f7;
+      --ink-dark: #111111;
+      --ink-light: #ffffff;
+      --ink-muted: #777777;
+      --signal: #ff5000;
+      --copper: #b56d4c;
+      --rule-light: #dddddd;
+      --rule-dark: #333333;
+
+      /* Motion curves & durations */
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --dur-press: 120ms;
+      --dur-hover: 160ms;
+      --dur-reveal: 800ms;
+
+      --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--ground-white);
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--ground-white);
+      color: var(--ink-dark);
+      font-weight: 400;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+    }
+
+    button { cursor: pointer; }
+
+    h1, h2, h3, p {
+      margin: 0;
+      font-weight: 400;
+    }
+
+    /* Typography helpers */
+    .wordmark {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 300;
+      letter-spacing: -1.8px;
+      display: inline-block;
+    }
+
+    .section-heading {
+      font-size: 48px;
+      line-height: 53px;
+      font-weight: 400;
+      letter-spacing: -1.9px;
+    }
+
+    .lead-copy {
+      font-size: 24px;
+      line-height: 34px;
+      font-weight: 400;
+      letter-spacing: -0.6px;
+    }
+
+    .mono-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 22px;
+      min-height: 38px;
+      border-radius: 30px;
+      background-color: var(--signal);
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      letter-spacing: -0.4px;
+      transition: background-color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+    }
+
+    .pill--light { color: var(--ink-light); }
+    .pill--dark { color: var(--ink-dark); }
+    .pill--ghost {
+      background-color: transparent;
+      border: 1px solid var(--rule-dark);
+      color: var(--ink-light);
+    }
+    .pill--ghost-dark {
+      background-color: transparent;
+      border: 1px solid var(--rule-light);
+      color: var(--ink-dark);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pill:hover { background-color: var(--copper); }
+      .pill--ghost:hover { background-color: rgba(255, 255, 255, 0.08); }
+      .pill--ghost-dark:hover { background-color: #f2f2f2; }
+    }
+
+    .pill:active { transform: scale(0.98); }
+
+    /* ==========================================================================
+       1. HERO & HEADER (No photo — pure dark Swiss grid + Bayer canvas)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 680px;
+      background-color: var(--ground-dark);
+      overflow: hidden;
+      color: var(--ink-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 56px;
+    }
+
+    .hero-canvas-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.34;
+      pointer-events: none;
+    }
+
+    .dither-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 50px 0;
+    }
+
+    .site-header .wordmark { color: var(--ink-light); }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .site-nav a,
+    .lang-toggle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      letter-spacing: -0.4px;
+      color: var(--ink-light);
+    }
+
+    .site-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      height: 1px;
+      background-color: var(--ink-light);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .site-nav a:hover::after {
+        transform: scaleX(1);
+        transform-origin: left center;
+      }
+    }
+
+    .lang-toggle {
+      border: 1px solid var(--rule-dark);
+      padding: 0 14px;
+      height: 32px;
+      border-radius: 30px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-light);
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .lang-toggle:hover {
+      border-color: var(--signal);
+      color: var(--signal);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      padding: 90px 50px 0;
+      max-width: 960px;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--signal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+
+    .hero-headline {
+      font-size: 64px;
+      line-height: 70px;
+      font-weight: 400;
+      letter-spacing: -2.8px;
+      color: var(--ink-light);
+    }
+
+    .hero-line-mask { display: block; overflow: hidden; }
+    .hero-line { display: block; }
+
+    .hero-subline {
+      margin-top: 24px;
+      max-width: 640px;
+      font-size: 24px;
+      line-height: 34px;
+      font-weight: 400;
+      letter-spacing: -0.7px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .hero-cta-wrap {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-plus {
+      position: absolute;
+      z-index: 2;
+      right: 50px;
+      bottom: 50px;
+      font-size: 46px;
+      line-height: 46px;
+      font-weight: 300;
+      color: var(--signal);
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       2. MANIFESTO
+       ========================================================================== */
+    .manifesto {
+      position: relative;
+      background-color: var(--ground-white);
+      color: var(--ink-dark);
+      padding: 110px 50px 120px;
+    }
+
+    .manifesto-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 50px;
+    }
+
+    .manifesto-copy {
+      max-width: 780px;
+      flex: 0 1 780px;
+    }
+
+    .manifesto-copy .section-heading { margin-bottom: 25px; }
+    .manifesto-copy .lead-copy + .lead-copy { margin-top: 28px; }
+
+    .dither-panel {
+      position: relative;
+      flex: 1 1 360px;
+      max-width: 480px;
+      height: 360px;
+      overflow: hidden;
+      background-color: var(--ground-white);
+    }
+
+    /* ==========================================================================
+       3. CATALOG (Image-free Swiss typographic cards + live search/filter)
+       ========================================================================== */
+    .catalog {
+      background-color: var(--ground-dark);
+      color: var(--ink-light);
+      padding: 100px 50px 110px;
+    }
+
+    .catalog-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .catalog-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .swiss-search {
+      flex: 1 1 260px;
+      max-width: 420px;
+      height: 42px;
+      padding: 0 16px;
+      border: 1px solid var(--rule-dark);
+      color: var(--ink-light);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 150ms ease;
+    }
+
+    .swiss-search:focus { border-color: var(--signal); }
+    .swiss-search::placeholder { color: var(--ink-muted); }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 30px;
+      border: 1px solid var(--rule-dark);
+      font-size: 14px;
+      color: var(--ink-muted);
+      transition: all 150ms ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--ink-light);
+      color: var(--ink-light);
+    }
+
+    .filter-pill.is-active {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: var(--ink-light);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule-dark);
+      border-left: 1px solid var(--rule-dark);
+    }
+
+    .skill-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      min-height: 220px;
+      border-right: 1px solid var(--rule-dark);
+      border-bottom: 1px solid var(--rule-dark);
+      transition: background-color 160ms ease;
+      cursor: pointer;
+    }
+
+    .skill-tile:hover { background-color: #181818; }
+    .skill-tile.is-selected {
+      background-color: #1e130e;
+      box-shadow: inset 0 3px 0 var(--signal);
+    }
+
+    .skill-tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .skill-slug {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--signal);
+    }
+
+    .skill-preset {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .skill-desc {
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: -0.3px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .skill-tile-foot {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .skill-tile.is-selected .skill-pick { color: var(--signal); }
+
+    .catalog-more {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       4. DOMAINS (Signature Research Panel + Signal Orange Rail)
+       ========================================================================== */
+    .research {
+      background-color: var(--ground-white);
+      padding: 100px 0;
+    }
+
+    .research-panel {
+      display: grid;
+      grid-template-columns: 82% 18%;
+      min-height: 700px;
+      width: 100%;
+    }
+
+    .research-field {
+      position: relative;
+      background-color: var(--ground-research);
+      color: var(--ink-dark);
+      padding: 110px 50px 90px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .research-copy {
+      max-width: 650px;
+      flex: 0 1 650px;
+    }
+
+    .research-title {
+      font-size: 36px;
+      line-height: 40px;
+      letter-spacing: -1.4px;
+      color: var(--ink-dark);
+    }
+
+    .research-lead {
+      margin-top: 34px;
+      font-size: 22px;
+      line-height: 32px;
+      letter-spacing: -0.5px;
+      color: var(--ink-dark);
+    }
+
+    .research-skills {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .domain-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 12px;
+      border: 1px solid var(--rule-light);
+      background: var(--ground-white);
+      color: var(--ink-dark);
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .domain-chip:hover {
+      border-color: var(--signal);
+      color: var(--signal);
+    }
+
+    .research-cta { margin-top: 42px; }
+
+    .research-dither {
+      flex: 1 1 300px;
+      max-width: 440px;
+      height: 440px;
+      background-color: var(--ground-research);
+      overflow: hidden;
+    }
+
+    .research-rail-wrap { position: relative; width: 100%; height: 100%; }
+
+    .research-rail {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--signal);
+      height: 100%;
+      width: 100%;
+    }
+
+    .rail-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font-size: 16px;
+      line-height: 22px;
+      letter-spacing: -0.4px;
+      color: var(--ink-dark);
+      padding: 22px 26px;
+      background-color: var(--copper);
+      transition: background-color var(--dur-hover) ease;
+    }
+
+    .rail-link:first-child { padding-top: 30px; }
+    .rail-link.is-active { background-color: var(--signal); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .rail-link:hover { background-color: var(--signal); }
+    }
+
+    .rail-plus {
+      margin-top: auto;
+      padding: 0 26px 25px;
+      font-size: 64px;
+      line-height: 64px;
+      font-weight: 300;
+      color: var(--ink-dark);
+      user-select: none;
+      display: inline-block;
+      transform-origin: 44px 32px;
+    }
+
+    /* ==========================================================================
+       5. GUARDRAILS / STANDARDS (Dark + animated 1px rules)
+       ========================================================================== */
+    .ethics {
+      background-color: var(--ground-dark);
+      color: var(--ink-light);
+      padding: 110px 0;
+    }
+
+    .ethics-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 50px;
+      margin-bottom: 50px;
+      gap: 40px;
+    }
+
+    .ethics-dither {
+      width: 320px;
+      height: 106px;
+      flex-shrink: 0;
+      background-color: var(--ground-dark);
+      overflow: hidden;
+    }
+
+    .standards-list { width: 100%; }
+
+    .standard-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 50% 50%;
+      align-items: start;
+      min-height: 134px;
+      padding: 32px 50px;
+    }
+
+    .standard-rule {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background-color: var(--rule-dark);
+      transform-origin: left center;
+    }
+
+    .standard-row:last-child .standard-rule-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background-color: var(--rule-dark);
+      transform-origin: left center;
+    }
+
+    .standard-title {
+      font-size: 36px;
+      line-height: 40px;
+      letter-spacing: -1.4px;
+      color: var(--ink-light);
+      padding-right: 30px;
+    }
+
+    .standard-desc {
+      font-size: 22px;
+      line-height: 32px;
+      letter-spacing: -0.5px;
+      color: var(--ink-muted);
+      transition: color 200ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .standard-row:hover .standard-desc { color: var(--ink-light); }
+    }
+
+    /* ==========================================================================
+       6. EXPORT / PROMPT BUILDER + RADAR DITHER
+       ========================================================================== */
+    .contact {
+      background-color: var(--ground-white);
+      color: var(--ink-dark);
+      padding: 110px 50px;
+    }
+
+    .contact-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .contact-copy { max-width: 780px; flex: 0 1 780px; }
+    .contact-copy .section-heading { margin-bottom: 24px; }
+    .contact-copy .lead-copy { margin-bottom: 32px; }
+
+    .prompt-box {
+      padding: 20px;
+      border: 1px solid var(--rule-light);
+      background-color: var(--ground-research);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--ink-dark);
+      white-space: pre-wrap;
+      margin-bottom: 24px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .contact-dither {
+      flex: 1 1 320px;
+      max-width: 460px;
+      height: 290px;
+      background-color: var(--ground-white);
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       7. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--ground-dark);
+      color: var(--ink-light);
+      padding: 55px 50px 28px;
+    }
+
+    .site-footer .wordmark { color: var(--ink-light); }
+
+    .footer-grid {
+      margin-top: 65px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .footer-col {
+      border-top: 1px solid var(--rule-dark);
+      padding-top: 20px;
+    }
+
+    .footer-links { list-style: none; margin: 0; padding: 0; }
+    .footer-links li a {
+      display: inline-block;
+      font-size: 18px;
+      line-height: 28px;
+      letter-spacing: -0.5px;
+      color: var(--ink-light);
+      transition: opacity 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .footer-links li a:hover { opacity: 0.65; }
+    }
+
+    .footer-bottom {
+      margin-top: 35px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--ink-muted);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       MOTION SYSTEM
+       ========================================================================== */
+    html.js .hero-line {
+      transform: translateY(105%);
+      transition: transform 700ms var(--ease-out);
+    }
+    html.js .hero-line--1 { transition-delay: 150ms; }
+    html.js .hero-line--2 { transition-delay: 280ms; }
+    html.js.is-loaded .hero-line { transform: translateY(0); }
+
+    html.js .hero-subline,
+    html.js .hero-cta-wrap,
+    html.js .hero-kicker {
+      opacity: 0;
+      transition: opacity 500ms var(--ease-out) 520ms;
+    }
+    html.js.is-loaded .hero-subline,
+    html.js.is-loaded .hero-cta-wrap,
+    html.js.is-loaded .hero-kicker { opacity: 1; }
+
+    html.js .site-header {
+      opacity: 0;
+      transition: opacity 500ms var(--ease-out) 650ms;
+    }
+    html.js.is-loaded .site-header { opacity: 1; }
+
+    html.js .hero-plus {
+      opacity: 0;
+      transform: rotate(-90deg);
+      transition: transform 600ms var(--ease-out) 750ms, opacity 400ms var(--ease-out) 750ms;
+    }
+    html.js.is-loaded .hero-plus { opacity: 1; transform: rotate(0deg); }
+
+    html.js .research-rail-wrap .research-rail {
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 900ms var(--ease-in-out);
+    }
+    html.js .research-rail-wrap.is-in .research-rail { clip-path: inset(0 0 0 0); }
+
+    html.js .research-rail-wrap .rail-plus {
+      transform: rotate(-90deg);
+      transition: transform 500ms var(--ease-out) 850ms;
+    }
+    html.js .research-rail-wrap.is-in .rail-plus { transform: rotate(0deg); }
+
+    html.js .standard-row .standard-rule,
+    html.js .standard-row .standard-rule-bottom {
+      transform: scaleX(0);
+      transition: transform 700ms var(--ease-out);
+      transition-delay: var(--stagger, 0ms);
+    }
+    html.js .standard-row.is-in .standard-rule,
+    html.js .standard-row.is-in .standard-rule-bottom { transform: scaleX(1); }
+
+    html.js .standard-row .standard-title,
+    html.js .standard-row .standard-desc {
+      opacity: 0;
+      transition: opacity 500ms var(--ease-out), color 200ms ease;
+      transition-delay: calc(var(--stagger, 0ms) + 180ms), 0ms;
+    }
+    html.js .standard-row.is-in .standard-title,
+    html.js .standard-row.is-in .standard-desc { opacity: 1; }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 1100px) {
+      .manifesto-inner,
+      .contact-inner { flex-direction: column; }
+      .dither-panel,
+      .contact-dither { width: 100%; max-width: 100%; height: 220px; }
+      .research-field { flex-direction: column; padding-top: 70px; }
+      .research-dither { width: 100%; max-width: 100%; height: 240px; }
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 750px) {
+      .site-header { padding: 20px 20px 0; align-items: flex-start; }
+      .site-header .wordmark { font-size: 24px; line-height: 28px; }
+      .site-nav { flex-wrap: wrap; justify-content: flex-end; gap: 8px 14px; max-width: 65%; }
+      .site-nav a { height: auto; font-size: 13px; }
+      .hero { min-height: 540px; }
+      .hero-copy { padding: 60px 20px 0; }
+      .hero-headline { font-size: 40px; line-height: 44px; letter-spacing: -1.6px; }
+      .hero-subline { font-size: 19px; line-height: 27px; }
+      .hero-plus { right: 20px; bottom: 24px; font-size: 34px; }
+      .section-heading { font-size: 34px; line-height: 38px; letter-spacing: -1.2px; }
+      .lead-copy { font-size: 19px; line-height: 27px; }
+      .manifesto, .catalog, .contact, .site-footer { padding-left: 20px; padding-right: 20px; }
+      .catalog-grid { grid-template-columns: 1fr; }
+      .research-panel { grid-template-columns: 1fr; min-height: auto; }
+      .research-field { padding: 60px 20px; }
+      .research-rail { flex-direction: row; flex-wrap: wrap; }
+      .rail-link, .rail-link:first-child { padding: 16px 12px; font-size: 13px; flex: 1 1 45%; text-align: center; }
+      .rail-plus { display: none; }
+      .ethics-header { padding: 0 20px; flex-direction: column; align-items: flex-start; }
+      .ethics-dither { width: 100%; height: 80px; }
+      .standard-row { grid-template-columns: 1fr; gap: 12px; padding: 24px 20px; }
+      .standard-title { font-size: 26px; line-height: 30px; }
+      .standard-desc { font-size: 17px; line-height: 25px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. HERO & HEADER (No photos — pure typographic + dithered canvas) -->
+  <section class="hero" id="top">
+    <canvas class="hero-canvas-bg dither-canvas" data-dither="wave" data-bg="#111111" data-fg="#222222" data-accent="#ff5000" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <a href="#top" class="wordmark">pdm+skills</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#catalog" data-i18n="navCatalog">Каталог</a>
+        <a href="#domains" data-i18n="navDomains">Домены</a>
+        <a href="#guardrails" data-i18n="navGuardrails">Стандарты</a>
+        <a href="#export" data-i18n="navExport">Сборка</a>
+        <a href="index.html" data-i18n="navOriginal">Основная версия ↗</a>
+        <button type="button" class="lang-toggle" id="lang-toggle">RU / EN</button>
+      </nav>
+    </header>
+
+    <div class="hero-copy">
+      <div class="hero-kicker" data-i18n="heroKicker">130 GRADE-A FRAMEWORKS · RU / EN · SWISS EDITION</div>
+      <h1 class="hero-headline">
+        <span class="hero-line-mask"><span class="hero-line hero-line--1" data-i18n="heroLine1">Product frameworks</span></span>
+        <span class="hero-line-mask"><span class="hero-line hero-line--2" data-i18n="heroLine2">built for AI agents</span></span>
+      </h1>
+      <p class="hero-subline" data-i18n="heroSub">Строгая библиотека продуктовых скиллов: от Discovery и unit-экономики до PRD, A/B-тестов и AI-фич. Без воды и картинок - только структура и математика.</p>
+      <div class="hero-cta-wrap">
+        <a href="#catalog" class="pill pill--light" data-i18n="heroCta">Выбрать скиллы</a>
+        <a href="#export" class="pill pill--ghost" data-i18n="heroCta2">Собрать промпт</a>
+      </div>
+    </div>
+
+    <span class="hero-plus" aria-hidden="true">＋</span>
+  </section>
+
+  <!-- 2. MANIFESTO -->
+  <section class="manifesto" id="about">
+    <div class="manifesto-inner">
+      <div class="manifesto-copy">
+        <h2 class="section-heading" data-i18n="manifestoTitle">Структура вместо<br>общих советов ИИ</h2>
+        <p class="lead-copy" data-i18n="manifestoP1">Обычные промпты дают расплывчатые тексты на 5 страниц. Каждый скилл в PdM Skills Agent - это строгий протокол: входные данные, обязательные формулы, граничные случаи (guardrails) и чёткий формат артефакта.</p>
+        <p class="lead-copy" data-i18n="manifestoP2">Выберите нужные фреймворки ниже, проверьте ключевые домены на оранжевой рейке справа и заберите готовый системный промпт в один клик.</p>
+      </div>
+      <div class="dither-panel">
+        <canvas class="dither-canvas" data-dither="wave" data-bg="#ffffff" data-fg="#111111" data-accent="#ff5000" role="img" aria-label="Bayer-dithered contour field"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CATALOG -->
+  <section class="catalog" id="catalog">
+    <div class="catalog-top">
+      <h2 class="section-heading" data-i18n="catalogTitle">Каталог скиллов</h2>
+      <span class="mono-meta" id="catalog-counter">0 / 130</span>
+    </div>
+
+    <div class="catalog-controls">
+      <input type="search" class="swiss-search" id="swiss-search" placeholder="Поиск: saas, prd, retention, unit-economics..." />
+      <button type="button" class="filter-pill is-active" data-preset="all">All</button>
+      <button type="button" class="filter-pill" data-preset="core">Core PM</button>
+      <button type="button" class="filter-pill" data-preset="growth-gtm">Growth</button>
+      <button type="button" class="filter-pill" data-preset="fintech">Fintech</button>
+      <button type="button" class="filter-pill" data-preset="marketplace">Marketplace</button>
+      <button type="button" class="filter-pill" data-preset="ai-data">AI / Data</button>
+    </div>
+
+    <div class="catalog-grid" id="catalog-grid"></div>
+
+    <div class="catalog-more">
+      <button type="button" class="pill pill--ghost" id="show-more-btn">Показать ещё</button>
+      <a href="#export" class="pill pill--light" id="selected-jump-btn">Выбрано: 0 →</a>
+    </div>
+  </section>
+
+  <!-- 4. DOMAINS (Signature Orange Rail) -->
+  <section class="research" id="domains">
+    <div class="research-panel">
+      <div class="research-field">
+        <div class="research-copy">
+          <h2 class="research-title" id="domain-title">Discovery &amp; Strategy</h2>
+          <p class="research-lead" id="domain-lead"></p>
+          <div class="research-skills" id="domain-skills"></div>
+          <div class="research-cta">
+            <a href="#export" class="pill pill--dark" id="domain-select-btn" data-i18n="domainAddBtn">Добавить стек домена</a>
+          </div>
+        </div>
+        <div class="research-dither">
+          <canvas class="dither-canvas" data-dither="rings" data-bg="#f7f5f7" data-fg="#111111" data-accent="#ff5000" role="img" aria-label="Bayer-dithered telemetry rings"></canvas>
+        </div>
+      </div>
+
+      <div class="research-rail-wrap" data-reveal>
+        <div class="research-rail" role="tablist" aria-label="Skill Domains">
+          <button type="button" class="rail-link is-active" role="tab" aria-selected="true" data-domain="0">Discovery &amp; Strategy</button>
+          <button type="button" class="rail-link" role="tab" aria-selected="false" data-domain="1">Growth &amp; Retention</button>
+          <button type="button" class="rail-link" role="tab" aria-selected="false" data-domain="2">Unit Economics &amp; SaaS</button>
+          <button type="button" class="rail-link" role="tab" aria-selected="false" data-domain="3">AI &amp; Platform Specs</button>
+          <span class="rail-plus" aria-hidden="true">＋</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GUARDRAILS -->
+  <section class="ethics" id="guardrails">
+    <div class="ethics-header">
+      <h2 class="section-heading" data-i18n="guardTitle">Инженерные стандарты<br>продуктовых решений</h2>
+      <div class="ethics-dither">
+        <canvas class="dither-canvas" data-dither="grid" data-bg="#111111" data-fg="#ff5000" data-accent="#ff5000" role="img" aria-label="Bayer-dithered calibration band"></canvas>
+      </div>
+    </div>
+
+    <div class="standards-list">
+      <div class="standard-row" data-reveal style="--stagger: 0ms;">
+        <span class="standard-rule" aria-hidden="true"></span>
+        <h3 class="standard-title">LTV / CAC 3.5–5×</h3>
+        <p class="standard-desc" data-i18n="g1">Целевой коридор здоровой юнит-экономики. Ниже 3× - хрупко, выше 5× - проверьте допущения или недоинвестирование в рост.</p>
+      </div>
+
+      <div class="standard-row" data-reveal style="--stagger: 100ms;">
+        <span class="standard-rule" aria-hidden="true"></span>
+        <h3 class="standard-title">Payback ≤ 6–12 мес</h3>
+        <p class="standard-desc" data-i18n="g2">Когортная окупаемость CAC с учётом оттока. B2C-подписки - до 6 мес, B2B SaaS - до 12 мес при горизонте LTV ≤ 36 мес.</p>
+      </div>
+
+      <div class="standard-row" data-reveal style="--stagger: 200ms;">
+        <span class="standard-rule" aria-hidden="true"></span>
+        <h3 class="standard-title">GRR ≥ 85%</h3>
+        <p class="standard-desc" data-i18n="g3">Удержание выручки без апселлов. Апселлы китов не должны маскировать высокий Logo Churn (порог ≤ 1.3%/мес в SaaS).</p>
+      </div>
+
+      <div class="standard-row" data-reveal style="--stagger: 300ms;">
+        <span class="standard-rule" aria-hidden="true"></span>
+        <h3 class="standard-title">Fallback &amp; HITL</h3>
+        <p class="standard-desc" data-i18n="g4">Каждая AI-фича обязана иметь деградацию при 5xx/таймаутах, измеримый Eval и сценарий Human-in-the-Loop.</p>
+        <span class="standard-rule-bottom" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. EXPORT / PROMPT BUILDER -->
+  <section class="contact" id="export">
+    <div class="contact-inner">
+      <div class="contact-copy">
+        <h2 class="section-heading" data-i18n="exportTitle">Сборка промпта</h2>
+        <p class="lead-copy" data-i18n="exportSub">Отметьте нужные скиллы в каталоге - здесь сформируется готовая системная инструкция для Cursor, Claude Code или Antigravity.</p>
+        <div class="prompt-box" id="prompt-preview"></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="pill pill--dark" id="copy-prompt-btn" data-i18n="copyBtn">Скопировать промпт</button>
+          <button type="button" class="pill pill--ghost-dark" id="clear-sel-btn" data-i18n="clearBtn">Сбросить выбор</button>
+        </div>
+      </div>
+      <div class="contact-dither">
+        <canvas class="dither-canvas" data-dither="radar" data-bg="#ffffff" data-fg="#111111" data-accent="#ff5000" role="img" aria-label="Bayer-dithered radial telemetry"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="site-footer">
+    <a href="#top" class="wordmark">pdm+skills</a>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <ul class="footer-links">
+          <li><a href="#catalog">Catalog (130)</a></li>
+          <li><a href="#domains">Domains</a></li>
+          <li><a href="#guardrails">Guardrails</a></li>
+          <li><a href="#export">Prompt Builder</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <ul class="footer-links">
+          <li><a href="index.html">Main App (Editorial)</a></li>
+          <li><a href="index.html#pyramid">Metrics Pyramid</a></li>
+          <li><a href="index.html#models">Unit Economics Lab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <ul class="footer-links">
+          <li><a href="https://github.com/Anton-Creates/pdm-skills-agent" target="_blank" rel="noopener">GitHub Repository ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PdM Skills Agent · Swiss Experimental Edition (Zero-Image)</p>
+      <span class="mono-meta">BAYER 4×4 DITHER · ROBOTO · #FF5000</span>
+    </div>
+  </footer>
+
+  <script src="skills_db.js"></script>
+  <script>
+    (function () {
+      const cisLangs = new Set(['ru', 'be', 'kk', 'uk', 'uz', 'ky', 'tg', 'hy', 'az', 'tk']);
+      let lang = localStorage.getItem('pdm_lang') || ((navigator.languages || [navigator.language || '']).some(l => cisLangs.has(String(l).toLowerCase().split('-')[0])) ? 'ru' : 'en');
+      let activePreset = 'all';
+      let query = '';
+      let visibleLimit = 12;
+      const selected = new Set(['prd', 'metrics-tree', 'unit-economics']);
+
+      const DOMAINS = [
+        {
+          title: 'Discovery & Strategy',
+          ruLead: 'Быстрая проверка гипотез, позиционирование и выбор стратегических ставок до написания первой строчки кода.',
+          enLead: 'Rapid hypothesis validation, positioning, and strategic bets before writing a single line of code.',
+          skills: ['jobs-to-be-done', 'discovery-sprint', 'product-strategy', 'competitor-scan', 'market-sizing', 'decision-doc']
+        },
+        {
+          title: 'Growth & Retention',
+          ruLead: 'Петли роста, диагностика падения конверсии по воронке, онбординг до Aha-moment и когортное удержание.',
+          enLead: 'Growth loops, funnel drop-off diagnostics, Aha-moment onboarding, and cohort retention modeling.',
+          skills: ['growth-loop', 'funnel-analysis', 'onboarding-audit', 'retention-model', 'ab-test-design', 'plg-design']
+        },
+        {
+          title: 'Unit Economics & SaaS',
+          ruLead: 'Оцифровка LTV/CAC, Payback, NRR/GRR, ценообразование и инвестиционные мемо для C-level.',
+          enLead: 'Quantifying LTV/CAC, cohort payback, NRR/GRR, pricing tiers, and C-level investment memos.',
+          skills: ['unit-economics', 'saas-metrics', 'subscription-economics', 'pricing-model', 'business-case', 'metrics-tree']
+        },
+        {
+          title: 'AI & Platform Specs',
+          ruLead: 'Проектирование LLM/ML-фич с RAG, Eval-метриками, fallback-деградацией, API-продуктами и SLA.',
+          enLead: 'Designing LLM/ML features with RAG, evals, fallback degradation, API products, and SLA specs.',
+          skills: ['llm-product-design', 'ai-feature-spec', 'api-product-spec', 'platform-strategy', 'feature-flag-strategy', 'prd']
+        }
+      ];
+
+      const UI_COPY = {
+        ru: {
+          navCatalog: 'Каталог', navDomains: 'Домены', navGuardrails: 'Стандарты', navExport: 'Сборка', navOriginal: 'Основная версия ↗',
+          heroKicker: '130 GRADE-A FRAMEWORKS · RU / EN · SWISS EDITION',
+          heroLine1: 'Product frameworks', heroLine2: 'built for AI agents',
+          heroSub: 'Строгая библиотека продуктовых скиллов: от Discovery и unit-экономики до PRD, A/B-тестов и AI-фич. Без воды и картинок - только структура и математика.',
+          heroCta: 'Выбрать скиллы', heroCta2: 'Собрать промпт',
+          manifestoTitle: 'Структура вместо\nобщих советов ИИ',
+          manifestoP1: 'Обычные промпты дают расплывчатые тексты на 5 страниц. Каждый скилл в PdM Skills Agent - это строгий протокол: входные данные, обязательные формулы, граничные случаи (guardrails) и чёткий формат артефакта.',
+          manifestoP2: 'Выберите нужные фреймворки ниже, проверьте ключевые домены на оранжевой рейке справа и заберите готовый системный промпт в один клик.',
+          catalogTitle: 'Каталог скиллов',
+          domainAddBtn: 'Добавить стек домена',
+          guardTitle: 'Инженерные стандарты\nпродуктовых решений',
+          exportTitle: 'Сборка промпта',
+          exportSub: 'Отметьте нужные скиллы в каталоге - здесь сформируется готовая системная инструкция для Cursor, Claude Code или Antigravity.',
+          copyBtn: 'Скопировать промпт', clearBtn: 'Сбросить выбор'
+        },
+        en: {
+          navCatalog: 'Catalog', navDomains: 'Domains', navGuardrails: 'Standards', navExport: 'Builder', navOriginal: 'Main Version ↗',
+          heroKicker: '130 GRADE-A FRAMEWORKS · RU / EN · SWISS EDITION',
+          heroLine1: 'Product frameworks', heroLine2: 'built for AI agents',
+          heroSub: 'A disciplined library of PM skills: from Discovery and unit economics to PRDs, A/B tests, and AI specs. Zero fluff, zero stock photos - pure structure and math.',
+          heroCta: 'Browse skills', heroCta2: 'Build prompt',
+          manifestoTitle: 'Structure over\ngeneric AI advice',
+          manifestoP1: 'Generic prompts produce 5-page fluff. Every skill in PdM Skills Agent is a strict protocol: inputs, explicit formulas, guardrails, and an actionable artifact template.',
+          manifestoP2: 'Pick frameworks below, switch PM domains on the orange rail, and copy a ready-to-use system prompt in one click.',
+          catalogTitle: 'Skill Catalog',
+          domainAddBtn: 'Add domain stack',
+          guardTitle: 'Engineering standards\nfor product decisions',
+          exportTitle: 'Prompt Builder',
+          exportSub: 'Select skills in the catalog to generate a concise system instruction for Cursor, Claude Code, or Antigravity.',
+          copyBtn: 'Copy prompt', clearBtn: 'Clear selection'
+        }
+      };
+
+      const db = typeof SKILLS_DB !== 'undefined' ? SKILLS_DB : [];
+      let activeDomain = 0;
+
+      function applyI18n() {
+        const dict = UI_COPY[lang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (dict[key]) el.innerHTML = dict[key].replace('\n', '<br>');
+        });
+        document.getElementById('lang-toggle').textContent = lang === 'ru' ? 'RU → EN' : 'EN → RU';
+        renderDomain(activeDomain);
+        renderCatalog();
+        renderPrompt();
+      }
+
+      function renderCatalog() {
+        const grid = document.getElementById('catalog-grid');
+        const q = query.trim().toLowerCase();
+        const filtered = db.filter(item => {
+          if (activePreset !== 'all' && item.preset !== activePreset) return false;
+          if (!q) return true;
+          const loc = item[lang] || item.ru;
+          return item.id.toLowerCase().includes(q) || (loc.description || '').toLowerCase().includes(q);
+        });
+
+        const shown = filtered.slice(0, visibleLimit);
+        document.getElementById('catalog-counter').textContent = `${shown.length} / ${filtered.length}`;
+        document.getElementById('selected-jump-btn').textContent = (lang === 'ru' ? `Выбрано: ${selected.size} →` : `Selected: ${selected.size} →`);
+
+        const moreBtn = document.getElementById('show-more-btn');
+        moreBtn.style.display = filtered.length > visibleLimit ? 'inline-flex' : 'none';
+        moreBtn.textContent = lang === 'ru' ? `Показать ещё (${filtered.length - visibleLimit})` : `Show more (${filtered.length - visibleLimit})`;
+
+        grid.innerHTML = shown.map(item => {
+          const loc = item[lang] || item.ru;
+          const isSel = selected.has(item.id);
+          return `
+            <div class="skill-tile ${isSel ? 'is-selected' : ''}" data-id="${item.id}">
+              <div>
+                <div class="skill-tile-head">
+                  <span class="skill-slug">/${item.id}</span>
+                  <span class="skill-preset">${item.preset || 'core'}</span>
+                </div>
+                <p class="skill-desc">${(loc.description || '').replace(/</g, '&lt;')}</p>
+              </div>
+              <div class="skill-tile-foot">
+                <span>${lang === 'ru' ? 'Фреймворк' : 'Framework'}</span>
+                <span class="skill-pick">${isSel ? (lang === 'ru' ? '✓ Выбран' : '✓ Selected') : (lang === 'ru' ? '+ Выбрать' : '+ Select')}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.skill-tile').forEach(card => {
+          card.addEventListener('click', () => {
+            const id = card.dataset.id;
+            if (selected.has(id)) selected.delete(id);
+            else selected.add(id);
+            renderCatalog();
+            renderPrompt();
+          });
+        });
+      }
+
+      function renderDomain(idx) {
+        activeDomain = idx;
+        const d = DOMAINS[idx];
+        document.getElementById('domain-title').textContent = d.title;
+        document.getElementById('domain-lead').textContent = lang === 'ru' ? d.ruLead : d.enLead;
+        const box = document.getElementById('domain-skills');
+        box.innerHTML = d.skills.map(id => `<button type="button" class="domain-chip" data-pick="${id}">/${id} ${selected.has(id) ? '✓' : '+'}</button>`).join('');
+        box.querySelectorAll('.domain-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.pick;
+            if (selected.has(id)) selected.delete(id); else selected.add(id);
+            renderDomain(activeDomain);
+            renderCatalog();
+            renderPrompt();
+          });
+        });
+      }
+
+      function renderPrompt() {
+        const box = document.getElementById('prompt-preview');
+        const ids = Array.from(selected);
+        if (!ids.length) {
+          box.textContent = lang === 'ru' ? '// Выберите хотя бы 1 скилл в каталоге выше' : '// Select at least 1 skill in the catalog above';
+          return;
+        }
+        const lines = ids.map(id => {
+          const item = db.find(x => x.id === id);
+          const desc = item ? ((item[lang] || item.ru).description || '').split('.')[0] : '';
+          return `- /${id}: ${desc}`;
+        });
+        box.textContent = (lang === 'ru'
+          ? `Ты — Senior Product Manager Co-Pilot. Используй строго выбранные фреймворки:\n${lines.join('\n')}\n\nТребования: цифры, guardrails, измеримые метрики, без воды.`
+          : `You are a Senior Product Manager Co-Pilot. Strictly apply these frameworks:\n${lines.join('\n')}\n\nRequirements: explicit math, guardrails, measurable metrics, zero fluff.`);
+      }
+
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        lang = lang === 'ru' ? 'en' : 'ru';
+        localStorage.setItem('pdm_lang', lang);
+        applyI18n();
+      });
+
+      document.getElementById('swiss-search').addEventListener('input', (e) => {
+        query = e.target.value;
+        visibleLimit = 12;
+        renderCatalog();
+      });
+
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          activePreset = btn.dataset.preset;
+          visibleLimit = 12;
+          renderCatalog();
+        });
+      });
+
+      document.getElementById('show-more-btn').addEventListener('click', () => {
+        visibleLimit += 18;
+        renderCatalog();
+      });
+
+      document.querySelectorAll('.rail-link').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.rail-link').forEach(t => { t.classList.remove('is-active'); t.setAttribute('aria-selected', 'false'); });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
+          renderDomain(Number(tab.dataset.domain));
+        });
+      });
+
+      document.getElementById('domain-select-btn').addEventListener('click', () => {
+        DOMAINS[activeDomain].skills.forEach(id => selected.add(id));
+        renderDomain(activeDomain);
+        renderCatalog();
+        renderPrompt();
+      });
+
+      document.getElementById('copy-prompt-btn').addEventListener('click', async () => {
+        const text = document.getElementById('prompt-preview').textContent;
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById('copy-prompt-btn');
+        const old = btn.textContent;
+        btn.textContent = lang === 'ru' ? 'Скопировано ✓' : 'Copied ✓';
+        setTimeout(() => { btn.textContent = old; }, 1500);
+      });
+
+      document.getElementById('clear-sel-btn').addEventListener('click', () => {
+        selected.clear();
+        renderDomain(activeDomain);
+        renderCatalog();
+        renderPrompt();
+      });
+
+      // Motion reveal
+      requestAnimationFrame(() => document.documentElement.classList.add('is-loaded'));
+      const targets = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+        }, { threshold: 0.05 });
+        targets.forEach(el => io.observe(el));
+      } else {
+        targets.forEach(el => el.classList.add('is-in'));
+      }
+
+      // Bayer 4x4 Dithered Canvases
+      try {
+        const canvases = Array.from(document.querySelectorAll('.dither-canvas'));
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const BAYER = [0/16,8/16,2/16,10/16, 12/16,4/16,14/16,6/16, 3/16,11/16,1/16,9/16, 15/16,7/16,13/16,5/16];
+        const hexToRgb = h => { const v = parseInt(h.replace('#', ''), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; };
+        const instances = canvases.map(c => ({
+          canvas: c, ctx: c.getContext('2d', { alpha: false }),
+          mode: c.dataset.dither || 'wave',
+          bg: hexToRgb(c.dataset.bg || '#ffffff'), fg: hexToRgb(c.dataset.fg || '#111111'), accent: hexToRgb(c.dataset.accent || '#ff5000'),
+          w: 120, h: 90, imgData: null, visible: true
+        }));
+        const resize = inst => {
+          const r = inst.canvas.getBoundingClientRect();
+          const s = window.innerWidth < 750 ? 4 : 3;
+          inst.w = Math.max(48, Math.floor(r.width / s));
+          inst.h = Math.max(32, Math.floor(r.height / s));
+          inst.canvas.width = inst.w; inst.canvas.height = inst.h;
+          inst.imgData = inst.ctx.createImageData(inst.w, inst.h);
+        };
+        const render = (inst, t) => {
+          if (!inst.ctx || !inst.imgData) return;
+          const { w, h, imgData, bg, fg, accent, mode } = inst;
+          const d = imgData.data, cx = w * 0.5, cy = h * 0.5, invW = 1 / w, invH = 1 / h, m = Math.min(w, h);
+          for (let y = 0; y < h; y++) {
+            const ny = y * invH, dy = (y - cy) / m, by = (y & 3) << 2;
+            for (let x = 0; x < w; x++) {
+              const nx = x * invW, dx = (x - cx) / m, thr = BAYER[by | (x & 3)];
+              let val = 0, isAcc = false;
+              if (mode === 'wave') {
+                val = (Math.sin(nx * 7.5 + t * 0.9 + Math.cos(ny * 4.0 - t * 0.5)) * 0.5 + Math.cos(ny * 6.5 - t * 0.7 + Math.sin(nx * 3.5 + t * 0.4)) * 0.5) * 0.5 + 0.5;
+                isAcc = val > 0.74;
+              } else if (mode === 'rings') {
+                const r = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+                const p = Math.sin(r * 22.0 - t * 1.8 + Math.sin(a * 3.0 + t * 0.6) * 0.6);
+                val = (p * 0.5 + 0.5) * Math.max(0, 1.0 - r * 1.45);
+                isAcc = r < 0.24 && p > 0.15;
+              } else if (mode === 'grid') {
+                val = Math.sin(nx * 14.0 - t * 1.4) * Math.cos(ny * 5.0 + t * 0.6) * 0.42 + 0.42;
+                isAcc = true;
+              } else if (mode === 'radar') {
+                const r = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+                const sw = ((a - t * 1.1) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+                const tr = Math.max(0, 1 - sw / 2.2) * (r < 0.48 ? 1 : 0);
+                val = Math.min(1, tr * 0.85 + (Math.abs(Math.sin(r * 18.0)) > 0.92 && r < 0.48 ? 0.55 : 0));
+                isAcc = tr > 0.52;
+              }
+              const idx = (y * w + x) << 2;
+              const col = val > thr ? (isAcc ? accent : fg) : bg;
+              d[idx] = col[0]; d[idx + 1] = col[1]; d[idx + 2] = col[2]; d[idx + 3] = 255;
+            }
+          }
+          inst.ctx.putImageData(imgData, 0, 0);
+        };
+        instances.forEach(i => { resize(i); render(i, 0.8); });
+        if ('ResizeObserver' in window) {
+          const ro = new ResizeObserver(es => es.forEach(e => {
+            const inst = instances.find(i => i.canvas === e.target);
+            if (inst) { resize(inst); render(inst, performance.now() * 0.001); }
+          }));
+          instances.forEach(i => ro.observe(i.canvas));
+        }
+        if (!reduced) {
+          if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(es => es.forEach(e => {
+              const inst = instances.find(i => i.canvas === e.target);
+              if (inst) inst.visible = e.isIntersecting;
+            }), { threshold: 0.01 });
+            instances.forEach(i => io.observe(i.canvas));
+          }
+          let last = 0;
+          const tick = now => {
+            requestAnimationFrame(tick);
+            if (document.hidden || now - last < 1000 / 24) return;
+            last = now;
+            const t = now * 0.001;
+            instances.forEach(i => { if (i.visible) render(i, t); });
+          };
+          requestAnimationFrame(tick);
+        }
+      } catch (e) {}
+
+      applyI18n();
+    })();
+  </script>
+</body>
+</html>
