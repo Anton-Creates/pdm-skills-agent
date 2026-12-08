@@ -48,7 +48,8 @@
             --radius-md: 0px;
             --radius-lg: 0px;
             --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
+            --font-mono: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-code: 'JetBrains Mono', monospace;
             --font-display: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
@@ -84,6 +85,9 @@
 
         body {
             font-family: var(--font-sans);
+            font-variant-numeric: tabular-nums;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             background-color: var(--bg-primary);
             color: var(--text-primary);
             font-size: 14px;
@@ -164,7 +168,7 @@
             overflow: hidden;
             border: 1px solid var(--border-color);
             background: var(--bg-secondary);
-            font-family: var(--font-mono);
+            font-family: var(--font-sans);
             font-size: 11.5px;
             line-height: 1;
             color: var(--text-secondary);
@@ -1079,7 +1083,7 @@
             max-height: 130px;
             min-height: 80px;
             overflow-y: auto;
-            font-family: var(--font-mono);
+            font-family: var(--font-code);
             font-size: 0.73rem;
             color: var(--text-secondary);
             line-height: 1.4;
@@ -1244,14 +1248,14 @@
             border-radius: var(--radius-sm);
             padding: 0.85rem;
             overflow-x: auto;
-            font-family: var(--font-mono);
+            font-family: var(--font-code);
             font-size: 0.8rem;
             margin: 0.8rem 0;
             line-height: 1.45;
         }
 
         .modal-body code {
-            font-family: var(--font-mono);
+            font-family: var(--font-code);
             font-size: 0.82rem;
             background: var(--bg-tertiary);
             padding: 0.15rem 0.35rem;
