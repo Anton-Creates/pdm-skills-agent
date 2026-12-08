@@ -158,50 +158,62 @@
 
         .stat-pill {
             display: inline-flex;
-            align-items: stretch;
-            height: 26px;
+            align-items: center;
+            height: 28px;
             border-radius: 30px;
             overflow: hidden;
             border: 1px solid var(--border-color);
-            background: #111111;
+            background: var(--bg-secondary);
             font-family: var(--font-mono);
-            font-size: 11px;
+            font-size: 11.5px;
             line-height: 1;
+            color: var(--text-secondary);
+            padding: 0 11px;
+            gap: 6px;
             user-select: none;
-            transition: border-color 0.15s ease;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .stat-pill--views {
+            padding: 0 6px 0 10px;
+            gap: 2px;
         }
 
         .stat-pill:hover {
-            border-color: var(--accent);
+            border-color: var(--border-hover);
+            color: var(--text-primary);
         }
 
         .stat-pill-icon {
             display: inline-flex;
             align-items: center;
-            padding: 0 2px 0 9px;
-            background: #111111;
-            color: #ff5000;
+            color: var(--text-muted);
         }
 
         .stat-pill-label {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            padding: 0 8px 0 9px;
-            background: #111111;
-            color: #ffffff;
-            letter-spacing: 0.02em;
+            gap: 6px;
+            color: var(--text-muted);
         }
 
         .stat-pill-val {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 10px 0 8px;
-            background: #ff5000;
-            color: #ffffff;
-            font-weight: 700;
-            min-width: 26px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .stat-hit-img {
+            display: block;
+            height: 20px;
+            filter: invert(1);
+            mix-blend-mode: multiply;
+            opacity: 0.78;
+        }
+
+        [data-theme="dark"] .stat-hit-img {
+            filter: none;
+            mix-blend-mode: screen;
+            opacity: 0.85;
         }
 
         .stat-badge {
@@ -4326,18 +4338,18 @@
                 <span class="logo-title-text">PdM Skills Agent</span>
             </span>
             <div class="stat-badges-group">
-                <div class="stat-pill" title="Просмотры каталога">
+                <div class="stat-pill stat-pill--views" title="Просмотры каталога">
                     <span class="stat-pill-icon" aria-hidden="true">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ff5000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
                             <circle cx="12" cy="12" r="3"/>
                         </svg>
                     </span>
-                    <img id="view-badge-img" src="https://hits.sh/anton-creates.github.io/pdm-skills-agent.svg?style=flat-square&label=views&color=ff5000&labelColor=111111" alt="views count" height="24" style="display: block; height: 24px;" />
+                    <img id="view-badge-img" class="stat-hit-img" src="https://hits.sh/anton-creates.github.io/pdm-skills-agent.svg?style=flat-square&label=views&color=000000&labelColor=000000" alt="views count" height="20" />
                 </div>
                 <div class="stat-pill" title="Скачанные сборки правил">
                     <span class="stat-pill-label">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ff5000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M12 3v12"/>
                             <path d="m7 11 5 5 5-5"/>
                             <path d="M5 20h14"/>
