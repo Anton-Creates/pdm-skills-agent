@@ -2101,10 +2101,10 @@
         .pyr-tier {
             width: 100%;
             border-radius: 0;
-            border: none;
+            border: 1px solid var(--border-color);
             border-top: 2px solid var(--border-hover);
-            background: transparent !important;
-            overflow: visible;
+            background: var(--bg-card) !important;
+            overflow: hidden;
             transition: opacity 0.2s ease;
         }
 
@@ -2126,9 +2126,9 @@
             align-items: baseline;
             justify-content: space-between;
             gap: 0.75rem;
-            padding: 0.85rem 0 0.75rem;
-            border-bottom: none;
-            background: transparent !important;
+            padding: 0.9rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary) !important;
         }
 
         .pyr-tier-title-wrap {
@@ -2167,9 +2167,10 @@
 
         .pyr-tier-body {
             padding: 0;
+            margin-bottom: -1px;
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
+            gap: 0;
         }
 
         .pyr-subblock-label {
@@ -2179,51 +2180,59 @@
             text-transform: uppercase;
             letter-spacing: 0.04em;
             color: var(--text-secondary);
-            margin-bottom: 0.5rem;
+            background: var(--bg-secondary);
+            padding: 0.65rem 1.25rem;
+            margin-bottom: 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 0.5rem;
         }
 
+        .pyr-tier-body > div:first-child .pyr-subblock-label {
+            border-top: none;
+        }
+
         .pyr-grid-3 {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 0;
-            border-top: 1px solid var(--border-color);
-            border-left: 1px solid var(--border-color);
+            width: calc(100% + 1px);
+            border: none;
         }
 
         .pyr-grid-2 {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 0;
-            border-top: 1px solid var(--border-color);
-            border-left: 1px solid var(--border-color);
+            width: calc(100% + 1px);
+            border: none;
         }
 
         .pyr-grid-aaarrr {
             display: grid;
             grid-template-columns: repeat(6, minmax(0, 1fr));
             gap: 0;
-            border-top: 1px solid var(--border-color);
-            border-left: 1px solid var(--border-color);
+            width: calc(100% + 1px);
+            border: none;
         }
 
         .pyr-grid-5 {
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 0;
-            border-top: 1px solid var(--border-color);
-            border-left: 1px solid var(--border-color);
+            width: calc(100% + 1px);
+            border: none;
         }
 
         .pyr-grid-tools {
             display: grid;
             grid-template-columns: repeat(6, minmax(0, 1fr));
             gap: 0;
-            border-top: 1px solid var(--border-color);
-            border-left: 1px solid var(--border-color);
+            width: calc(100% + 1px);
+            border: none;
         }
 
         .pyr-card {
@@ -2232,17 +2241,17 @@
             border-right: 1px solid var(--border-color);
             border-bottom: 1px solid var(--border-color);
             border-radius: 0;
-            padding: 1.05rem 1.1rem;
+            padding: 1.15rem 1.2rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 0.65rem;
-            transition: background-color 0.15s ease, opacity 0.2s ease, box-shadow 0.15s ease;
+            transition: opacity 0.2s ease;
             position: relative;
         }
 
         .pyr-card:hover {
-            background: var(--bg-card-hover);
+            background: var(--bg-card);
         }
 
         .pyr-card.is-dimmed {
@@ -2301,16 +2310,16 @@
         }
 
         .pyr-metric-item {
-            width: calc(100% + 0.76rem);
-            margin: 0 -0.38rem;
+            width: 100%;
+            margin: 0;
             text-align: left;
             background: transparent;
             border: 1px solid transparent;
-            border-radius: var(--radius-sm);
-            padding: 0.26rem 0.38rem;
+            border-radius: 0;
+            padding: 0.3rem 0.45rem;
             font-family: var(--font-sans);
-            font-size: 0.77rem;
-            line-height: 1.38;
+            font-size: 0.78rem;
+            line-height: 1.4;
             color: var(--text-secondary);
             cursor: pointer;
             transition: all 0.12s ease;
@@ -2318,8 +2327,8 @@
         }
 
         .pyr-metric-item:hover {
-            background: var(--bg-secondary);
-            border-color: var(--border-color);
+            background: var(--accent-dim);
+            border-color: var(--accent);
             color: var(--text-primary);
         }
 
