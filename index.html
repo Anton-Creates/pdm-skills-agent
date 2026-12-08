@@ -383,25 +383,15 @@
             background: var(--bg-primary);
         }
 
-        /* ── Search Bar & Quick Swiss Filter Pills ────────────────────────── */
+        /* ── Search Bar & RAG Recommendations ─────────────────────────────── */
         .ai-search-box {
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .ai-search-controls {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            flex-wrap: wrap;
+            gap: 0.5rem;
         }
 
         .search-input-wrapper {
-            flex: 1 1 260px;
-            min-width: 220px;
+            width: 100%;
             height: 42px;
             display: flex;
             align-items: center;
@@ -411,41 +401,6 @@
             padding: 0 0.85rem;
             gap: 0.65rem;
             transition: border-color 0.15s ease;
-        }
-
-        .quick-filter-pills {
-            display: flex;
-            align-items: center;
-            gap: 0.45rem;
-            flex-wrap: wrap;
-        }
-
-        .quick-filter-pill {
-            display: inline-flex;
-            align-items: center;
-            height: 36px;
-            padding: 0 16px;
-            border-radius: 30px;
-            border: 1px solid var(--border-color);
-            background: transparent;
-            color: var(--text-muted);
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            font-weight: 400;
-            cursor: pointer;
-            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-        }
-
-        .quick-filter-pill:hover {
-            border-color: var(--border-hover);
-            color: var(--text-primary);
-        }
-
-        .quick-filter-pill.active {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: var(--accent-text);
-            font-weight: 500;
         }
 
         .search-input-wrapper:focus-within {
@@ -4501,23 +4456,13 @@
 
         <!-- Main Workspace -->
         <div class="content-area">
-            <!-- Search Bar with Quick Filter Pills -->
+            <!-- Search Bar with Kbd Hint -->
             <div class="ai-search-box">
-                <div class="ai-search-controls">
-                    <div class="search-input-wrapper">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="ai-search"
-                            placeholder="Поиск по скиллам, тегам и метрикам (например: 'юзер стори', 'юнит-экономика', 'чекаут', 'okr')">
-                        <span class="search-kbd-hint" id="search-kbd-badge">Ctrl+K</span>
-                    </div>
-                    <div class="quick-filter-pills" id="quick-filter-pills">
-                        <button type="button" class="quick-filter-pill active" data-preset="all">All</button>
-                        <button type="button" class="quick-filter-pill" data-preset="core">Core PM</button>
-                        <button type="button" class="quick-filter-pill" data-preset="growth">Growth</button>
-                        <button type="button" class="quick-filter-pill" data-preset="fintech">Fintech</button>
-                        <button type="button" class="quick-filter-pill" data-preset="marketplace">Marketplace</button>
-                        <button type="button" class="quick-filter-pill" data-preset="platforms-tech">AI / Platforms</button>
-                    </div>
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="ai-search"
+                        placeholder="Поиск по скиллам, тегам и метрикам (например: 'юзер стори', 'юнит-экономика', 'чекаут', 'okr')">
+                    <span class="search-kbd-hint" id="search-kbd-badge">Ctrl+K</span>
                 </div>
 
                 <!-- Suggestions panel -->
@@ -5430,10 +5375,6 @@
             visibleCountEl.innerText = filtered.length;
             totalCountEl.innerText = SKILLS_DB.length;
 
-            document.querySelectorAll('.quick-filter-pill').forEach(pill => {
-                pill.classList.toggle('active', activeComboId === null && pill.dataset.preset === currentPreset);
-            });
-
             // 1. Render Grid (Swiss zero-gap architectural cards)
             skillsGrid.innerHTML = '';
             filtered.forEach(skill => {
@@ -5633,13 +5574,6 @@
                 }
                 renderSkills();
                 closeMobileSidebar();
-            });
-        });
-
-        document.querySelectorAll('.quick-filter-pill[data-preset]').forEach(pill => {
-            pill.addEventListener('click', () => {
-                const target = document.querySelector(`.preset-btn[data-preset="${pill.dataset.preset}"]`);
-                if (target) target.click();
             });
         });
 
