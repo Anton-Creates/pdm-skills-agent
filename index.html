@@ -4530,9 +4530,8 @@
                     <thead>
                         <tr>
                             <th style="width: 44px; text-align: center;">#</th>
-                            <th style="width: 190px;">ID Скилла</th>
-                            <th style="width: 210px;">Название</th>
-                            <th style="width: 400px;">Описание</th>
+                            <th style="width: 220px;">Скилл</th>
+                            <th style="width: 580px;">Описание</th>
                             <th style="width: 130px; text-align: center;">Домен</th>
                             <th style="width: 116px; text-align: center;">Действие</th>
                         </tr>
@@ -5086,12 +5085,11 @@
 
             // Table headers
             const ths = document.querySelectorAll('.skills-table th');
-            if (ths.length >= 6) {
-                ths[1].innerText = t.thId;
-                ths[2].innerText = t.thName;
-                ths[3].innerText = t.thDesc;
-                ths[4].innerText = t.thDomain;
-                ths[5].innerText = t.thAction;
+            if (ths.length >= 5) {
+                ths[1].innerText = t.thName;
+                ths[2].innerText = t.thDesc;
+                ths[3].innerText = t.thDomain;
+                ths[4].innerText = t.thAction;
             }
 
             // Theme toggle label
@@ -5456,8 +5454,7 @@
                             <i class="fa-solid fa-check"></i>
                         </div>
                     </td>
-                    <td class="table-cell-id">/${escapeHtml(skill.id)}</td>
-                    <td class="table-cell-name">${escapeHtml(name)}</td>
+                    <td class="table-cell-id" style="color: var(--accent);">/${escapeHtml(skill.id)}</td>
                     <td class="table-cell-desc" title="${escapeHtml(desc)}">${escapeHtml(desc)}</td>
                     <td style="text-align: center;"><span class="card-preset-label">${escapeHtml(badgeText)}</span></td>
                     <td style="text-align: center;">
@@ -5801,7 +5798,10 @@
             const name = getSkillName(skill);
             const content = getSkillContent(skill);
 
-            modalTitle.innerHTML = `<i class="fa-solid fa-file-lines" style="color: var(--accent);"></i> ${escapeHtml(name)} <span class="card-id" style="font-size: 0.8rem; margin-left: 0.5rem;">/${escapeHtml(skill.id)}</span>`;
+            const domainLabel = getCompactDomainLabel(skill.preset || 'core');
+            const titleSuffix = (name && name.toLowerCase() !== skill.id.toLowerCase()) ? ` <span style="font-weight:500;">${escapeHtml(name)}</span>` : '';
+
+            modalTitle.innerHTML = `<i class="fa-solid fa-file-lines" style="color: var(--accent);"></i> <span class="card-id" style="font-size: 0.95rem;">/${escapeHtml(skill.id)}</span>${titleSuffix} <span class="card-preset-label" style="margin-left: 0.65rem;">${escapeHtml(domainLabel)}</span>`;
             modalBody.innerHTML = marked.parse(content || '# No description');
             detailModal.style.display = 'flex';
         }
