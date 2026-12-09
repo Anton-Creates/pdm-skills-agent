@@ -4624,7 +4624,7 @@
         <!-- Right Side: Rules Compiler Drawer -->
         <div class="drawer">
             <div class="drawer-header">
-                <h3><i class="fa-solid fa-code-branch" style="color: var(--accent); font-size: 0.85rem;"></i> // КОНСТРУКТОР ПРАВИЛ</h3>
+                <h3>КОНСТРУКТОР ПРАВИЛ</h3>
             </div>
 
             <!-- Context metrics widget -->
@@ -4793,7 +4793,7 @@
                 shown: "Показано",
                 from: "из",
                 selected: "выбрано",
-                drawerTitle: "// КОНСТРУКТОР ПРАВИЛ",
+                drawerTitle: "КОНСТРУКТОР ПРАВИЛ",
                 statSelected: "Выбрано скиллов:",
                 statVolume: "Объем:",
                 previewLabel: "Предпросмотр сборки правил:",
@@ -4863,7 +4863,7 @@
                 shown: "Showing",
                 from: "of",
                 selected: "selected",
-                drawerTitle: "// RULES COMPILER",
+                drawerTitle: "RULES COMPILER",
                 statSelected: "Selected Skills:",
                 statVolume: "Est. Context:",
                 previewLabel: "Rules Assembly Preview:",
@@ -5155,7 +5155,7 @@
             btnViewTable.innerHTML = `<i class="fa-solid fa-table-list"></i> ${t.viewTable}`;
 
             // Drawer
-            document.querySelector('.drawer-header h3').innerHTML = `<i class="fa-solid fa-code-branch" style="color: var(--accent); font-size: 0.85rem;"></i> ${t.drawerTitle}`;
+            document.querySelector('.drawer-header h3').textContent = t.drawerTitle;
             document.querySelector('.prompt-preview-box label').innerText = t.previewLabel;
             document.querySelector('.exporter-section label').innerText = t.ideLabel;
             document.getElementById('btn-copy-prompt').innerHTML = `<i class="fa-regular fa-copy"></i> ${t.btnCopy}`;
